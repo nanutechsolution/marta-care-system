@@ -18,6 +18,8 @@ class PublicSiteController extends Controller
         return view('public.home', [
             'posts' => Post::published()->latest('published_at')->take(3)->get(),
             'programs' => Program::active()->with('category')->latest('period_start')->take(3)->get(),
+            'headline' => Setting::getString('home_headline', 'Melayani masyarakat Sumba Barat Daya dengan kepedulian dan keterbukaan.'),
+            'subheadline' => Setting::getString('home_subheadline', 'Yayasan Marta Peduli Sumba bekerja melalui program sosial dan kegiatan lapangan. Halaman ini menampilkan program aktif, berita terbaru, dan ringkasan transparansi yang telah disetujui pengurus.'),
         ]);
     }
 
@@ -25,9 +27,18 @@ class PublicSiteController extends Controller
     {
         $page = CmsPage::published()->where('slug', 'profil')->first();
 
+        $profile = array_filter([
+            'org_name' => Setting::getString('org_name'),
+            'org_vision' => Setting::getString('org_vision'),
+            'org_mission' => Setting::getString('org_mission'),
+            'org_history' => Setting::getString('org_history'),
+            'org_established' => Setting::getString('org_established'),
+        ]);
+
         return view('public.cms-page', [
             'page' => $page,
-            'fallback' => 'Profil resmi yayasan menunggu konfirmasi dan publikasi oleh pengelola. Informasi yang telah terverifikasi akan tampil di halaman ini.',
+            'profile' => $profile,
+            'fallback' => 'Profil resmi yayasan belum diisi pengurus. Sekretaris atau Pengelola Publikasi dapat melengkapinya melalui panel admin (menu Konten Publik → Pengaturan Publik, atau Halaman Profil).',
         ]);
     }
 
@@ -84,6 +95,6 @@ class PublicSiteController extends Controller
     {
         $page = CmsPage::published()->where('slug', $slug)->firstOrFail();
 
-        return view('public.cms-page', ['page' => $page, 'fallback' => null]);
+        return view('public.cms-page', ['page' => $page, 'profile' => [], 'fallback' => null]);
     }
 }

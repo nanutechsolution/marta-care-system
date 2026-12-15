@@ -36,6 +36,8 @@ Kode dinyatakan **siap produksi secara teknis** setelah gate berikut yang berada
 
 Gate yang tersisa murni keputusan eksternal yayasan (bukan gap kode): domain+HTTPS, pengesahan CoA, data resmi, UAT pengurus, rotasi password admin dev.
 
+Pembaruan 16-12-2026: **semua data kini dapat diubah dari panel admin** — Resource Provinsi, Kabupaten/Kota, dan Pengguna ditambahkan; halaman Pengaturan Publik diperluas (nama resmi, logo, visi, misi, sejarah, tahun berdiri, judul beranda, kontak, info donasi) dan website publik membacanya; seeder memakai `firstOrCreate` sehingga tidak menimpa perubahan admin. Test `AdminEditableTest` hijau.
+
 ## Rekomendasi rilis
 
 Rilis sebagai RC internal pengurus terlebih dahulu (data uji), UAT per persona, lalu produksi setelah

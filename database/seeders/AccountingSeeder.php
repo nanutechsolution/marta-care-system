@@ -16,12 +16,12 @@ class AccountingSeeder extends Seeder
      */
     public function run(): void
     {
-        $free = Fund::updateOrCreate(
+        $free = Fund::firstOrCreate(
             ['code' => 'UMUM'],
             ['name' => 'Dana Umum', 'restriction' => Fund::RESTRICTION_FREE, 'is_active' => true],
         );
 
-        Fund::updateOrCreate(
+        Fund::firstOrCreate(
             ['code' => 'TERIKAT'],
             ['name' => 'Dana Terikat Program', 'restriction' => Fund::RESTRICTION_RESTRICTED, 'is_active' => true],
         );
@@ -46,21 +46,21 @@ class AccountingSeeder extends Seeder
         ];
 
         foreach ($chart as [$code, $name, $type, $normalBalance]) {
-            Account::updateOrCreate(
+            Account::firstOrCreate(
                 ['code' => $code],
                 ['name' => $name, 'type' => $type, 'normal_balance' => $normalBalance, 'is_postable' => true, 'is_active' => true],
             );
         }
 
         $year = (int) now()->format('Y');
-        $fiscalYear = FiscalYear::updateOrCreate(
+        $fiscalYear = FiscalYear::firstOrCreate(
             ['year' => $year],
             ['start_date' => Carbon::create($year, 1, 1)->toDateString(), 'end_date' => Carbon::create($year, 12, 31)->toDateString()],
         );
 
         for ($month = 1; $month <= 12; $month++) {
             $start = Carbon::create($year, $month, 1);
-            $fiscalYear->periods()->updateOrCreate(
+            $fiscalYear->periods()->firstOrCreate(
                 ['month' => $month],
                 [
                     'start_date' => $start->toDateString(),

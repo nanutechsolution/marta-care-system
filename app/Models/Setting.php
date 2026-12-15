@@ -15,6 +15,19 @@ class Setting extends Model
         return $setting?->value;
     }
 
+    public static function getString(string $key, ?string $default = null): ?string
+    {
+        $value = static::getValue($key);
+
+        if (is_array($value)) {
+            $value = $value['value'] ?? null;
+        }
+
+        $value = $value !== null ? trim((string) $value) : '';
+
+        return $value !== '' ? $value : $default;
+    }
+
     protected function casts(): array
     {
         return ['value' => 'array'];

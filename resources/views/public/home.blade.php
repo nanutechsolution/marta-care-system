@@ -4,11 +4,8 @@
 
 @section('content')
   <section class="max-w-3xl">
-    <h1 class="text-4xl font-bold leading-tight">Melayani masyarakat Sumba Barat Daya dengan kepedulian dan keterbukaan.</h1>
-    <p class="mt-4 text-lg text-neutral-600">
-      Yayasan Marta Peduli Sumba bekerja melalui program sosial dan kegiatan lapangan.
-      Halaman ini menampilkan program aktif, berita terbaru, dan ringkasan transparansi yang telah disetujui pengurus.
-    </p>
+    <h1 class="text-4xl font-bold leading-tight">{{ $headline }}</h1>
+    <p class="mt-4 text-lg text-neutral-600">{{ $subheadline }}</p>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="{{ url('/program') }}" class="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">Lihat Program</a>
       <a href="{{ url('/transparansi') }}" class="rounded-lg border border-neutral-300 bg-white px-5 py-3 font-semibold hover:border-emerald-600 hover:text-emerald-700">Transparansi</a>

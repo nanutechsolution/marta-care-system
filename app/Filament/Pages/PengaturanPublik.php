@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\Setting;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -33,9 +34,18 @@ class PengaturanPublik extends Page implements HasForms
     public ?array $data = null;
 
     /**
+     * Kunci teks yang dikelola halaman ini (logo ditangani khusus).
+     *
      * @var array<int, string>
      */
     public array $keys = [
+        'org_name',
+        'org_vision',
+        'org_mission',
+        'org_history',
+        'org_established',
+        'home_headline',
+        'home_subheadline',
         'contact_address',
         'contact_email',
         'contact_phone',
@@ -51,9 +61,9 @@ class PengaturanPublik extends Page implements HasForms
     {
         $values = [];
         foreach ($this->keys as $key) {
-            $value = Setting::getValue($key);
-            $values[$key] = is_array($value) ? ($value['value'] ?? '') : (string) ($value ?? '');
+            $values[$key] = Setting::getString($key, '') ?? '';
         }
+        $values['org_logo'] = Setting::getString('org_logo');
 
         $this->form->fill($values);
     }
@@ -63,8 +73,25 @@ class PengaturanPublik extends Page implements HasForms
         return $schema
             ->statePath('data')
             ->components([
-                Section::make('Informasi Kontak Tampil di Website')
-                    ->description('Isi hanya dengan data resmi yang telah dikonfirmasi pengurus. Kosongkan bila belum terkonfirmasi — website akan menampilkan keterangan menunggu konfirmasi.')
+                Section::make('Profil Organisasi')
+                    ->description('Tampil di halaman Profil website publik bila halaman CMS Profil tidak diisi. Isi hanya data resmi terkonfirmasi.')
+                    ->schema([
+                        TextInput::make('org_name')->label('Nama Resmi Yayasan')->helperText('Contoh: Yayasan Marta Peduli Sumba.'),
+                        FileUpload::make('org_logo')->label('Logo Yayasan')->image()->disk('public')->directory('settings')->maxSize(2048)->helperText('Logo tampil di header website. Kosongkan untuk memakai inisial default.'),
+                        Textarea::make('org_vision')->label('Visi')->rows(3),
+                        Textarea::make('org_mission')->label('Misi')->rows(4),
+                        Textarea::make('org_history')->label('Sejarah Singkat')->rows(5),
+                        TextInput::make('org_established')->label('Tahun Berdiri / Dasar Hukum Singkat')->helperText('Contoh: Berdiri 2015 — sesuai akta.'),
+                    ])
+                    ->columns(1),
+                Section::make('Beranda Website')
+                    ->schema([
+                        TextInput::make('home_headline')->label('Judul Utama Beranda')->helperText('Kosongkan untuk memakai teks default.'),
+                        Textarea::make('home_subheadline')->label('Paragraf Pembuka Beranda')->rows(3),
+                    ])
+                    ->columns(1),
+                Section::make('Informasi Kontak & Donasi')
+                    ->description('Tampil di halaman Kontak website publik.')
                     ->schema([
                         Textarea::make('contact_address')->label('Alamat Resmi Yayasan')->rows(2),
                         TextInput::make('contact_email')->label('Email Resmi')->email(),
@@ -96,6 +123,15 @@ class PengaturanPublik extends Page implements HasForms
                 ['value' => ['value' => $data[$key] ?? null]],
             );
         }
+
+        $logo = $data['org_logo'] ?? null;
+        if (is_array($logo)) {
+            $logo = array_values($logo)[0] ?? null;
+        }
+        Setting::updateOrCreate(
+            ['key' => 'org_logo'],
+            ['value' => ['value' => $logo]],
+        );
 
         Notification::make()->title('Pengaturan publik tersimpan')->success()->send();
     }

@@ -15,11 +15,11 @@ class GeographicSeeder extends Seeder
      */
     public function run(): void
     {
-        $province = Province::updateOrCreate(
+        $province = Province::firstOrCreate(
             ['name' => 'Nusa Tenggara Timur'],
         );
 
-        Regency::updateOrCreate(
+        Regency::firstOrCreate(
             ['name' => 'Sumba Barat Daya', 'province_id' => $province->id],
         );
     }
