@@ -1,11 +1,17 @@
 <?php
 
+use App\Http\Controllers\PublicSiteController;
 use App\Models\Village;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicSiteController::class, 'home']);
+Route::get('/profil', [PublicSiteController::class, 'profil']);
+Route::get('/program', [PublicSiteController::class, 'programs']);
+Route::get('/berita', [PublicSiteController::class, 'news']);
+Route::get('/berita/{slug}', [PublicSiteController::class, 'newsShow']);
+Route::get('/transparansi', [PublicSiteController::class, 'transparency']);
+Route::get('/kontak', [PublicSiteController::class, 'contact']);
+Route::get('/halaman/{slug}', [PublicSiteController::class, 'page']);
 
 // Halaman lapangan PWA (petugas). Shell statis + IndexedDB; data hanya lewat API /api/pwa.
 Route::get('/lapangan', function () {
