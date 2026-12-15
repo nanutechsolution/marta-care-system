@@ -29,6 +29,7 @@ class Program extends Model
         'code',
         'name',
         'description',
+        'cover_path',
         'period_start',
         'period_end',
         'pic_employee_id',

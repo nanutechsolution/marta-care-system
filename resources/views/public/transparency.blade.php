@@ -3,39 +3,67 @@
 @section('title', 'Transparansi')
 
 @section('content')
-  <h1 class="text-3xl font-bold tabular-nums">Transparansi</h1>
-  <p class="mt-3 max-w-3xl text-neutral-600">
-    Ringkasan agregat dari data yang telah disetujui pengurus. Halaman ini tidak menampilkan data pribadi penerima manfaat maupun rincian transaksi.
-  </p>
+  <section class="relative overflow-hidden bg-forest-950 text-white">
+    <div class="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Terbuka dan dapat diperiksa</p>
+      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Transparansi adalah janji kami kepada para donatur dan masyarakat.</h1>
+      <p class="mt-5 max-w-2xl text-pretty leading-relaxed text-stone-300" data-reveal>Ringkasan agregat berikut diambil langsung dari data yang telah disetujui pengurus. Halaman ini tidak menampilkan data pribadi penerima manfaat maupun rincian transaksi perorangan.</p>
 
-  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="rounded-xl border border-neutral-200 bg-white p-5">
-      <p class="text-sm text-neutral-500">Program Aktif</p>
-      <p class="mt-1 text-3xl font-bold tabular-nums">{{ $activePrograms }}</p>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Program Aktif</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $activePrograms }}">0</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.08">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Kegiatan Selesai</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $finishedActivities }}">0</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.16">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Penerima Terverifikasi</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $verifiedBeneficiaries }}">0</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.24">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Total Kontribusi Tercatat</p>
+          <p class="mt-2 text-3xl font-extrabold tabular-nums sm:text-4xl">Rp {{ number_format((float) $totalContributions, 0, ',', '.') }}</p>
+        </div>
+      </div>
     </div>
-    <div class="rounded-xl border border-neutral-200 bg-white p-5">
-      <p class="text-sm text-neutral-500">Kegiatan Selesai</p>
-      <p class="mt-1 text-3xl font-bold tabular-nums">{{ $finishedActivities }}</p>
-    </div>
-    <div class="rounded-xl border border-neutral-200 bg-white p-5">
-      <p class="text-sm text-neutral-500">Penerima Terverifikasi</p>
-      <p class="mt-1 text-3xl font-bold tabular-nums">{{ $verifiedBeneficiaries }}</p>
-    </div>
-    <div class="rounded-xl border border-neutral-200 bg-white p-5">
-      <p class="text-sm text-neutral-500">Total Kontribusi Tercatat</p>
-      <p class="mt-1 text-2xl font-bold tabular-nums">Rp {{ number_format((float) $totalContributions, 0, ',', '.') }}</p>
-    </div>
-  </div>
+  </section>
 
-  @if ($programs->isNotEmpty())
-    <h2 class="mt-12 text-2xl font-bold">Program yang Berjalan</h2>
-    <ul class="mt-4 divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white">
-      @foreach ($programs as $program)
-        <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
-          <span class="font-semibold">{{ $program->name }}</span>
-          <span class="text-sm text-neutral-500">{{ $program->category?->name }} · {{ $program->period_start?->format('d/m/Y') }} — {{ $program->period_end?->format('d/m/Y') }}</span>
-        </li>
-      @endforeach
-    </ul>
-  @endif
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <h2 class="text-balance text-3xl font-extrabold tracking-tight" data-reveal>Program yang sedang berjalan</h2>
+    @if ($programs->isNotEmpty())
+      <ul class="mt-8 divide-y divide-stone-200 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200" data-reveal>
+        @foreach ($programs as $program)
+          <li class="flex flex-wrap items-center justify-between gap-3 px-6 py-5 transition hover:bg-sand-100">
+            <div class="flex items-center gap-4">
+              @if ($program->cover_path)
+                <img src="{{ asset('storage/'.$program->cover_path) }}" alt="" width="96" height="64" loading="lazy" class="hidden h-14 w-20 rounded-xl object-cover sm:block">
+              @endif
+              <div>
+                <p class="font-bold">{{ $program->name }}</p>
+                <p class="text-sm text-stone-500">{{ $program->category?->name }}</p>
+              </div>
+            </div>
+            <p class="text-sm font-semibold tabular-nums text-stone-600">{{ $program->period_start?->format('d/m/Y') }} — {{ $program->period_end?->format('d/m/Y') }}</p>
+          </li>
+        @endforeach
+      </ul>
+    @else
+      <p class="mt-8 rounded-3xl border border-dashed border-stone-300 bg-white p-8 text-stone-600" data-reveal>Belum ada program aktif yang diterbitkan.</p>
+    @endif
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>
+        <h3 class="text-xl font-extrabold">Bagaimana dana dicatat?</h3>
+        <p class="mt-3 leading-relaxed text-stone-600">Setiap penerimaan dan pengeluaran dijurnalkan dengan sistem akuntansi ganda (double-entry): total debit wajib sama dengan kredit, jurnal yang terposting tidak dapat diubah, dan koreksi dilakukan melalui jurnal reversal. Laporan keuangan disusun mengikuti ISAK 35 untuk entitas berorientasi nonlaba.</p>
+      </div>
+      <div class="rounded-3xl bg-forest-900 p-8 text-white" data-reveal data-delay="0.1">
+        <h3 class="text-xl font-extrabold">Ingin memeriksa lebih jauh?</h3>
+        <p class="mt-3 leading-relaxed text-emerald-100/90">Mitra dan donatur dapat meminta laporan program tertentu melalui halaman Kontak. Tim kami akan mengirimkannya setelah verifikasi kewenangan.</p>
+        <a href="{{ url('/kontak') }}" class="btn-active mt-6 inline-flex min-h-[48px] items-center rounded-full bg-white px-6 font-bold text-forest-900 transition hover:bg-emerald-50">Hubungi Yayasan</a>
+      </div>
+    </div>
+  </section>
 @endsection

@@ -6,9 +6,12 @@ use App\Models\Activity;
 use App\Models\Beneficiary;
 use App\Models\CmsPage;
 use App\Models\Contribution;
+use App\Models\GalleryItem;
+use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
 use App\Models\Setting;
+use App\Models\Village;
 use Illuminate\View\View;
 
 class PublicSiteController extends Controller
@@ -18,6 +21,14 @@ class PublicSiteController extends Controller
         return view('public.home', [
             'posts' => Post::published()->latest('published_at')->take(3)->get(),
             'programs' => Program::active()->with('category')->latest('period_start')->take(3)->get(),
+            'galleryItems' => GalleryItem::with('gallery')->latest('id')->take(8)->get(),
+            'partnerNames' => Partner::orderBy('name')->pluck('name'),
+            'stats' => [
+                'programs' => Program::active()->count(),
+                'beneficiaries' => Beneficiary::where('verification_status', 'terverifikasi')->count(),
+                'activities' => Activity::where('status', 'selesai')->count(),
+                'villages' => Village::count(),
+            ],
             'headline' => Setting::getString('home_headline', 'Melayani masyarakat Sumba Barat Daya dengan kepedulian dan keterbukaan.'),
             'subheadline' => Setting::getString('home_subheadline', 'Yayasan Marta Peduli Sumba bekerja melalui program sosial dan kegiatan lapangan. Halaman ini menampilkan program aktif, berita terbaru, dan ringkasan transparansi yang telah disetujui pengurus.'),
         ]);

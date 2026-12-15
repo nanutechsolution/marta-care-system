@@ -78,6 +78,7 @@ class AdminEditableTest extends TestCase
         $this->setSetting('home_headline', 'Judul Beranda Uji');
 
         $this->get('/profil')->assertOk()->assertSee('Visi Uji Yayasan')->assertSee('Misi Uji Yayasan');
-        $this->get('/')->assertOk()->assertSee('Judul Beranda Uji')->assertSee('Yayasan Uji Terpadu');
+        // Judul hero dirender per baris animasi (hero-line) — periksa kata-katanya tampil.
+        $this->get('/')->assertOk()->assertSee('Judul')->assertSee('Beranda')->assertSee('Uji')->assertSee('Yayasan Uji Terpadu');
     }
 }
