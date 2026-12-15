@@ -21,8 +21,10 @@ class ProgramsTable
         return $table
             ->columns([
                 TextColumn::make('code')->label('Kode')->searchable()->sortable(),
-                TextColumn::make('name')->label('Nama Program')->searchable()->sortable()->weight('bold')->description(fn ($record) => $record->category.name),
-                TextColumn::make('status')->label('Status')->badge()
+                TextColumn::make('name')->label('Nama Program')->searchable()->sortable()->weight('bold')->description(fn ($record) => $record->category?->name),
+                TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn (string $state): string => match ($state) {
+                    'draft' => 'Draft', 'pending' => 'Menunggu Persetujuan', 'approved' => 'Disetujui', 'active' => 'Aktif', 'closed' => 'Ditutup', default => $state
+                })
                     ->color(fn (string $state): string => match ($state) {
                         'draft' => 'gray', 'pending' => 'warning', 'approved' => 'info', 'active' => 'success', 'closed' => 'danger', default => 'gray'
                     })

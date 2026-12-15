@@ -13,7 +13,7 @@ class AssistanceCategoryForm
         return $schema->components([
             Section::make('Kategori Bantuan')
                 ->schema([
-                    TextInput::make('name')->label('Nama Kategori')->maxLength(255)->required()->helperText('Contoh: Sembako, Alat Kesehatan, Perlengkapan Sekolah.'),
+                    TextInput::make('name')->label('Nama Kategori')->maxLength(255)->unique(ignoreRecord: true)->required()->helperText('Contoh: Sembako, Alat Kesehatan, Perlengkapan Sekolah.'),
                     TextInput::make('unit')->label('Satuan Umum')->maxLength(255)->helperText('Contoh: paket, buah, dus.'),
                 ])
                 ->columns(2),

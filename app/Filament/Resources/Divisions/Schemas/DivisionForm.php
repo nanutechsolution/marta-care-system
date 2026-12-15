@@ -15,7 +15,7 @@ class DivisionForm
             Section::make('Data Divisi')
                 ->description('Unit kerja di lingkungan yayasan.')
                 ->schema([
-                    TextInput::make('name')->label('Nama Divisi')->maxLength(255)->required()->helperText('Contoh: Program, Keuangan, Administrasi.'),
+                    TextInput::make('name')->label('Nama Divisi')->maxLength(255)->unique(ignoreRecord: true)->required()->helperText('Contoh: Program, Keuangan, Administrasi.'),
                     Textarea::make('description')->label('Keterangan')->rows(3),
                 ])
                 ->columns(2),

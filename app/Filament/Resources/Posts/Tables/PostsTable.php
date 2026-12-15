@@ -16,7 +16,9 @@ class PostsTable
         return $table
             ->columns([
                 TextColumn::make('title')->label('Judul')->searchable()->sortable()->weight('bold'),
-                TextColumn::make('status')->label('Status')->badge()
+                TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn (string $state): string => match ($state) {
+                    'draft' => 'Draft', 'published' => 'Publis', default => $state
+                })
                     ->color(fn (string $state): string => match ($state) {
                         'draft' => 'gray', 'published' => 'success', default => 'gray'
                     })

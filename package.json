@@ -5,7 +5,8 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "test:pwa-browser": "node tests/browser/pwa-offline.mjs"
+        "test:pwa-browser": "node tests/browser/pwa-offline.mjs",
+        "test:crud-browser": "node tests/browser/crud-e2e.mjs"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

@@ -17,7 +17,7 @@ class ActivitiesTable
         return $table
             ->columns([
                 TextColumn::make('scheduled_at')->label('Jadwal')->dateTime('d/m/Y H:i')->sortable(),
-                TextColumn::make('name')->label('Nama Kegiatan')->searchable()->sortable()->weight('bold')->description(fn ($record) => $record->program.name),
+                TextColumn::make('name')->label('Nama Kegiatan')->searchable()->sortable()->weight('bold')->description(fn ($record) => $record->program?->name),
                 TextColumn::make('village.name')->label('Desa Lokasi')->sortable(),
                 TextColumn::make('status')->label('Status')->badge()
                     ->color(fn (string $state): string => match ($state) {

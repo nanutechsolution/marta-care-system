@@ -24,7 +24,9 @@ class JournalEntriesTable
                 TextColumn::make('journal_number')->label('Nomor Jurnal')->searchable()->weight('bold'),
                 TextColumn::make('fund.name')->label('Dana')->searchable(),
                 TextColumn::make('description')->label('Keterangan')->limit(40)->placeholder('-'),
-                TextColumn::make('status')->label('Status')->badge()
+                TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn (string $state): string => match ($state) {
+                    'draft' => 'Draft', 'posted' => 'Terposting', 'reversed' => 'Telah Direversal', default => $state
+                })
                     ->color(fn (string $state): string => match ($state) {
                         'draft' => 'gray',
                         'posted' => 'success',

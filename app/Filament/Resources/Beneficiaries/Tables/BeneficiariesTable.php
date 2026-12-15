@@ -18,7 +18,9 @@ class BeneficiariesTable
             ->columns([
                 TextColumn::make('full_name')->label('Nama Penerima')->searchable()->sortable()->weight('bold'),
                 TextColumn::make('village.full_name')->label('Desa/Kelurahan')->sortable(),
-                TextColumn::make('verification_status')->label('Verifikasi')->badge()
+                TextColumn::make('verification_status')->label('Verifikasi')->badge()->formatStateUsing(fn (string $state): string => match ($state) {
+                    'terverifikasi' => 'Terverifikasi', 'belum_terverifikasi' => 'Belum Terverifikasi', 'ditolak' => 'Ditolak', default => $state
+                })
                     ->color(fn (string $state): string => match ($state) {
                         'terverifikasi' => 'success', 'belum_terverifikasi' => 'warning', 'ditolak' => 'danger', default => 'gray'
                     })

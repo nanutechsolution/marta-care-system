@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\JournalEntries\Schemas;
 
+use App\Models\Account;
 use App\Models\AccountingPeriod;
 use Carbon\Carbon;
 use Filament\Forms\Components\DatePicker;
@@ -70,13 +71,19 @@ class JournalEntryForm
                 ->schema([
                     Repeater::make('lines')
                         ->label('Baris Jurnal')
-                        ->relationship()
+                        // Tanpa relationship(): baris disimpan oleh JournalService (create) / handleRecordUpdate (edit),
+                        // bukan oleh saveRelationships bawaan Filament yang dapat menggagalkan transaksi.
                         ->schema([
                             Select::make('account_id')
                                 ->label('Akun')
-                                ->relationship('account', 'name', fn ($query) => $query->where('is_postable', true)->where('is_active', true))
+                                ->options(fn (): array => Account::query()
+                                    ->where('is_postable', true)
+                                    ->where('is_active', true)
+                                    ->orderBy('code')
+                                    ->get()
+                                    ->mapWithKeys(fn ($account): array => [$account->getKey() => $account->code.' — '.$account->name])
+                                    ->all())
                                 ->searchable()
-                                ->preload()
                                 ->required(),
                             TextInput::make('debit')
                                 ->label('Debit (Rp)')

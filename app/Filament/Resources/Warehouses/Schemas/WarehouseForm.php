@@ -15,7 +15,7 @@ class WarehouseForm
         return $schema->components([
             Section::make('Data Gudang')
                 ->schema([
-                    TextInput::make('name')->label('Nama Gudang')->maxLength(255)->required()->helperText('Contoh: Gudang Tambolaka.'),
+                    TextInput::make('name')->label('Nama Gudang')->maxLength(255)->unique(ignoreRecord: true)->required()->helperText('Contoh: Gudang Tambolaka.'),
                     Select::make('village_id')->label('Desa/Kelurahan')->relationship('village', 'full_name')->searchable()->preload(),
                     Textarea::make('address')->label('Alamat')->rows(3),
                 ])

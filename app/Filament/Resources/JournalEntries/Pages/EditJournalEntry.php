@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\JournalEntries\Pages;
 
 use App\Filament\Resources\JournalEntries\JournalEntryResource;
+use App\Models\JournalEntry;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +19,27 @@ class EditJournalEntry extends EditRecord
         return [
             DeleteAction::make()->label('Hapus Draft'),
         ];
+    }
+
+    /**
+     * Repeater baris jurnal bukan relationship() — muat baris existing secara manual.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $record = $this->getRecord();
+
+        if ($record instanceof JournalEntry) {
+            $data['lines'] = $record->lines->map(fn ($line): array => [
+                'account_id' => $line->account_id,
+                'debit' => (string) $line->debit,
+                'credit' => (string) $line->credit,
+            ])->all();
+        }
+
+        return $data;
     }
 
     /**

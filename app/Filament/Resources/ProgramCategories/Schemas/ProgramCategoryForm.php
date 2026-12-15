@@ -14,7 +14,7 @@ class ProgramCategoryForm
         return $schema->components([
             Section::make('Kategori Program')
                 ->schema([
-                    TextInput::make('name')->label('Nama Kategori')->maxLength(255)->required()->helperText('Contoh: Kesehatan, Pendidikan, Kemanusiaan.'),
+                    TextInput::make('name')->label('Nama Kategori')->maxLength(255)->unique(ignoreRecord: true)->required()->helperText('Contoh: Kesehatan, Pendidikan, Kemanusiaan.'),
                     Textarea::make('description')->label('Keterangan')->rows(3),
                 ])
                 ->columns(2),
