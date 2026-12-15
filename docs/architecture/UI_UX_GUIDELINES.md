@@ -27,6 +27,20 @@ di atas pondasi Filament 5 (bukan template dashboard generik).
 - Indikator offline & status sinkron permanen terlihat; error bisa ditindaklanjuti (retry/foto ulang).
 - Kontras teks ≥4.5:1; jangan mengandalkan warna saja untuk status (tambah ikon/teks).
 
+## Implementasi Fase 3 (skill `ui-ux-pro-max`, 15-12-2026)
+
+Hasil pencarian design-system skill: pola **App Shell** (sidebar + filter bar + KPI strip + tabel data)
+diterima dan diterapkan; palet dark-OLED tertolak dengan alasan: penggunaan siang hari di lapangan
+Sumba, prinsip master prompt (clean, light, tanpa gradient dekoratif), dan Filament mendukung dark mode
+bawaan bila pengguna memilih. Yang diterapkan dari skill:
+
+- KPI strip dashboard: widget `StatsOverview` (Program Aktif, Kegiatan Bulan Ini, Penerima Manfaat, Mutasi Stok) — angka nyata dari DB, ikon Heroicon (bukan emoji).
+- Status selalu ikon + teks + warna (tidak warna saja) pada badge Program/Kegiatan/Beneficiary/Stok.
+- Setiap field sulit memakai `helperText` Bahasa Indonesia; error validasi inline dan input tidak hilang (perilaku Filament/Livewire).
+- Aksi berisiko (Ajukan/Setujui/Aktifkan/Tutup Program) memakai modal konfirmasi dengan ringkasan.
+- Tabel: pencarian, filter relevan, pagination bawaan, empty-state guidance ("Belum ada data … Gunakan tombol Tambah").
+- Design system tersimpan di `design-system/marta-care-system/MASTER.md` (hasil --persist skill).
+
 ## Website publik
 
 - Profesional, humanis, informasional; tanpa data pribadi penerima manfaat;
