@@ -1,0 +1,15 @@
+# IMPLEMENTATION ROADMAP — MARTA CARE SYSTEM
+
+| Fase | Isi | Gate selesai |
+|---|---|---|
+| 0 Discovery | Skill discovery, audit lingkungan/versi, ADR draft | **Selesai** (15-12-2026) |
+| 1 Architecture | Dokumen folder ini (overview, BRD, SRS, BPM, arsitektur, ERD, dictionary, matrix, accounting, PWA, UI/UX, security, testing, deployment, roadmap) | **Selesai** (15-12-2026), menunggu pengesahan CoA oleh bendahara |
+| 2 Foundation | Scaffold Laravel 13.47 + Filament 5.12.6 + Boost 2.11.1 + Shield 4.3.1; MySQL `marta_care`; branding panel; 12 role ter-seed; `audit_logs` + `AuditLogger`; Pest; `FoundationTest` | **Selesai** (test 5/5 lulus) |
+| 3 Core Business | Organization/Geo, Programs, Activities, Beneficiaries, Assistance/Inventory (migration per ERD + Resources + Policy + tests) | test hijau per modul |
+| 4 Accounting | CoA final (disahkan), funds, budgets, journal, ledger, laporan ISAK 35, rekonsiliasi, tutup periode | test matematis §ACCOUNTING_DESIGN lulus semua |
+| 5 PWA | Service worker, IndexedDB, sync API idempotent, konflik, indikator status | uji airplane-mode nyata + Lighthouse |
+| 6 M&E, Partners, CMS | Monitoring, portal mitra/donor, website publik + CMS | review konten publik tanpa data pribadi |
+| 7 QA | Suite penuh, browser test, security test, performa, UAT dengan pengurus | laporan QA + regression hijau |
+
+Urutan tidak dilompati: fondasi & dokumen arsitektur mendahului modul.
+Setiap fase ditutup laporan Completed/Partially Completed/Pending/Blocked (master prompt §17).
