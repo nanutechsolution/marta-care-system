@@ -8,7 +8,7 @@
       <p class="text-sm text-neutral-500">{{ $post->published_at?->format('d F Y') }}</p>
       <h1 class="mt-2 text-3xl font-bold">{{ $post->title }}</h1>
       @if ($post->cover_path)
-        <img src="{{ asset('storage/'.$post->cover_path) }}" alt="" class="mt-6 w-full rounded-xl object-cover">
+        <img src="{{ asset('storage/'.$post->cover_path) }}" alt="{{ $post->title }}" width="1200" height="675" fetchpriority="high" class="mt-6 aspect-video w-full rounded-xl object-cover">
       @endif
       <div class="mt-6 whitespace-pre-line leading-relaxed text-neutral-800">{{ $post->body }}</div>
       <p class="mt-10"><a href="{{ url('/berita') }}" class="font-semibold text-emerald-700 hover:underline">← Kembali ke daftar berita</a></p>

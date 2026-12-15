@@ -4,7 +4,7 @@
 
 @section('content')
   <section class="max-w-3xl">
-    <h1 class="text-4xl font-bold leading-tight">{{ $headline }}</h1>
+    <h1 class="text-balance text-4xl font-bold leading-tight">{{ $headline }}</h1>
     <p class="mt-4 text-lg text-neutral-600">{{ $subheadline }}</p>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="{{ url('/program') }}" class="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">Lihat Program</a>
