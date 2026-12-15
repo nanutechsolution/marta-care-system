@@ -2,9 +2,13 @@
 
 namespace App\Filament\Resources\Distributions\Tables;
 
+use App\Models\Distribution;
+use App\Services\Inventory\DistributionService;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -30,6 +34,18 @@ class DistributionsTable
                 SelectFilter::make('status')->label('Status')->options(['draft' => 'Draft', 'terverifikasi' => 'Terverifikasi']),
             ])
             ->recordActions([
+                Action::make('verifikasi')
+                    ->label('Verifikasi & Kurangi Stok')
+                    ->icon('heroicon-o-check-badge')
+                    ->color('success')
+                    ->visible(fn (Distribution $record): bool => $record->status === 'draft' && auth()->user()?->hasAnyRole(['super_admin', 'koordinator_program', 'staf_program']))
+                    ->requiresConfirmation()
+                    ->modalHeading('Verifikasi distribusi ini?')
+                    ->modalDescription('Stok gudang asal akan dikurangi sesuai barang yang diserahkan. Tindakan ini tidak dapat dibalik dari distribusi.')
+                    ->action(function (Distribution $record): void {
+                        app(DistributionService::class)->verify(auth()->user(), $record);
+                        Notification::make()->title('Distribusi terverifikasi, stok diperbarui')->success()->send();
+                    }),
                 EditAction::make()->label('Ubah'),
             ])
             ->toolbarActions([

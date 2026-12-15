@@ -1,7 +1,7 @@
 /* MARTA CARE SYSTEM — service worker
  * Strategi: navigasi NetworkFirst (fallback cache → offline.html),
  * aset statis CacheFirst dengan expiration sederhana per versi cache. */
-const CACHE_VERSION = 'marta-v1';
+const CACHE_VERSION = 'marta-v2';
 const PRECACHE = [
   '/lapangan',
   '/offline.html',

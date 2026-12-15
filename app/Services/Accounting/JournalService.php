@@ -6,8 +6,10 @@ use App\Models\Account;
 use App\Models\AccountingPeriod;
 use App\Models\JournalEntry;
 use App\Models\User;
+use App\Notifications\JournalPostedNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class JournalService
@@ -74,6 +76,13 @@ class JournalService
             'posted_by' => $actor->getKey(),
             'posted_at' => now(),
         ]);
+
+        $recipients = User::role(['ketua_yayasan', 'super_admin'])
+            ->whereKeyNot($actor->getKey())
+            ->get();
+        if ($recipients->isNotEmpty()) {
+            Notification::send($recipients, new JournalPostedNotification($entry));
+        }
 
         return $entry->refresh();
     }

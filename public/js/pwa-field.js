@@ -14,6 +14,7 @@
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('drafts')) db.createObjectStore('drafts', { keyPath: 'clientId' });
+          if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'clientId' });
           if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
         };
         req.onsuccess = () => resolve(req.result);
@@ -106,6 +107,18 @@
       createdAt: new Date().toISOString(),
     };
     await storePut('drafts', draft);
+
+    const foto = $('f_foto')?.files?.[0];
+    if (foto) {
+      await storePut('photos', {
+        clientId: crypto.randomUUID(),
+        blob: foto,
+        entity_type: 'beneficiary',
+        entity_client_id: draft.clientId,
+        caption: `Foto ${payload.full_name}`,
+      });
+    }
+
     $('formMsg').textContent = 'Draft tersimpan di perangkat. Akan tersinkron saat online.';
     $('beneficiaryForm').reset();
     await renderQueue();
@@ -115,7 +128,7 @@
   async function syncNow() {
     if (!navigator.onLine || !token()) { await renderQueue(); return; }
     const drafts = (await storeAll('drafts')).filter((d) => d.status === 'pending' || d.status === 'failed');
-    if (!drafts.length) { await renderQueue(); return; }
+    if (!drafts.length) { await uploadQueuedPhotos(); await renderQueue(); return; }
 
     try {
       const res = await fetch('/api/pwa/sync', {
@@ -142,10 +155,31 @@
         }
       }
       $('formMsg').textContent = 'Sinkronisasi selesai.';
+      await uploadQueuedPhotos();
     } catch (e) {
       $('formMsg').textContent = `Belum tersinkron: ${e.message} Data tetap aman di perangkat.`;
     }
     await renderQueue();
+  }
+
+  async function uploadQueuedPhotos() {
+    const photos = await storeAll('photos');
+    for (const photo of photos) {
+      try {
+        const form = new FormData();
+        form.append('client_id', photo.clientId);
+        form.append('entity_type', photo.entity_type);
+        if (photo.entity_client_id) form.append('entity_client_id', photo.entity_client_id);
+        form.append('caption', photo.caption || 'Foto Lapangan');
+        form.append('file', photo.blob, 'foto.jpg');
+        const res = await fetch('/api/pwa/photos', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token()}` },
+          body: form,
+        });
+        if (res.ok) await storeDelete('photos', photo.clientId);
+      } catch (e) { /* foto tetap di antrean untuk percobaan berikut */ }
+    }
   }
 
   async function login() {

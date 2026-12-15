@@ -4,6 +4,8 @@ namespace App\Services\Programs;
 
 use App\Models\Program;
 use App\Models\User;
+use App\Notifications\ProgramSubmittedNotification;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class ProgramApprovalService
@@ -13,6 +15,11 @@ class ProgramApprovalService
         $this->assertStatus($program, Program::STATUS_DRAFT, 'Hanya program draft yang dapat diajukan.');
 
         $program->update(['status' => Program::STATUS_PENDING]);
+
+        $recipients = User::role(['ketua_yayasan', 'super_admin'])->get();
+        if ($recipients->isNotEmpty()) {
+            Notification::send($recipients, new ProgramSubmittedNotification($program));
+        }
 
         return $program->refresh();
     }

@@ -14,6 +14,7 @@ class Distribution extends Model
     protected $fillable = [
         'activity_id',
         'beneficiary_id',
+        'warehouse_id',
         'distributed_at',
         'distributed_by',
         'status',
@@ -28,6 +29,11 @@ class Distribution extends Model
     public function beneficiary(): BelongsTo
     {
         return $this->belongsTo(Beneficiary::class);
+    }
+
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class);
     }
 
     public function distributor(): BelongsTo

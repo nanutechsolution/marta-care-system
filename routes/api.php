@@ -8,6 +8,7 @@ Route::prefix('pwa')->group(function (): void {
 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('sync', [PwaSyncController::class, 'sync']);
+        Route::post('photos', [PwaSyncController::class, 'uploadPhoto']);
         Route::get('assignments', [PwaSyncController::class, 'assignments']);
         Route::get('villages', [PwaSyncController::class, 'villages']);
     });

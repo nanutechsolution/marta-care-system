@@ -82,6 +82,9 @@
       <input id="f_keluarga" type="number" min="1" inputmode="numeric">
       <label for="f_alamat">Alamat Lengkap</label>
       <textarea id="f_alamat" rows="2"></textarea>
+      <label for="f_foto">Foto Penerima / Kegiatan (opsional)</label>
+      <input id="f_foto" type="file" accept="image/*" capture="environment">
+      <p class="muted">Foto tersimpan di HP saat offline dan terunggah saat tersinkron.</p>
       <p id="formMsg" class="msg" role="alert"></p>
       <button id="saveDraftBtn" type="button">Simpan Draft</button>
     </form>

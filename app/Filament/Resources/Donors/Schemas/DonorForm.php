@@ -16,6 +16,7 @@ class DonorForm
                 ->description('')
                 ->schema([
                     TextInput::make('name')->label('Nama Donor')->maxLength(255)->required(),
+                    Select::make('user_id')->label('Akun Portal Donor')->relationship('user', 'name')->searchable()->preload()->helperText('Akun login ber-role Donor yang dapat melihat kontribusi miliknya di portal.'),
                     Select::make('type')->label('Jenis')->options(['individu' => 'Individu', 'lembaga' => 'Lembaga']),
                     TextInput::make('contact_info')->label('Kontak (email/HP)')->maxLength(255),
                 ])

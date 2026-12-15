@@ -7,6 +7,7 @@ use App\Models\Activity;
 use App\Models\ActivityParticipant;
 use App\Models\ActivityReport;
 use App\Models\Beneficiary;
+use App\Models\Document;
 use App\Models\Employee;
 use App\Models\PwaSyncRecord;
 use App\Models\User;
@@ -100,6 +101,63 @@ class PwaSyncController extends Controller
         }
 
         return response()->json(['results' => $results]);
+    }
+
+    /**
+     * Unggah foto lapangan (multipart). Idempoten per client_id foto:
+     * pengiriman ulang mengembalikan dokumen yang sama.
+     */
+    public function uploadPhoto(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'client_id' => ['required', 'uuid'],
+            'file' => ['required', 'file', 'image', 'max:10240'],
+            'entity_type' => ['required', 'string', 'in:beneficiary,activity_report,distribution,activity'],
+            'entity_client_id' => ['nullable', 'string'],
+            'caption' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $existing = PwaSyncRecord::where('client_id', $data['client_id'])->first();
+
+        if ($existing) {
+            return response()->json([
+                'client_id' => $existing->client_id,
+                'status' => $existing->status,
+                'document_id' => $existing->server_record_id,
+            ]);
+        }
+
+        $path = $request->file('file')->store('pwa-photos', 'public');
+
+        $document = Document::create([
+            'title' => $data['caption'] ?? 'Foto Lapangan',
+            'category' => 'Foto Lapangan',
+            'file_path' => $path,
+            'mime' => $request->file('file')->getMimeType(),
+            'uploaded_by' => $request->user()->getKey(),
+            'classification' => Document::CLASS_INTERNAL,
+            'description' => 'Diunggah dari PWA lapangan. Jenis: '.$data['entity_type'].(($data['entity_client_id'] ?? null) ? ' ('.$data['entity_client_id'].')' : ''),
+        ]);
+
+        PwaSyncRecord::create([
+            'client_id' => $data['client_id'],
+            'user_id' => $request->user()->getKey(),
+            'entity_type' => 'photo',
+            'entity_client_id' => $data['entity_client_id'] ?? null,
+            'payload_hash' => hash('sha256', $path),
+            'payload' => ['caption' => $data['caption'] ?? null, 'entity_type' => $data['entity_type']],
+            'status' => PwaSyncRecord::STATUS_SYNCED,
+            'server_record_type' => $document->getMorphClass(),
+            'server_record_id' => $document->getKey(),
+            'synced_at' => now(),
+        ]);
+
+        return response()->json([
+            'client_id' => $data['client_id'],
+            'status' => 'synced',
+            'document_id' => $document->getKey(),
+            'path' => $path,
+        ], 201);
     }
 
     /**

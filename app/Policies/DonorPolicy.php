@@ -10,11 +10,17 @@ class DonorPolicy
 {
     public function viewAny(User $user): Response
     {
-        return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi']);
+        return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi', 'donor']);
     }
 
     public function view(User $user, Donor $record): Response
     {
+        if ($user->hasRole('donor') && ! $user->hasAnyRole(['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi'])) {
+            return $record->user_id === $user->getKey()
+                ? Response::allow()
+                : Response::deny('Donor hanya dapat melihat profilnya sendiri.');
+        }
+
         return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi']);
     }
 

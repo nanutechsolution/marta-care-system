@@ -10,11 +10,17 @@ class PartnerPolicy
 {
     public function viewAny(User $user): Response
     {
-        return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi', 'koordinator_program']);
+        return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi', 'koordinator_program', 'mitra']);
     }
 
     public function view(User $user, Partner $record): Response
     {
+        if ($user->hasRole('mitra') && ! $user->hasAnyRole(['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi', 'koordinator_program'])) {
+            return $record->user_id === $user->getKey()
+                ? Response::allow()
+                : Response::deny('Mitra hanya dapat melihat profilnya sendiri.');
+        }
+
         return $this->allows($user, ['super_admin', 'ketua_yayasan', 'sekretaris', 'bendahara', 'auditor', 'pengelola_publikasi', 'koordinator_program']);
     }
 
