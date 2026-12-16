@@ -298,12 +298,21 @@ button:active, .btn-active:active {
     color: #047857;
     text-decoration: underline;
     text-underline-offset: 3px;
+    overflow-wrap: anywhere;
 }
 
 .rich-body img {
     margin-top: 1.5rem;
     width: 100%;
+    height: auto;
     border-radius: 1rem;
+}
+
+/* Konten admin (RichEditor) tidak boleh melebar melewati layar ponsel. */
+.rich-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .rich-body strong {

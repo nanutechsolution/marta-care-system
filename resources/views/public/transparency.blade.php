@@ -77,8 +77,8 @@
             @php($max = max(1, $programStats->max('finished_activities_count')))
             <li>
               <div class="flex items-baseline justify-between gap-4">
-                <span class="font-bold">{{ $stat->name }}</span>
-                <span class="tabular-nums text-sm font-bold text-forest-800">{{ $stat->finished_activities_count }} kegiatan</span>
+                <span class="min-w-0 font-bold">{{ $stat->name }}</span>
+                <span class="shrink-0 whitespace-nowrap tabular-nums text-sm font-bold text-forest-800">{{ $stat->finished_activities_count }} kegiatan</span>
               </div>
               <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-sand-200" role="img" aria-label="{{ $stat->finished_activities_count }} kegiatan selesai dari total tertinggi {{ $max }}">
                 <div data-bar class="h-full rounded-full bg-emerald-600" style="width: {{ round($stat->finished_activities_count / $max * 100) }}%"></div>

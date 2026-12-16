@@ -135,6 +135,30 @@ sentuh kecil, 0 input berfont &lt;16px (anti zoom iOS), 0 error konsol, 0
 gambar rusak**. Poles tambahan: badge kategori 11px→12px, umpan balik
 tekan `a:active` pada pointer coarse.
 
+## Audit mobile mendalam: Berita Detail, Transparansi, Kontak
+
+Audit per segmen gulir (atas/tengah/bawah/dasar) di 390px + cek otomatis
+360px memakai `tests/browser/mobile-3pages.mjs` (elemen melebar keluar
+layar di luar scroller, target sentuh &lt;44px, font input &lt;16px, gambar
+rusak, interaksi nyata):
+
+- **Berita detail**: mini-bar mobile yang tadinya terus tampil hingga
+  menutupi bar bawah footer kini disembunyikan saat footer terlihat
+  (observer footer + `inert`), terverifikasi `barTop = tinggi viewport`
+  dan inert di dasar halaman. Anchor drawer Transparansi mendarat tepat
+  di bawah header sticky (`elTop=104`), tombol salin tautan memberi
+  umpan balik, chip kategori kini `min-h-[44px]`.
+- **Transparansi**: label bar statistik tidak lagi membungkus angka
+  ("0 kegiatan" satu baris; nama program `min-w-0`, angka `shrink-0`).
+- **Kontak**: alamat pada caption peta membungkus dua baris (tidak lagi
+  terpotong satu baris); overlay klik-untuk-aktifkan peta terverifikasi.
+- **Konten RichEditor**: tautan panjang `overflow-wrap:anywhere`, gambar
+  `height:auto`, dan tabel dibungkus gulir horizontal internal — konten
+  admin tidak bisa melebar melewati layar ponsel.
+
+Hasil akhir ketiga halaman (390 &amp; 360px): 0 overflow, 0 elemen melebar,
+0 target kecil, 0 input kecil, 0 gambar rusak, 0 error konsol.
+
 ## Halaman yang sudah konsisten (tidak diubah)
 
 Home, Profil Yayasan, Berita (daftar + detail), Kontak, Galeri, Pencarian —

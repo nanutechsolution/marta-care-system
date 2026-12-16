@@ -323,12 +323,30 @@ gsap.registerPlugin(ScrollTrigger);
 
   if (miniBar && titleEl && 'IntersectionObserver' in window) {
     miniBar.inert = true;
+    let pastTitle = false;
+    let footerVisible = false;
+    const applyMiniBarState = () => {
+      const show = pastTitle && !footerVisible;
+      miniBar.style.translate = show ? '0 0' : '0 100%';
+      miniBar.inert = !show;
+    };
     const observer = new IntersectionObserver((entries) => {
       const past = entries[0] && !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-      miniBar.style.translate = past ? '0 0' : '0 100%';
-      miniBar.inert = !past;
+      pastTitle = Boolean(past);
+      applyMiniBarState();
     }, { threshold: 0 });
     observer.observe(titleEl);
+
+    // Sembunyikan mini-bar saat footer terlihat agar tidak menutupi
+    // bar bawah footer (hak cipta) di dasar halaman.
+    const footer = document.querySelector('footer');
+    if (footer) {
+      const footerObserver = new IntersectionObserver((entries) => {
+        footerVisible = Boolean(entries[0]?.isIntersecting);
+        applyMiniBarState();
+      }, { threshold: 0, rootMargin: '0px 0px -72px 0px' });
+      footerObserver.observe(footer);
+    }
   }
 
   const feedback = (msg) => {

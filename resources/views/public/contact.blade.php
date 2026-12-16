@@ -107,7 +107,7 @@
           <figcaption class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
             <span class="min-w-0">
               <span class="block font-bold text-stone-900">Kantor Yayasan</span>
-              <span class="block truncate text-sm text-stone-500">{{ $address ?? 'Alamat kantor mengikuti pengaturan resmi yayasan.' }}</span>
+              <span class="block line-clamp-2 leading-snug text-sm text-stone-500">{{ $address ?? 'Alamat kantor mengikuti pengaturan resmi yayasan.' }}</span>
             </span>
             <span class="flex flex-wrap gap-2">
               <a href="https://www.google.com/maps/search/?api=1&query={{ $latitude }},{{ $longitude }}" target="_blank" rel="noopener"
