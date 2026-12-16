@@ -205,11 +205,24 @@ gsap.registerPlugin(ScrollTrigger);
   }
 
   const feedback = (msg) => {
-    ['shareFeedback', 'shareFeedbackMobile'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = msg;
+    document.querySelectorAll('[data-share-feedback]').forEach((el) => {
+      el.textContent = msg;
     });
   };
+
+  // Web Share native: tampilkan tombol hanya bila browser mendukungnya.
+  if (navigator.share) {
+    document.querySelectorAll('[data-native-share]').forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.share({ title: btn.dataset.shareTitle, url: btn.dataset.shareUrl });
+        } catch (e) {
+          if (e.name !== 'AbortError') feedback('Gagal membuka dialog bagikan.');
+        }
+      });
+    });
+  }
 
   document.querySelectorAll('[data-copy-link]').forEach((btn) => {
     btn.addEventListener('click', async () => {

@@ -58,7 +58,10 @@ class Phase6Test extends TestCase
         ]);
 
         $this->get('/berita')->assertOk()->assertSee('Berita Terbit Uji')->assertDontSee('Berita Draf Rahasia');
-        $this->get('/berita/berita-terbit')->assertOk()->assertSee('Isi berita terbit.');
+        $this->get('/berita/berita-terbit')->assertOk()->assertSee('Isi berita terbit.')
+            ->assertSee('Bagikan Berita Ini')
+            ->assertSee('wa.me', false)
+            ->assertSee('Salin Tautan');
         $this->get('/berita/berita-draf')->assertNotFound();
     }
 

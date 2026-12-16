@@ -96,11 +96,11 @@
         <aside class="hidden lg:block" aria-label="Ringkasan dan berita terkait">
           <div class="sticky top-28 space-y-8">
             <div class="rounded-3xl bg-white p-6 ring-1 ring-stone-200">
-              <h2 class="text-sm font-extrabold uppercase tracking-[0.16em] text-clay-600">Bagikan</h2>
-              <div class="mt-4 flex flex-wrap gap-2">
-                @include('public.partials.share-buttons', ['shareUrl' => $shareUrl, 'shareTitle' => $shareTitle])
+              <h2 class="text-sm font-extrabold uppercase tracking-[0.16em] text-clay-600">Bagikan Berita Ini</h2>
+              <p class="mt-2 text-sm leading-relaxed text-stone-500">Sebarkan kabar baik ini agar lebih banyak keluarga yang membutuhkan dapat menjangkaunya.</p>
+              <div class="mt-5">
+                @include('public.partials.share-buttons', ['shareUrl' => $shareUrl, 'shareTitle' => $shareTitle, 'variant' => 'stacked'])
               </div>
-              <p id="shareFeedback" class="mt-3 text-sm font-medium text-emerald-700" aria-live="polite"></p>
             </div>
 
             @if ($relatedPosts->isNotEmpty())
