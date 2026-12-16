@@ -7,16 +7,16 @@
     <p class="ghost-word pointer-events-none absolute -right-4 top-6 select-none text-[26vw] font-extrabold leading-none lg:text-[13rem]" aria-hidden="true">PROGRAM</p>
     <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Yang kami kerjakan</p>
-      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Program untuk Sumba Barat Daya yang lebih sehat dan berdaya.</h1>
+      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Program untuk Sumba Barat Daya yang lebih sehat dan berdaya.</h1>
       <p class="mt-5 max-w-2xl text-pretty leading-relaxed text-stone-300" data-reveal>Setiap program dirancang bersama masyarakat dan perangkat desa, dengan target terukur serta pendampingan kader setempat. Berikut program yang telah disetujui dan sedang berjalan.</p>
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
     @forelse ($programs as $i => $program)
-      <article class="lift mb-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200 md:grid-cols-5 {{ $i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : '' }}" data-reveal data-tilt>
+      <article class="lift stack-card mb-10 grid overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-stone-200 md:grid-cols-5 {{ $i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : '' }}" style="top: calc(5.5rem + {{ $i }} * 0.85rem)" data-reveal data-tilt>
         @if ($program->cover_path)
-          <img src="{{ asset('storage/'.$program->cover_path) }}" alt="Program {{ $program->name }}" width="1200" height="800" loading="lazy" class="h-60 w-full object-cover md:col-span-2 md:h-full">
+          <img data-clip src="{{ asset('storage/'.$program->cover_path) }}" alt="Program {{ $program->name }}" width="1200" height="800" loading="lazy" class="h-60 w-full object-cover md:col-span-2 md:h-full">
         @else
           <div class="grid h-60 place-items-center bg-forest-800 text-6xl font-extrabold text-white/30 md:col-span-2 md:h-full">{{ strtoupper(substr($program->name, 0, 1)) }}</div>
         @endif

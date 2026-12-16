@@ -7,7 +7,7 @@
     <div class="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Terbuka dan dapat diperiksa</p>
-      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Transparansi adalah janji kami kepada para donatur dan masyarakat.</h1>
+      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Transparansi adalah janji kami kepada para donatur dan masyarakat.</h1>
       <p class="mt-5 max-w-2xl text-pretty leading-relaxed text-stone-300" data-reveal>Ringkasan agregat berikut diambil langsung dari data yang telah disetujui pengurus. Halaman ini tidak menampilkan data pribadi penerima manfaat maupun rincian transaksi perorangan.</p>
 
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -74,6 +74,14 @@
         </ul>
       </div>
     @endif
+
+    <div class="mt-12 rounded-3xl bg-white p-8 ring-1 ring-stone-200 lg:p-10" data-reveal>
+      <h3 class="text-xl font-extrabold">Sebaran desa pendampingan</h3>
+      <p class="mt-2 text-sm text-stone-500">Ilustrasi sebaran desa wilayah kerja — titik berdenyut menandai desa aktif.</p>
+      <div class="mt-6">
+        @include('public.partials.village-map', ['villages' => $villages])
+      </div>
+    </div>
 
     <div class="mt-12 grid gap-6 lg:grid-cols-2">
       <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>

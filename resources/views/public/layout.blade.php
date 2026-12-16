@@ -26,6 +26,7 @@
 <body class="bg-sand-50 font-sans text-stone-900 antialiased">
   <a href="#konten" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:font-semibold focus:text-white">Lewati ke konten utama</a>
   <div class="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent" aria-hidden="true"><div id="pageProgress" class="h-full w-0 bg-clay-600"></div></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
   @php($orgName = \App\Models\Setting::getString('org_name', 'Yayasan Marta Peduli Sumba'))
   @php($orgLogo = \App\Models\Setting::getString('org_logo'))
@@ -55,7 +56,7 @@
                href="{{ url($path) }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
           @endforeach
         </nav>
-        <a href="{{ url('/kontak') }}" class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-clay-600 px-4 font-bold text-white shadow-sm transition hover:bg-clay-500 sm:px-5">Donasi</a>
+        <a href="{{ url('/kontak') }}" data-magnetic class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-clay-600 px-4 font-bold text-white shadow-sm transition hover:bg-clay-500 sm:px-5">Donasi</a>
         <button type="button" id="mobileMenuBtn" class="btn-active grid h-11 w-11 place-items-center rounded-full border border-stone-300 text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800 lg:hidden"
                 aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
           <svg id="iconMenuOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

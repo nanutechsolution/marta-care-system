@@ -22,6 +22,10 @@ html {
     scroll-behavior: smooth;
 }
 
+html, body {
+    overflow-x: clip;
+}
+
 ::selection {
     background: #059669;
     color: #ffffff;
@@ -99,9 +103,69 @@ button:active, .btn-active:active {
     animation-play-state: paused;
 }
 
+/* Kartu program bertumpuk saat digulir (sticky berjenjang via inline top). */
+.stack-card {
+    position: sticky;
+}
+
 /* Kartu tilt 3D halus (diaktifkan JS hanya untuk pointer presisi). */
 .tilt {
     transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Kursor glow lembut (diaktifkan JS hanya untuk pointer presisi). */
+.cursor-glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 520px;
+    height: 520px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0;
+    background: radial-gradient(circle, rgb(16 185 129 / 0.16) 0%, rgb(16 185 129 / 0.05) 40%, transparent 68%);
+    mix-blend-mode: screen;
+}
+
+/* Badge teks melingkar berputar pelan. */
+@keyframes spin-slow {
+    to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+    animation: spin-slow 18s linear infinite;
+}
+
+/* Pin peta desa berdenyut. */
+@keyframes pulse-ring {
+    0% { transform: scale(0.6); opacity: 0.7; }
+    80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.pulse-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 9999px;
+    background: #059669;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgb(5 150 105 / 0.55);
+    animation: pulse-ring 2.2s ease-out infinite;
+}
+
+/* Tombol magnetik: transisi transform ditangani CSS, posisi oleh JS. */
+[data-magnetic] {
+    transition: transform .25s cubic-bezier(0.23, 1, 0.32, 1);
     will-change: transform;
 }
 

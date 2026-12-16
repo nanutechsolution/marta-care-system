@@ -3,6 +3,54 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// --- Kursor glow (pointer presisi saja; mati pada reduced-motion) ---
+(function initCursorGlow() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  let tx = window.innerWidth / 2;
+  let ty = window.innerHeight / 3;
+  let x = tx;
+  let y = ty;
+  let visible = false;
+
+  window.addEventListener('mousemove', (event) => {
+    tx = event.clientX;
+    ty = event.clientY;
+    if (!visible) {
+      visible = true;
+      glow.style.opacity = '1';
+    }
+  }, { passive: true });
+
+  (function loop() {
+    x += (tx - x) * 0.12;
+    y += (ty - y) * 0.12;
+    glow.style.transform = `translate(${x - 260}px, ${y - 260}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// --- Tombol magnetik: bergeser lembut mendekati kursor ---
+(function initMagnetic() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  document.querySelectorAll('[data-magnetic]').forEach((el) => {
+    el.addEventListener('mousemove', (event) => {
+      const rect = el.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.28}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+})();
+
 // --- Progress gulir global (semua halaman publik) ---
 (function initPageProgress() {
   const bar = document.getElementById('pageProgress');
@@ -209,6 +257,56 @@ if (!prefersReducedMotion) {
           scrub: true,
         },
       });
+  });
+
+  // Clip-reveal gambar: terbuka dari bawah saat masuk viewport.
+  gsap.utils.toArray('[data-clip]').forEach((el) => {
+    gsap.fromTo(el,
+      { clipPath: 'inset(0 0 100% 0)' },
+      {
+        clipPath: 'inset(0 0 0% 0)',
+        duration: 1.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      });
+  });
+
+  // Text-scramble heading: huruf acak terselesaikan kiri→kanan saat pertama terlihat.
+  const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
+  gsap.utils.toArray('[data-scramble]').forEach((el) => {
+    const original = el.textContent.trim();
+    if (!original) return;
+    el.setAttribute('aria-label', original);
+    const span = document.createElement('span');
+    span.setAttribute('aria-hidden', 'true');
+    el.textContent = '';
+    el.appendChild(span);
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter() {
+        const state = { frame: 0 };
+        const totalFrames = 22;
+        gsap.to(state, {
+          frame: totalFrames,
+          duration: 0.7,
+          ease: 'none',
+          onUpdate() {
+            const resolved = Math.floor((state.frame / totalFrames) * original.length);
+            let out = original.slice(0, resolved);
+            for (let i = resolved; i < original.length; i++) {
+              out += original[i] === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+            span.textContent = out;
+          },
+          onComplete() {
+            span.textContent = original;
+          },
+        });
+      },
+    });
   });
 
   // Counter angka dampak.

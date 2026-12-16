@@ -22,6 +22,7 @@ class PublicSiteController extends Controller
             'posts' => Post::published()->latest('published_at')->take(3)->get(),
             'programs' => Program::active()->with('category')->latest('period_start')->take(3)->get(),
             'galleryItems' => GalleryItem::with('gallery')->latest('id')->take(8)->get(),
+            'villages' => Village::with('district.regency')->orderBy('name')->take(14)->get(),
             'partnerNames' => Partner::orderBy('name')->pluck('name'),
             'stats' => [
                 'programs' => Program::active()->count(),
@@ -112,6 +113,7 @@ class PublicSiteController extends Controller
             'verifiedBeneficiaries' => Beneficiary::where('verification_status', 'terverifikasi')->count(),
             'totalContributions' => bcadd((string) Contribution::sum('amount'), '0', 2),
             'programs' => Program::active()->with('category')->orderBy('name')->get(),
+            'villages' => Village::with('district.regency')->orderBy('name')->take(14)->get(),
             'programStats' => Program::active()
                 ->withCount(['activities as finished_activities_count' => fn ($q) => $q->where('status', 'selesai')])
                 ->orderByDesc('finished_activities_count')

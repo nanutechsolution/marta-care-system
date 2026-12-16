@@ -164,7 +164,7 @@
       <p class="ghost-word pointer-events-none absolute -right-4 top-6 select-none text-[26vw] font-extrabold leading-none lg:text-[13rem]" aria-hidden="true">BERITA</p>
       <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Kabar terbaru</p>
-        <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Berita dari desa-desa mitra.</h1>
+        <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Berita dari desa-desa mitra.</h1>
       </div>
     </section>
 
@@ -173,7 +173,7 @@
         @php($featured = $posts->first())
         <article class="lift group mb-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200 lg:grid-cols-2" data-reveal data-tilt>
           @if ($featured->cover_path)
-            <div class="overflow-hidden">
+            <div class="overflow-hidden" data-clip>
               <img src="{{ asset('storage/'.$featured->cover_path) }}" alt="Ilustrasi berita: {{ $featured->title }}" width="1200" height="750" loading="lazy" class="aspect-[16/10] h-full w-full object-cover transition duration-500 group-hover:scale-105 lg:aspect-auto">
             </div>
           @endif
@@ -189,7 +189,7 @@
         @forelse ($posts->skip(1) as $i => $item)
           <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-delay="{{ ($i % 3) * 0.08 }}">
             @if ($item->cover_path)
-              <div class="overflow-hidden">
+              <div class="overflow-hidden" data-clip>
                 <img src="{{ asset('storage/'.$item->cover_path) }}" alt="Ilustrasi berita: {{ $item->title }}" width="1200" height="750" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105">
               </div>
             @endif

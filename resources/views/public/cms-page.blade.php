@@ -6,7 +6,7 @@
   @if ($page)
     <section class="bg-forest-950 text-white">
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h1 class="max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>{{ $page->title }}</h1>
+        <h1 class="max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>{{ $page->title }}</h1>
       </div>
     </section>
     <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
