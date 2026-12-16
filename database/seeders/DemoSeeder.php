@@ -654,6 +654,10 @@ class DemoSeeder extends Seeder
     {
         $this->realPhoto('hero', 'rice terraces green landscape indonesia')
             ?? $this->makeCover('demo/hero.png', 21, 1920, 1080);
+        $this->realPhoto('profil-hero', 'mother children smiling happy family')
+            ?? $this->makeCover('demo/profil-hero.png', 31, 1920, 1080);
+        $this->realPhoto('tentang-rumah', 'sumba traditional house village')
+            ?? $this->makeCover('demo/tentang-rumah.png', 32, 1200, 800);
         CmsPage::firstOrCreate(
             ['slug' => 'profil'],
             [

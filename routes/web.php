@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicSiteController::class, 'home']);
 Route::get('/profil', [PublicSiteController::class, 'profil']);
 Route::get('/program', [PublicSiteController::class, 'programs']);
+Route::get('/kegiatan', [PublicSiteController::class, 'activities']);
 Route::get('/berita', [PublicSiteController::class, 'news']);
 Route::get('/berita/{slug}', [PublicSiteController::class, 'newsShow']);
 Route::get('/transparansi', [PublicSiteController::class, 'transparency']);

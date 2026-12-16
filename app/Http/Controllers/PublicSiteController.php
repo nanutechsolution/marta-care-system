@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Beneficiary;
 use App\Models\CmsPage;
 use App\Models\Contribution;
+use App\Models\Division;
 use App\Models\GalleryItem;
 use App\Models\Partner;
 use App\Models\Post;
@@ -47,9 +48,12 @@ class PublicSiteController extends Controller
             'org_established' => Setting::getString('org_established'),
         ]);
 
+        $divisions = Division::with(['positions.employees'])->orderBy('name')->get();
+
         return view('public.cms-page', [
             'page' => $page,
             'profile' => $profile,
+            'divisions' => $divisions,
             'fallback' => 'Profil resmi yayasan belum diisi pengurus. Sekretaris atau Pengelola Publikasi dapat melengkapinya melalui panel admin (menu Konten Publik → Pengaturan Publik, atau Halaman Profil).',
         ]);
     }
@@ -136,6 +140,15 @@ class PublicSiteController extends Controller
                 'tiktok' => Setting::getString('social_tiktok'),
                 'x' => Setting::getString('social_x'),
             ]),
+        ]);
+    }
+
+    public function activities(): View
+    {
+        return view('public.activities', [
+            'activities' => Activity::with(['program.category', 'village.district'])
+                ->orderByDesc('scheduled_at')
+                ->paginate(9),
         ]);
     }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="MARTA CARE SYSTEM — Yayasan Marta Peduli Sumba, Sumba Barat Daya. Program kesehatan, pendidikan, air bersih dan pemberdayaan keluarga, dengan transparansi penuh.">
+  <meta name="description" content="@yield('meta_description', 'MARTA CARE SYSTEM — Yayasan Marta Peduli Sumba, Sumba Barat Daya. Program kesehatan, pendidikan, air bersih dan pemberdayaan keluarga, dengan transparansi penuh.')">
   <title>@yield('title', 'MARTA CARE SYSTEM') — Yayasan Marta Peduli Sumba</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,14 +56,17 @@
 
       <div class="flex items-center gap-2">
         <nav class="hidden items-center gap-x-1 text-sm font-medium text-stone-700 lg:flex" aria-label="Navigasi utama">
-          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil'], ['/program', 'Program'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
+          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil Yayasan'], ['/program', 'Program'], ['/kegiatan', 'Kegiatan'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
           @foreach ($navItems as [$path, $label])
             @php($active = ($path === '/' && trim(request()->path(), '/') === '') || ($path !== '/' && request()->is(trim($path, '/')) || request()->is(trim($path, '/').'/*')))
             <a class="inline-flex min-h-[44px] items-center rounded-lg px-3 transition-colors hover:text-emerald-800 {{ $active ? 'font-bold text-emerald-800 underline decoration-emerald-600 decoration-2 underline-offset-8' : '' }}"
                href="{{ url($path) }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
           @endforeach
         </nav>
-        <a href="{{ url('/kontak') }}" data-magnetic class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-clay-600 px-4 font-bold text-white shadow-sm transition hover:bg-clay-500 sm:px-5">Donasi</a>
+        <a href="{{ url('/kontak') }}" data-magnetic class="btn-active inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-clay-600 px-4 font-bold text-white shadow-sm transition hover:bg-clay-500 sm:px-5">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.3 5.5 5.6 5c1.9-.3 3.7.6 4.9 2l1.5 1.7L13.5 7c1.2-1.4 3-2.3 4.9-2 3.3.5 5.2 3.9 3.6 7-2.5 4.4-10 9-10 9Z" transform="scale(0.92) translate(1 1)"/></svg>
+          Dukungan Kami
+        </a>
         <button type="button" id="mobileMenuBtn" class="btn-active grid h-11 w-11 place-items-center rounded-full border border-stone-300 text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800 lg:hidden"
                 aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
           <svg id="iconMenuOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -75,7 +78,7 @@
     <div id="mobileMenu" data-open="false" class="border-t border-stone-200 lg:hidden">
       <div>
         <nav class="px-4 py-3 sm:px-6" aria-label="Navigasi mobile">
-          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil'], ['/program', 'Program'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
+          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil Yayasan'], ['/program', 'Program'], ['/kegiatan', 'Kegiatan'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
           <ul class="divide-y divide-stone-100">
             @foreach ($navItems as [$path, $label])
               @php($active = ($path === '/' && trim(request()->path(), '/') === '') || ($path !== '/' && request()->is(trim($path, '/')) || request()->is(trim($path, '/').'/*')))
@@ -124,6 +127,7 @@
         <ul class="mt-4 space-y-1 text-sm">
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/profil') }}">Profil Yayasan</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/program') }}">Program</a></li>
+          <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/kegiatan') }}">Kegiatan</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/berita') }}">Berita Kegiatan</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/transparansi') }}">Transparansi</a></li>
         </ul>
