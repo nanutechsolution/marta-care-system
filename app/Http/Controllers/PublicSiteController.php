@@ -308,15 +308,28 @@ class PublicSiteController extends Controller
 
     public function contact(): View
     {
+        $phone = Setting::getString('contact_phone');
+        $phoneDigits = $phone ? preg_replace('/[^0-9]/', '', $phone) : '';
+        $whatsappUrl = '';
+
+        if ($phoneDigits) {
+            $international = str_starts_with($phoneDigits, '0') ? '62'.substr($phoneDigits, 1) : $phoneDigits;
+            $whatsappUrl = 'https://wa.me/'.$international;
+        }
+
         return view('public.contact', [
-            'address' => Setting::getValue('contact_address'),
-            'email' => Setting::getValue('contact_email'),
-            'phone' => Setting::getValue('contact_phone'),
+            'address' => Setting::getString('contact_address'),
+            'email' => Setting::getString('contact_email'),
+            'phone' => $phone,
+            'hours' => Setting::getString('contact_hours'),
+            'whatsappUrl' => $whatsappUrl,
+            'donationInfo' => Setting::getString('donation_info'),
             'latitude' => Setting::getString('contact_latitude', '-9.4046000'),
             'longitude' => Setting::getString('contact_longitude', '119.2570000'),
             'socials' => array_filter([
-                'instagram' => Setting::getString('social_instagram'),
                 'facebook' => Setting::getString('social_facebook'),
+                'instagram' => Setting::getString('social_instagram'),
+                'whatsapp' => $whatsappUrl,
                 'youtube' => Setting::getString('social_youtube'),
                 'tiktok' => Setting::getString('social_tiktok'),
                 'x' => Setting::getString('social_x'),
