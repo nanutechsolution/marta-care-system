@@ -14,7 +14,7 @@ class Village extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['district_id', 'name', 'postal_code'];
+    protected $fillable = ['district_id', 'name', 'postal_code', 'latitude', 'longitude'];
 
     public function district(): BelongsTo
     {
@@ -34,6 +34,19 @@ class Village extends Model
     public function warehouses(): HasMany
     {
         return $this->hasMany(Warehouse::class);
+    }
+
+    public function scopeWithCoordinates($query)
+    {
+        return $query->whereNotNull('latitude')->whereNotNull('longitude');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
+        ];
     }
 
     protected function fullName(): Attribute

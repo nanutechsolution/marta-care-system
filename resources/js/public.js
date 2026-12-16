@@ -1,7 +1,50 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// --- Peta sebaran desa (Leaflet + OpenStreetMap) ---
+(function initVillageMap() {
+  const el = document.getElementById('villageMap');
+  const dataEl = document.getElementById('villageMapData');
+  if (!el || !dataEl) return;
+
+  let villages = [];
+  try {
+    villages = JSON.parse(dataEl.textContent || '[]');
+  } catch {
+    return;
+  }
+  if (!villages.length) return;
+
+  const map = L.map(el, { scrollWheelZoom: false }).setView([villages[0].lat, villages[0].lng], 10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  const points = villages.map((v) => [v.lat, v.lng]);
+  const pin = L.divIcon({
+    className: '',
+    html: '<span class="map-pin"></span>',
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+  });
+
+  villages.forEach((v) => {
+    L.marker([v.lat, v.lng], { icon: pin })
+      .addTo(map)
+      .bindPopup(`<strong>${v.name}</strong><br>${v.district || ''}${v.regency ? ` · ${v.regency}` : ''}`);
+  });
+
+  map.fitBounds(points, { padding: [36, 36] });
+
+  // Gulir halaman tidak terjebak di peta: roda hanya aktif setelah peta diklik/fokus.
+  map.on('click', () => map.scrollWheelZoom.enable());
+  map.on('mouseout', () => map.scrollWheelZoom.disable());
+})();
 
 // --- Kursor glow (pointer presisi saja; mati pada reduced-motion) ---
 (function initCursorGlow() {

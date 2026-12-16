@@ -32,6 +32,13 @@
   @php($orgLogo = \App\Models\Setting::getString('org_logo'))
   @php($contactEmail = \App\Models\Setting::getString('contact_email'))
   @php($contactPhone = \App\Models\Setting::getString('contact_phone'))
+  @php($socials = array_filter([
+      'instagram' => \App\Models\Setting::getString('social_instagram'),
+      'facebook' => \App\Models\Setting::getString('social_facebook'),
+      'youtube' => \App\Models\Setting::getString('social_youtube'),
+      'tiktok' => \App\Models\Setting::getString('social_tiktok'),
+      'x' => \App\Models\Setting::getString('social_x'),
+  ]))
 
   <header id="siteHeader" class="sticky top-0 z-40 border-b border-stone-200/80 bg-white">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -108,6 +115,9 @@
         <p class="text-lg font-extrabold text-white" translate="no">MARTA CARE SYSTEM</p>
         <p class="mt-1 text-sm text-stone-400">{{ $orgName }}</p>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-400">Mendampingi keluarga Sumba Barat Daya melalui kesehatan, pendidikan, air bersih, dan pemberdayaan ekonomi — dengan keterbukaan penuh.</p>
+        <div class="mt-5">
+          @include('public.partials.social-icons', ['socials' => $socials, 'variant' => 'footer'])
+        </div>
       </div>
       <nav aria-label="Navigasi footer">
         <p class="font-bold text-white">Jelajahi</p>

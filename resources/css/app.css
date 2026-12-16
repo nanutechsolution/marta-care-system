@@ -103,6 +103,21 @@ button:active, .btn-active:active {
     animation-play-state: paused;
 }
 
+/* Pin peta Leaflet (divIcon, tanpa aset gambar marker). */
+.map-pin {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #059669;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.leaflet-container {
+    font-family: inherit;
+}
+
 /* Kartu program bertumpuk saat digulir (sticky berjenjang via inline top). */
 .stack-card {
     position: sticky;

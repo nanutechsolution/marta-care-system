@@ -102,6 +102,13 @@ class DemoSeeder extends Seeder
         $this->set('contact_address', 'Jl. Merdeka Raya No. 12, Tambolaka, Kabupaten Sumba Barat Daya, Nusa Tenggara Timur 87154');
         $this->set('contact_email', 'info@martapedulisumba.org');
         $this->set('contact_phone', '+62 812-3456-7890');
+        $this->set('contact_latitude', '-9.4046000');
+        $this->set('contact_longitude', '119.2570000');
+        $this->set('social_instagram', 'https://instagram.com/yayasanmartapedulisumba');
+        $this->set('social_facebook', 'https://facebook.com/yayasanmartapedulisumba');
+        $this->set('social_youtube', 'https://youtube.com/@yayasanmartapedulisumba');
+        $this->set('social_tiktok', 'https://tiktok.com/@yayasanmartapedulisumba');
+        $this->set('social_x', 'https://x.com/yayasanmartapeduli');
         $this->set('donation_info', 'Rekening resmi yayasan: Bank BRI Cabang Tambolaka — 0000-01-000000-00-0 a.n. Yayasan Marta Peduli Sumba. Setiap donasi dicatat dan dilaporkan pada halaman Transparansi.');
     }
 
@@ -128,14 +135,27 @@ class DemoSeeder extends Seeder
 
         $districts = [];
         $villages = [];
+        $villageIndex = 0;
+        $withCoords = function (Village $village) use (&$villageIndex): Village {
+            if ($village->latitude === null) {
+                $village->update([
+                    'latitude' => number_format(-9.40 + ((($villageIndex * 37) % 70) - 35) / 100, 7),
+                    'longitude' => number_format(119.26 + ((($villageIndex * 53) % 70) - 35) / 100, 7),
+                ]);
+            }
+            $villageIndex++;
+
+            return $village->refresh();
+        };
+
         foreach ($districtNames as $i => $name) {
             $district = District::firstOrCreate(['name' => $name, 'regency_id' => $regency->id]);
             $districts[] = $district;
             foreach (array_slice($villageNames, $i * 2, 2) as $vName) {
-                $villages[] = Village::firstOrCreate(['name' => $vName, 'district_id' => $district->id]);
+                $villages[] = $withCoords(Village::firstOrCreate(['name' => $vName, 'district_id' => $district->id]));
             }
             if ($i === 0) {
-                $villages[] = Village::firstOrCreate(['name' => 'Bondo Kodi', 'district_id' => $district->id]);
+                $villages[] = $withCoords(Village::firstOrCreate(['name' => 'Bondo Kodi', 'district_id' => $district->id]));
             }
         }
 

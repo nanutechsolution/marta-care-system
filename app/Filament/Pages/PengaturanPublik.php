@@ -49,7 +49,14 @@ class PengaturanPublik extends Page implements HasForms
         'contact_address',
         'contact_email',
         'contact_phone',
+        'contact_latitude',
+        'contact_longitude',
         'donation_info',
+        'social_instagram',
+        'social_facebook',
+        'social_youtube',
+        'social_tiktok',
+        'social_x',
     ];
 
     public static function canAccess(): bool
@@ -98,8 +105,20 @@ class PengaturanPublik extends Page implements HasForms
                         TextInput::make('contact_phone')->label('Telepon / WhatsApp Resmi'),
                         Textarea::make('donation_info')->label('Informasi Donasi untuk Publik')->rows(3)
                             ->helperText('Contoh: instruksi transfer resmi yayasan. Kosongkan bila belum ditetapkan.'),
+                        TextInput::make('contact_latitude')->label('Lintang Kantor (Peta Kontak)')->numeric()->step(0.0000001)->helperText('Contoh: -9.4046000. Kosongkan untuk memakai titik tengah Tambolaka.'),
+                        TextInput::make('contact_longitude')->label('Bujur Kantor (Peta Kontak)')->numeric()->step(0.0000001)->helperText('Contoh: 119.2570000.'),
                     ])
                     ->columns(1),
+                Section::make('Sosial Media Resmi')
+                    ->description('Tautan tampil sebagai ikon di footer website dan kartu kontak. Isi URL lengkap; kosongkan bila belum ada akun resmi.')
+                    ->schema([
+                        TextInput::make('social_instagram')->label('Instagram')->url()->placeholder('https://instagram.com/nama.yayasan'),
+                        TextInput::make('social_facebook')->label('Facebook')->url()->placeholder('https://facebook.com/namayayasan'),
+                        TextInput::make('social_youtube')->label('YouTube')->url()->placeholder('https://youtube.com/@namayayasan'),
+                        TextInput::make('social_tiktok')->label('TikTok')->url()->placeholder('https://tiktok.com/@namayayasan'),
+                        TextInput::make('social_x')->label('X (Twitter)')->url()->placeholder('https://x.com/namayayasan'),
+                    ])
+                    ->columns(2),
             ]);
     }
 

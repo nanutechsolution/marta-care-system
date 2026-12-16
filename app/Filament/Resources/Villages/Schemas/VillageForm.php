@@ -17,6 +17,8 @@ class VillageForm
                     Select::make('district_id')->label('Kecamatan')->relationship('district', 'name')->searchable()->preload()->required()->helperText('Pilih kecamatan induk desa ini.'),
                     TextInput::make('name')->label('Nama Desa/Kelurahan')->maxLength(255)->required(),
                     TextInput::make('postal_code')->label('Kode Pos')->maxLength(255),
+                    TextInput::make('latitude')->label('Lintang (Latitude)')->numeric()->step(0.0000001)->helperText('Contoh: -9.4046000 untuk Tambolaka. Dipakai pada peta sebaran.'),
+                    TextInput::make('longitude')->label('Bujur (Longitude)')->numeric()->step(0.0000001)->helperText('Contoh: 119.2570000 untuk Tambolaka.'),
                 ])
                 ->columns(2),
         ]);
