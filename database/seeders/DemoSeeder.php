@@ -223,8 +223,17 @@ class DemoSeeder extends Seeder
         $approval = app(ProgramApprovalService::class);
         $superAdmin = User::role('super_admin')->first();
 
+        $photoQueries = [
+            'kia' => 'mother baby health clinic midwife',
+            'beasiswa' => 'indonesia elementary school students',
+            'air' => 'clean water pump village children',
+            'gizi' => 'children eating healthy food asia',
+            'ekonomi' => 'traditional weaving loom textile women',
+        ];
+
         foreach ($defs as $i => $def) {
-            $coverPath = $this->makeCover("demo/programs/{$def['cover']}.png", $i + 2, 1200, 800);
+            $coverPath = $this->realPhoto($def['cover'], $photoQueries[$def['cover']] ?? $def['name'])
+                ?? $this->makeCover("demo/programs/{$def['cover']}.png", $i + 2, 1200, 800);
             $program = Program::firstOrCreate(
                 ['code' => $def['code']],
                 [
@@ -602,7 +611,8 @@ class DemoSeeder extends Seeder
      */
     private function seedCms(array $programs): void
     {
-        $this->makeCover('demo/hero.png', 21, 1920, 1080);
+        $this->realPhoto('hero', 'rice terraces green landscape indonesia')
+            ?? $this->makeCover('demo/hero.png', 21, 1920, 1080);
         CmsPage::firstOrCreate(
             ['slug' => 'profil'],
             [
@@ -622,13 +632,20 @@ class DemoSeeder extends Seeder
         ];
 
         $author = User::role('super_admin')->first();
+        $postPhotoQueries = [
+            'pregnancy checkup midwife mother',
+            'school children classroom asia smiling',
+            'water well hand pump village',
+            'community health worker children weighing',
+            'woman weaving fabric traditional',
+        ];
         foreach ($posts as $i => [$slug, $title, $body]) {
             Post::firstOrCreate(
                 ['slug' => $slug],
                 [
                     'title' => $title,
                     'body' => $body."\n\nKegiatan ini terlaksana berkat dukungan mitra dan donatur. Laporan realisasi kegiatan dapat dilihat pada halaman Transparansi.",
-                    'cover_path' => $this->makeCover("demo/posts/{$slug}.png", $i + 5, 1200, 750),
+                    'cover_path' => $this->realPhoto('berita'.($i + 1), $postPhotoQueries[$i]) ?? $this->makeCover("demo/posts/{$slug}.png", $i + 5, 1200, 750),
                     'status' => 'published',
                     'published_at' => now()->subDays(2 + $i * 6),
                     'author_id' => $author?->id,
@@ -637,12 +654,82 @@ class DemoSeeder extends Seeder
         }
 
         $gallery = Gallery::firstOrCreate(['title' => 'Kegiatan Lapangan 2026 (Demo)'], ['description' => 'Dokumentasi kegiatan pendampingan di desa-desa wilayah kerja.']);
+        $galleryQueries = [
+            'farmer rice field indonesia worker',
+            'traditional market asia women',
+            'children playing village indonesia',
+            'doctor patient examination rural',
+        ];
         foreach (range(1, 4) as $i) {
             GalleryItem::firstOrCreate(
-                ['gallery_id' => $gallery->id, 'image_path' => $this->makeCover("demo/gallery/galeri-{$i}.png", $i + 11, 900, 650)],
+                ['gallery_id' => $gallery->id, 'image_path' => $this->realPhoto("galeri{$i}", $galleryQueries[$i - 1]) ?? $this->makeCover("demo/gallery/galeri-{$i}.png", $i + 11, 900, 650)],
                 ['caption' => 'Kegiatan lapangan '.$i.' (ilustrasi demo)', 'sort_order' => $i],
             );
         }
+    }
+
+    /**
+     * Unduh foto asli berlisensi terbuka (CC0/PDM/CC BY) dari Openverse.
+     * Mengembalikan path relatif "demo/real/{slot}.jpg" atau null bila gagal
+     * (pemanggil memakai ilustrasi GD sebagai fallback).
+     */
+    private function realPhoto(string $slot, string $query): ?string
+    {
+        $relative = "demo/real/{$slot}.jpg";
+        if (Storage::disk('public')->exists($relative)) {
+            return $relative;
+        }
+
+        $context = stream_context_create(['http' => ['header' => "User-Agent: MartaCareDemoSeeder/1.0\r\n", 'timeout' => 25]]);
+
+        foreach ([1, 2] as $attempt) {
+            $extra = $attempt === 1 ? '&license=cc0,pdm,by' : '';
+            $api = 'https://api.openverse.org/v1/images/?q='.urlencode($query).$extra.'&filter_dead=false&page_size=8&fields=url,license,title,foreign_landing_url,width,height';
+            $raw = @file_get_contents($api, false, $context);
+            $data = $raw ? json_decode($raw, true) : null;
+
+            foreach (($data['results'] ?? []) as $result) {
+                $url = $result['url'] ?? '';
+                if (! $url || str_contains($url, 'collectie') || str_contains($url, 'localhost')) {
+                    continue;
+                }
+                if (! in_array(strtolower($result['license'] ?? ''), ['cc0', 'pdm', 'by'], true)) {
+                    continue;
+                }
+
+                $bin = @file_get_contents($url, false, $context);
+                if (! $bin || strlen($bin) < 20000) {
+                    continue;
+                }
+
+                Storage::disk('public')->put($relative, $bin);
+                $this->logCredit($slot, $result, $relative);
+
+                return $relative;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  array<string, mixed>  $result
+     */
+    private function logCredit(string $slot, array $result, string $file): void
+    {
+        $path = storage_path('app/public/demo/real/CREDITS.md');
+        $line = sprintf(
+            "- %s · \"%s\" · lisensi %s · sumber: %s\n",
+            $slot,
+            $result['title'] ?? '-',
+            strtoupper((string) ($result['license'] ?? '-')),
+            $result['foreign_landing_url'] ?? $file,
+        );
+
+        if (! file_exists($path)) {
+            file_put_contents($path, "# Kredit Foto Demo (Openverse)\n\nFoto berikut berlisensi terbuka (CC0/PDM/CC BY). Atribusi dicantumkan di sini.\n\n");
+        }
+        file_put_contents($path, $line, FILE_APPEND);
     }
 
     /**

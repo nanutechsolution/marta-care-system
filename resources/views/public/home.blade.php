@@ -5,7 +5,9 @@
 @section('content')
   {{-- HERO --}}
   <section data-hero class="relative overflow-hidden bg-forest-950 text-white">
-    @if (file_exists(public_path('storage/demo/hero.png')))
+    @if (file_exists(public_path('storage/demo/real/hero.jpg')))
+      <img data-hero-image src="{{ asset('storage/demo/real/hero.jpg') }}" alt="" width="1920" height="1080" fetchpriority="high" class="absolute inset-0 h-[120%] w-full object-cover opacity-70">
+    @elseif (file_exists(public_path('storage/demo/hero.png')))
       <img data-hero-image src="{{ asset('storage/demo/hero.png') }}" alt="" width="1920" height="1080" fetchpriority="high" class="absolute inset-0 h-[120%] w-full object-cover opacity-70">
     @endif
     <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/70 to-forest-900/30"></div>
