@@ -14,6 +14,7 @@ use App\Models\NewsletterSubscription;
 use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
+use App\Models\ProgramCategory;
 use App\Models\Setting;
 use App\Models\Village;
 use Illuminate\Http\RedirectResponse;
@@ -69,24 +70,33 @@ class PublicSiteController extends Controller
     public function programs(Request $request): View
     {
         $kategori = trim((string) $request->query('kategori', ''));
+        $keywords = $kategori === '' ? [] : $this->programCategoryKeywords($kategori, forFilter: true);
 
-        // Label kategori pada menu header dipetakan ke kata kunci nama kategori
-        // yang sebenarnya di database (mis. "Pemberdayaan Masyarakat" mencakup
-        // kategori Ekonomi Keluarga; "Kemanusiaan" mencakup Air & Sanitasi/sosial).
-        $aliases = [
-            'pendidikan' => ['pendidikan'],
-            'kesehatan' => ['kesehatan', 'gizi'],
-            'pemberdayaan masyarakat' => ['pemberdayaan', 'ekonomi'],
-            'kemanusiaan' => ['kemanusiaan', 'air', 'sosial', 'bencana'],
-        ];
+        $visiblePrograms = fn ($query) => $query->whereIn('status', [Program::STATUS_ACTIVE, Program::STATUS_APPROVED]);
 
-        $keywords = $kategori === ''
-            ? []
-            : ($aliases[mb_strtolower($kategori)] ?? [mb_strtolower($kategori)]);
+        $totalPrograms = Program::query()->where($visiblePrograms)->count();
+
+        $categories = ProgramCategory::query()
+            ->withCount(['programs' => $visiblePrograms])
+            ->orderBy('name')
+            ->get()
+            ->filter(fn ($category) => $category->programs_count > 0)
+            ->values();
+
+        $categoryChips = [['label' => 'Semua Program', 'param' => '', 'active' => $kategori === '', 'count' => $totalPrograms]];
+
+        foreach ($categories as $category) {
+            $categoryChips[] = [
+                'label' => $category->name,
+                'param' => $category->name,
+                'active' => $kategori !== '' && $this->programCategoryMatches($kategori, $category->name),
+                'count' => $category->programs_count,
+            ];
+        }
 
         return view('public.programs', [
             'programs' => Program::query()
-                ->whereIn('status', [Program::STATUS_ACTIVE, Program::STATUS_APPROVED])
+                ->where($visiblePrograms)
                 ->when($keywords !== [], fn ($query) => $query->whereHas(
                     'category',
                     fn ($cat) => $cat->where(function ($inner) use ($keywords) {
@@ -99,7 +109,50 @@ class PublicSiteController extends Controller
                 ->orderBy('period_start')
                 ->get(),
             'activeCategory' => $kategori === '' ? null : $kategori,
+            'categoryChips' => $categoryChips,
         ]);
+    }
+
+    /**
+     * Kata kunci pencocokan kategori program. Label menu header dipetakan ke
+     * nama kategori database sebenarnya (mis. "Pemberdayaan Masyarakat"
+     * mencakup Ekonomi Keluarga; "Kemanusiaan" mencakup Air & Sanitasi).
+     *
+     * @return array<int, string>
+     */
+    private function programCategoryKeywords(string $label, bool $forFilter = false): array
+    {
+        $aliases = [
+            'pendidikan' => ['pendidikan'],
+            'kesehatan' => ['kesehatan', 'gizi'],
+            'pemberdayaan masyarakat' => ['pemberdayaan', 'ekonomi'],
+            'kemanusiaan' => ['kemanusiaan', 'air', 'sosial', 'bencana'],
+        ];
+
+        $normalized = mb_strtolower(trim($label));
+
+        if ($forFilter) {
+            return $aliases[$normalized] ?? [$normalized];
+        }
+
+        $tokens = array_values(array_filter(
+            preg_split('/[^a-z0-9]+/u', $normalized) ?: [],
+            fn ($token) => mb_strlen($token) >= 3,
+        ));
+
+        return array_values(array_unique([...$tokens, ...($aliases[$normalized] ?? [])]));
+    }
+
+    private function programCategoryMatches(string $activeLabel, string $categoryName): bool
+    {
+        if (mb_strtolower(trim($activeLabel)) === mb_strtolower(trim($categoryName))) {
+            return true;
+        }
+
+        $activeKeywords = $this->programCategoryKeywords($activeLabel);
+        $categoryKeywords = $this->programCategoryKeywords($categoryName);
+
+        return array_intersect($activeKeywords, $categoryKeywords) !== [];
     }
 
     public function gallery(): View

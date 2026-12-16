@@ -21,7 +21,7 @@
     #mobileMenu[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
     #mobileMenu > div { overflow: hidden; min-height: 0; }
     @media (min-width: 1280px) { #mobileMenu { display: none; } }
-    [id] { scroll-margin-top: 88px; }
+    [id] { scroll-margin-top: 104px; }
     /* Dropdown navigasi desktop: terbuka saat hover, fokus keyboard di dalamnya, atau tombol chevron */
     #siteHeader [data-dropdown] .dropdown-panel { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
     #siteHeader [data-dropdown]:hover .dropdown-panel,
@@ -74,7 +74,7 @@
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/profil') }}">Profil Yayasan</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/program') }}">Program</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/kegiatan') }}">Kegiatan</a></li>
-          <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/berita') }}">Berita Kegiatan</a></li>
+          <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/berita') }}">Berita</a></li>
           <li><a class="inline-flex min-h-[44px] items-center hover:text-white" href="{{ url('/transparansi') }}">Transparansi</a></li>
         </ul>
       </nav>

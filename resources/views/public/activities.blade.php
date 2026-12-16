@@ -5,15 +5,33 @@
 
 @section('content')
   <section class="relative overflow-hidden bg-forest-950 text-white">
-    <p class="ghost-word pointer-events-none absolute -right-4 top-6 select-none text-[24vw] font-extrabold leading-none lg:text-[12rem]" aria-hidden="true">KEGIATAN</p>
-    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Jadwal &amp; realisasi</p>
-      <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Kegiatan lapangan yang sedang dan telah berjalan.</h1>
-      <p class="mt-5 max-w-2xl text-pretty leading-relaxed text-stone-300" data-reveal>Dari kelas ibu hamil hingga perbaikan titik air — setiap kegiatan dijadwalkan, dilaksanakan bersama warga, dan dilaporkan realisasinya.</p>
+    @if (file_exists(public_path('storage/demo/real/profil-hero.jpg')))
+      <img src="{{ asset('storage/demo/real/profil-hero.jpg') }}" alt="" width="1920" height="800" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover opacity-50">
+    @endif
+    <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/70 to-forest-900/30"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <nav aria-label="Breadcrumb" class="text-sm text-emerald-100/80" data-reveal>
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="{{ url('/') }}" class="inline-flex min-h-[44px] items-center gap-1.5 hover:text-white hover:underline">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9" /></svg> Beranda</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" class="font-semibold text-white">Kegiatan</li>
+        </ol>
+      </nav>
+      <h1 class="mt-5 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Kegiatan</h1>
+      <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-emerald-50/90" data-reveal>Kegiatan lapangan yang sedang dan telah berjalan — dari kelas ibu hamil hingga perbaikan titik air, setiap kegiatan dijadwalkan, dilaksanakan bersama warga, dan dilaporkan realisasinya.</p>
+      <p class="mt-6" data-reveal>
+        <a href="{{ url('/galeri') }}" class="btn-active inline-flex min-h-[48px] items-center gap-1.5 rounded-full bg-white/10 px-6 font-bold text-white ring-1 ring-white/35 backdrop-blur transition hover:bg-white/20">Lihat Galeri Foto
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+      </p>
     </div>
+    <svg class="absolute inset-x-0 bottom-0 h-10 w-full text-sand-50 sm:h-14" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C360,120 720,0 1080,40 C1260,60 1380,70 1440,55 L1440,90 L0,90 Z" fill="currentColor" /></svg>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="jadwal-kegiatan">
+    <h2 id="jadwal-kegiatan" class="text-balance text-3xl font-extrabold tracking-tight text-forest-950 sm:text-4xl" data-reveal data-scramble>Jadwal &amp; Realisasi Kegiatan</h2>
+    <span class="mt-3 block h-1.5 w-16 rounded-full bg-clay-600" aria-hidden="true"></span>
+    <div class="mt-10">
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       @forelse ($activities as $i => $activity)
         @php($statusMeta = [
@@ -50,6 +68,7 @@
       @empty
         <p class="rounded-3xl border border-dashed border-stone-300 bg-white p-10 text-center text-stone-600 md:col-span-2 lg:col-span-3" data-reveal>Belum ada kegiatan yang diterbitkan.</p>
       @endforelse
+    </div>
     </div>
     <div class="mt-10">{{ $activities->links() }}</div>
   </section>
