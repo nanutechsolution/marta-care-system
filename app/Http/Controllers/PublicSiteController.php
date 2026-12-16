@@ -76,9 +76,31 @@ class PublicSiteController extends Controller
     {
         $post = Post::published()->where('slug', $slug)->firstOrFail();
 
+        $related = Post::published()
+            ->whereKeyNot($post->getKey())
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        $previous = Post::published()
+            ->where('published_at', '<', $post->published_at)
+            ->latest('published_at')
+            ->first();
+
+        $next = Post::published()
+            ->where('published_at', '>', $post->published_at)
+            ->oldest('published_at')
+            ->first();
+
+        $readingMinutes = max(1, (int) ceil(str_word_count(strip_tags($post->body ?? '')) / 200));
+
         return view('public.news', [
             'posts' => collect(),
             'post' => $post,
+            'relatedPosts' => $related,
+            'previousPost' => $previous,
+            'nextPost' => $next,
+            'readingMinutes' => $readingMinutes,
         ]);
     }
 

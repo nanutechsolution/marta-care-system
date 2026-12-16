@@ -3,6 +3,61 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// --- Artikel: progress baca, bar mini mobile, salin tautan ---
+(function initArticleTools() {
+  const progress = document.getElementById('readingProgress');
+  const articleBody = document.querySelector('[data-article-body]');
+  const miniBar = document.getElementById('articleMiniBar');
+  const titleEl = document.getElementById('articleTitle');
+
+  if (progress && articleBody) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = articleBody.getBoundingClientRect();
+      const total = articleBody.offsetHeight - window.innerHeight + 200;
+      const read = Math.min(Math.max(-rect.top + 120, 0), Math.max(total, 1));
+      progress.style.width = `${total > 0 ? (read / total) * 100 : 0}%`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  if (miniBar && titleEl && 'IntersectionObserver' in window) {
+    miniBar.inert = true;
+    const observer = new IntersectionObserver((entries) => {
+      const past = entries[0] && !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      miniBar.style.translate = past ? '0 0' : '0 100%';
+      miniBar.inert = !past;
+    }, { threshold: 0 });
+    observer.observe(titleEl);
+  }
+
+  const feedback = (msg) => {
+    ['shareFeedback', 'shareFeedbackMobile'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = msg;
+    });
+  };
+
+  document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.shareUrl || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        feedback('Tautan berita tersalin.');
+      } catch {
+        feedback(url);
+      }
+    });
+  });
+})();
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Header: bayangan & latar saat halaman digulir.
