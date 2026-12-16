@@ -250,7 +250,7 @@ button:active, .btn-active:active {
 }
 
 .rich-body p:first-of-type {
-    font-size: 1.2rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.2rem);
     line-height: 1.65;
     color: #1c1917;
 }

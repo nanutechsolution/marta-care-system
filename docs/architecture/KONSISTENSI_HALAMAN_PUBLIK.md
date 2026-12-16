@@ -168,6 +168,31 @@ sangat panjang dari konten admin.
 Hasil akhir ketiga halaman (390 &amp; 360px): 0 overflow, 0 elemen melebar,
 0 target kecil, 0 input kecil, 0 gambar rusak, 0 error konsol.
 
+## Rombak total detail berita mobile-first (Tailwind)
+
+Halaman detail berita dirombak mobile-first (gaya dasar mobile, naik
+breakpoint `sm:`/`lg:`) tanpa mengubah data/SEO/perilaku backend:
+
+- Breadcrumb satu baris anti-wrap (judul `min-w-0 flex-1 truncate`).
+- Judul `text-[1.75rem]` mobile → `sm:text-4xl` → `lg:text-[2.75rem]`.
+- Meta menjadi `<dl>` grid 3 kolom di mobile (ikon, nilai tebal, label
+  `sm:sr-only`; tanggal pendek `d M Y` di mobile, panjang di sm+) dan
+  kembali sebaris penuh di desktop via `sm:contents`.
+- Foto utama full-bleed edge-to-edge di mobile (`-mx-4`), bertepi membulat
+  di sm+.
+- Galeri: heading pola halaman lain (bar emas) + grid `gap-3 sm:gap-4`.
+- Bagikan mobile: varian `grid` pada partial tombol bagikan — 2 kolom
+  penuh selebar sel (WhatsApp/Facebook/X/Salin, Bagikan Lainnya membentang).
+- Berita terkait mobile: baris daftar horizontal (thumbnail 96px, tanggal,
+  judul 2 baris, chevron) menggantikan kartu vertikal.
+- Mini-bar: ditambah tombol WhatsApp 44px di samping Salin Tautan.
+- Paragraf pembuka artikel memakai `clamp()` agar skala halus di semua lebar.
+
+Verifikasi: `tests/browser/berita-detail-mobile.mjs` (390/360/landscape/
+teks-besar — 0 overflow/target kecil/gambar rusak; mini-bar benar di 4
+posisi gulir) + probe desktop 1440px (meta `display:contents`, sel sejajar
+sebaris, sidebar utuh).
+
 ## Halaman yang sudah konsisten (tidak diubah)
 
 Home, Profil Yayasan, Berita (daftar + detail), Kontak, Galeri, Pencarian —

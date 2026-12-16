@@ -58,17 +58,17 @@
 
       <nav aria-label="Breadcrumb" class="text-sm text-stone-500" data-reveal>
 
-        <ol class="flex flex-wrap items-center gap-1.5">
+        <ol class="flex items-center gap-1.5">
 
-          <li><a class="inline-flex min-h-[44px] items-center hover:text-forest-800 hover:underline" href="{{ url('/') }}">Beranda</a></li>
+          <li class="shrink-0"><a class="inline-flex min-h-[44px] items-center hover:text-forest-800 hover:underline" href="{{ url('/') }}">Beranda</a></li>
 
-          <li aria-hidden="true">/</li>
+          <li class="shrink-0" aria-hidden="true">/</li>
 
-          <li><a class="inline-flex min-h-[44px] items-center hover:text-forest-800 hover:underline" href="{{ url('/berita') }}">Berita</a></li>
+          <li class="shrink-0"><a class="inline-flex min-h-[44px] items-center hover:text-forest-800 hover:underline" href="{{ url('/berita') }}">Berita</a></li>
 
-          <li aria-hidden="true">/</li>
+          <li class="shrink-0" aria-hidden="true">/</li>
 
-          <li aria-current="page" class="max-w-[14rem] truncate font-semibold text-stone-800 sm:max-w-md">{{ $post->title }}</li>
+          <li aria-current="page" class="min-w-0 flex-1 truncate font-semibold text-stone-800 sm:max-w-md sm:flex-none">{{ $post->title }}</li>
 
         </ol>
 
@@ -88,7 +88,7 @@
               <a href="{{ url('/berita?kategori='.($post->category ?? 'artikel')) }}" class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-clay-600 px-4 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-sm transition hover:bg-clay-500">{{ $post->categoryLabel() }}</a>
             </p>
 
-            <h1 id="articleTitle" class="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem]" data-reveal>{{ $post->title }}</h1>
+            <h1 id="articleTitle" class="mt-4 text-balance text-[1.75rem] font-extrabold leading-[1.15] tracking-tight sm:text-4xl sm:leading-[1.12] lg:text-[2.75rem]" data-reveal>{{ $post->title }}</h1>
 
 
 
@@ -106,28 +106,33 @@
 
               @endif
 
-              <span class="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:contents">
-              <span class="inline-flex min-h-[44px] items-center gap-2">
+              <dl class="grid w-full grid-cols-3 divide-x divide-stone-200 sm:contents" aria-label="Metadata artikel">
+                <div class="flex flex-col items-center gap-1 px-2 text-center sm:flex-row sm:items-center sm:gap-2 sm:px-0 sm:text-left">
+                  <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="order-2 text-xs font-semibold uppercase tracking-wide text-stone-500 sm:sr-only">Tanggal</dt>
+                    <dd class="order-1 text-[13px] font-bold leading-tight text-stone-800 sm:text-sm sm:font-normal sm:text-stone-600">
+                      <time datetime="{{ $post->published_at?->toDateString() }}"><span class="sm:hidden">{{ $post->published_at?->translatedFormat('d M Y') }}</span><span class="hidden sm:inline">{{ $post->published_at?->translatedFormat('d F Y') }}</span></time>
+                    </dd>
+                  </div>
+                </div>
 
-                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                <div class="flex flex-col items-center gap-1 px-2 text-center sm:flex-row sm:items-center sm:gap-2 sm:px-0 sm:text-left">
+                  <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="order-2 text-xs font-semibold uppercase tracking-wide text-stone-500 sm:sr-only">Waktu baca</dt>
+                    <dd class="order-1 text-[13px] font-bold leading-tight text-stone-800 sm:text-sm sm:font-normal sm:text-stone-600">{{ $readingMinutes }} menit<span class="hidden sm:inline"> membaca</span></dd>
+                  </div>
+                </div>
 
-                <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
-
-              </span>
-
-              <span class="inline-flex min-h-[44px] items-center gap-2">
-
-                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-
-                {{ $readingMinutes }} menit membaca
-
-              </span>
-
-              <span class="inline-flex min-h-[44px] items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                {{ number_format($post->views_count, 0, ',', '.') }}× dibaca
-              </span>
-              </span>
+                <div class="flex flex-col items-center gap-1 px-2 text-center sm:flex-row sm:items-center sm:gap-2 sm:px-0 sm:text-left">
+                  <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="order-2 text-xs font-semibold uppercase tracking-wide text-stone-500 sm:sr-only">Dibaca</dt>
+                    <dd class="order-1 text-[13px] font-bold leading-tight tabular-nums text-stone-800 sm:text-sm sm:font-normal sm:text-stone-600">{{ number_format($post->views_count, 0, ',', '.') }}×<span class="hidden sm:inline"> dibaca</span></dd>
+                  </div>
+                </div>
+              </dl>
 
             </div>
 
@@ -135,9 +140,9 @@
 
             @if ($post->cover_path)
 
-              <figure class="mt-8" data-reveal>
+              <figure class="-mx-4 mt-8 sm:mx-0" data-reveal>
 
-                <img src="{{ asset('storage/'.$post->cover_path) }}" alt="Ilustrasi berita: {{ $post->title }}" width="1200" height="675" fetchpriority="high" class="aspect-[16/9] w-full rounded-3xl object-cover">
+                <img src="{{ asset('storage/'.$post->cover_path) }}" alt="Ilustrasi berita: {{ $post->title }}" width="1200" height="675" fetchpriority="high" class="aspect-[16/9] w-full object-cover sm:rounded-3xl">
 
               </figure>
 
@@ -183,8 +188,9 @@
 
           @if (!empty($post->gallery))
             <section class="mt-14 max-w-[68ch]" aria-label="Galeri foto artikel">
-              <h2 class="text-xl font-extrabold tracking-tight text-forest-950" data-reveal>Galeri Kegiatan</h2>
-              <div class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">
+              <h2 class="text-2xl font-extrabold tracking-tight text-forest-950" data-reveal>Galeri Kegiatan</h2>
+              <span class="mt-3 block h-1.5 w-16 rounded-full bg-clay-600" aria-hidden="true"></span>
+              <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
                 @foreach ($post->gallery as $galleryImage)
                   <figure class="overflow-hidden rounded-2xl ring-1 ring-stone-200" data-reveal>
                     <a href="{{ asset('storage/'.$galleryImage) }}" target="_blank" rel="noopener" aria-label="Lihat foto galeri ukuran penuh: {{ $post->title }}">
@@ -198,11 +204,14 @@
 
           {{-- Bagikan (mobile/tablet: di akhir artikel; desktop juga ada di sidebar) --}}
 
-          <div class="mt-12 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-8 lg:hidden">
+          <div class="mt-12 border-t border-stone-200 pt-8 lg:hidden">
 
-            <span class="text-sm font-bold text-stone-700">Bagikan berita ini</span>
+            <h2 class="text-base font-extrabold tracking-tight text-forest-950">Bagikan berita ini</h2>
+            <p class="mt-1 text-sm leading-relaxed text-stone-500">Sebarkan kabar baik ini agar lebih banyak keluarga yang membutuhkan dapat menjangkaunya.</p>
 
-            @include('public.partials.share-buttons', ['shareUrl' => $shareUrl, 'shareTitle' => $shareTitle])
+            <div class="mt-4">
+              @include('public.partials.share-buttons', ['shareUrl' => $shareUrl, 'shareTitle' => $shareTitle, 'variant' => 'grid'])
+            </div>
 
           </div>
 
@@ -322,33 +331,31 @@
 
         <section class="mt-16 lg:hidden" aria-label="Berita terkait">
 
-          <h2 class="text-balance text-2xl font-extrabold tracking-tight" data-reveal>Baca juga</h2>
+          <h2 class="text-balance text-2xl font-extrabold tracking-tight text-forest-950" data-reveal>Baca juga</h2>
+          <span class="mt-3 block h-1.5 w-16 rounded-full bg-clay-600" aria-hidden="true"></span>
 
-          <div class="mt-6 grid gap-5 sm:grid-cols-3">
+          <ul class="mt-6 divide-y divide-stone-200 border-y border-stone-200/70">
 
             @foreach ($relatedPosts as $related)
 
-              <article class="lift overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200">
-
-                @if ($related->cover_path)
-
-                  <img src="{{ asset('storage/'.$related->cover_path) }}" alt="" width="600" height="375" loading="lazy" class="aspect-[16/10] w-full object-cover">
-
-                @endif
-
-                <div class="p-5">
-
-                  <p class="text-xs font-semibold text-stone-500">{{ $related->published_at?->translatedFormat('d F Y') }}</p>
-
-                  <h3 class="mt-1.5 font-bold leading-snug"><a class="inline-flex min-h-[44px] items-center hover:text-forest-800" href="{{ url('/berita/'.$related->slug) }}">{{ $related->title }}</a></h3>
-
-                </div>
-
-              </article>
+              <li>
+                <a href="{{ url('/berita/'.$related->slug) }}" class="group flex min-h-[44px] items-center gap-4 py-4">
+                  @if ($related->cover_path)
+                    <img src="{{ asset('storage/'.$related->cover_path) }}" alt="" width="192" height="128" loading="lazy" class="h-16 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-stone-200/70">
+                  @else
+                    <span class="grid h-16 w-24 shrink-0 place-items-center rounded-2xl bg-forest-800 text-xl font-extrabold text-white/80" aria-hidden="true">{{ strtoupper(substr($related->title, 0, 1)) }}</span>
+                  @endif
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold text-stone-500">{{ $related->published_at?->translatedFormat('d F Y') }}</span>
+                    <span class="mt-1 line-clamp-2 block font-bold leading-snug group-hover:text-forest-800">{{ $related->title }}</span>
+                  </span>
+                  <svg class="ml-auto h-5 w-5 shrink-0 text-stone-400 transition group-hover:translate-x-0.5 group-hover:text-forest-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                </a>
+              </li>
 
             @endforeach
 
-          </div>
+          </ul>
 
         </section>
 
@@ -374,6 +381,10 @@
         <a href="{{ url('/berita') }}" class="btn-active inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-forest-800 px-4 text-sm font-bold text-white">Semua Berita</a>
 
         <p class="min-w-0 flex-1 truncate text-sm font-bold">{{ $post->title }}</p>
+
+        <a href="https://wa.me/?text={{ urlencode($shareTitle) }}%20{{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="Bagikan berita ini lewat WhatsApp" class="btn-active grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#128C4E] text-white shadow-sm transition hover:brightness-110">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" /></svg>
+        </a>
 
         <button type="button" data-copy-link data-share-url="{{ $shareUrl }}" class="btn-active grid h-11 w-11 shrink-0 place-items-center rounded-full border border-stone-300 text-stone-700" aria-label="Salin tautan berita">
 

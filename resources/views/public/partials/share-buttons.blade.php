@@ -35,6 +35,21 @@
     </button>
     <p data-share-feedback class="min-h-[20px] text-sm font-semibold text-emerald-700" aria-live="polite"></p>
   </div>
+@elseif ($variant === 'grid')
+  {{-- Grid 2 kolom untuk layar ponsel: target jempol penuh selebar sel. --}}
+  <div class="grid grid-cols-2 gap-2.5">
+    <a href="https://wa.me/?text={{ $encodedTitle }}%20{{ $encodedUrl }}" target="_blank" rel="noopener" aria-label="Bagikan berita ini lewat WhatsApp"
+       class="btn-active inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#128C4E] px-4 text-sm font-bold text-white shadow-sm transition hover:brightness-110">{!! $waIcon !!} WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ $encodedUrl }}" target="_blank" rel="noopener" aria-label="Bagikan berita ini lewat Facebook"
+       class="btn-active inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#1877F2] px-4 text-sm font-bold text-white shadow-sm transition hover:brightness-110">{!! $fbIcon !!} Facebook</a>
+    <a href="https://twitter.com/intent/tweet?text={{ $encodedTitle }}&url={{ $encodedUrl }}" target="_blank" rel="noopener" aria-label="Bagikan berita ini lewat X"
+       class="btn-active inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-stone-900 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-stone-800">{!! $xIcon !!} X</a>
+    <button type="button" data-copy-link data-share-url="{{ $shareUrl }}" aria-label="Salin tautan berita"
+            class="btn-active inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-white px-4 text-sm font-bold text-stone-800 ring-1 ring-stone-300 transition hover:ring-emerald-600">{!! $copyIcon !!} Salin Tautan</button>
+    <button type="button" data-native-share data-share-url="{{ $shareUrl }}" data-share-title="{{ $shareTitle }}" hidden aria-label="Bagikan lewat aplikasi lain"
+            class="btn-active inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-sand-100 px-4 text-sm font-bold text-forest-900 ring-1 ring-sand-200 transition hover:ring-emerald-600 col-span-2">Bagikan Lainnya</button>
+    <p data-share-feedback class="col-span-2 min-h-[20px] text-sm font-semibold text-emerald-700" aria-live="polite"></p>
+  </div>
 @else
   <div class="flex flex-wrap items-center gap-2">
     <a href="https://wa.me/?text={{ $encodedTitle }}%20{{ $encodedUrl }}" target="_blank" rel="noopener" aria-label="Bagikan berita ini lewat WhatsApp"
