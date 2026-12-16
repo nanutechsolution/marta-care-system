@@ -1,3 +1,9 @@
+<p align="center">
+  <img alt="CI" src="https://github.com/nanutechsolution/marta-care-system/actions/workflows/tests.yml/badge.svg"> <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white"> <img alt="Filament" src="https://img.shields.io/badge/Filament-5-FDAA00?style=flat-square"> <img alt="License" src="https://img.shields.io/badge/License-Proprietary-8B0000?style=flat-square">
+  <a href="https://wa.me/6287750124895"><img alt="Konsultasi WhatsApp" src="https://img.shields.io/badge/Konsultasi-WhatsApp%20%2B62%20877%205012%204895-25D366?style=flat-square&logo=whatsapp&logoColor=white"></a>
+  <a href="https://github.com/nanutechsolution/nanutechsolution.github.io"><img alt="Katalog Produk" src="https://img.shields.io/badge/Katalog-Produk%20PT%20Nanu%20Tech%20Solution-0969da?style=flat-square"></a>
+</p>
+
 # MARTA CARE SYSTEM — Yayasan Marta Peduli Sumba
 
 Sistem manajemen yayasan berbasis web untuk **Yayasan Marta Peduli Sumba**
@@ -119,3 +125,16 @@ di dalam kode:
 Belum ada berkas lisensi. Seluruh kode dan desain adalah milik Yayasan
 Marta Peduli Sumba; hubungi pengurus sebelum menggunakan kembali di luar
 keperluan yayasan.
+
+---
+
+## Konsultasi & Implementasi
+
+Produk ini dikembangkan dan didukung oleh **PT Nanu Tech Solution** (Sumba, NTT).
+Untuk kebutuhan **implementasi di institusi Anda, pelatihan pengguna, pendampingan deployment**, atau pengembangan lanjutan:
+
+- **WhatsApp:** [+62 877-5012-4895](https://wa.me/6287750124895)
+- **Email:** ranusate151126@gmail.com
+- **Website:** [nanutechsolution.com](https://nanutechsolution.com)
+- **Katalog produk:** [github.com/nanutechsolution/nanutechsolution.github.io](https://github.com/nanutechsolution/nanutechsolution.github.io)
+
