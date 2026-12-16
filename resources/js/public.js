@@ -70,13 +70,13 @@ if (header) {
 
 if (!prefersReducedMotion) {
   // Hero: rangkaian masuk bertahap (satu momen orkestrasi saat halaman dimuat).
-  const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const heroTl = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'opacity,transform' } });
   heroTl
-    .from('[data-hero-eyebrow]', { opacity: 0, y: 18, duration: 0.7 }, 0.1)
-    .from('[data-hero-title] .hero-line', { opacity: 0, y: 36, duration: 0.9, stagger: 0.12 }, 0.2)
-    .from('[data-hero-sub]', { opacity: 0, y: 20, duration: 0.8 }, 0.55)
-    .from('[data-hero-cta]', { opacity: 0, y: 16, duration: 0.7, stagger: 0.08 }, 0.7)
-    .from('[data-hero-stats]', { opacity: 0, y: 28, duration: 0.9 }, 0.85);
+    .fromTo('[data-hero-eyebrow]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
+    .fromTo('[data-hero-title] .hero-line', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.2)
+    .fromTo('[data-hero-sub]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.55)
+    .fromTo('[data-hero-cta]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.7)
+    .fromTo('[data-hero-stats]', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0.85);
 
   // Parallax lembut pada gambar hero.
   gsap.to('[data-hero-image]', {

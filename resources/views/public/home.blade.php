@@ -32,8 +32,10 @@
       </div>
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <dl data-hero-stats class="grid translate-y-1/2 grid-cols-2 gap-px overflow-hidden rounded-2xl bg-stone-950/80 shadow-2xl ring-1 ring-white/20 backdrop-blur lg:grid-cols-4">
+  </section>
+
+  <div class="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl data-hero-stats class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-stone-950/80 shadow-2xl ring-1 ring-white/20 backdrop-blur lg:grid-cols-4">
         <div class="bg-forest-900/90 px-6 py-6">
           <dt class="text-xs font-bold uppercase tracking-wider text-emerald-200">Program Aktif</dt>
           <dd class="mt-1 text-4xl font-extrabold tabular-nums" data-count="{{ $stats['programs'] }}">0</dd>
@@ -51,12 +53,11 @@
           <dd class="mt-1 text-4xl font-extrabold tabular-nums" data-count="{{ $stats['villages'] }}">0</dd>
         </div>
       </dl>
-    </div>
-  </section>
+  </div>
 
   {{-- MARQUEE MITRA --}}
   @if ($partnerNames->isNotEmpty())
-    <section class="border-b border-stone-200 bg-white pt-24" aria-label="Mitra kami">
+    <section class="border-b border-stone-200 bg-white pt-10" aria-label="Mitra kami">
       <div class="marquee overflow-hidden py-6" tabindex="0" aria-label="Daftar mitra (berhenti saat diarahkan atau difokuskan)">
         <div class="marquee-track flex w-max items-center gap-14 pr-14">
           @foreach (array_merge($partnerNames->all(), $partnerNames->all()) as $i => $partner)
@@ -89,7 +90,7 @@
           <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-clay-600">{{ $featured->category?->name }} · Unggulan</p>
           <h3 class="mt-3 text-balance text-3xl font-extrabold tracking-tight">{{ $featured->name }}</h3>
           <p class="mt-4 leading-relaxed text-stone-600">{{ $featured->description }}</p>
-          <p class="mt-5 text-sm font-semibold text-stone-500">Periode {{ $featured->period_start?->format('d F Y') }} s.d. {{ $featured->period_end?->format('d F Y') }}</p>
+          <p class="mt-5 text-sm font-semibold text-stone-500">Periode {{ $featured->period_start?->translatedFormat('d F Y') }} s.d. {{ $featured->period_end?->translatedFormat('d F Y') }}</p>
           <a href="{{ url('/program') }}" class="btn-active mt-8 inline-flex min-h-[48px] w-fit items-center rounded-full bg-forest-800 px-6 font-bold text-white transition hover:bg-forest-700">Pelajari Program Ini</a>
         </div>
       </article>
