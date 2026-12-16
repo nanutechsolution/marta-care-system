@@ -1,58 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MARTA CARE SYSTEM — Yayasan Marta Peduli Sumba
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem manajemen yayasan berbasis web untuk **Yayasan Marta Peduli Sumba**
+(Sumba Barat Daya, NTT): panel administrasi Filament, akuntansi dana nonlaba
+double-entry, aplikasi lapangan PWA yang bekerja offline, portal mitra &
+donor, dan website publik yang sepenuhnya dapat dikelola admin.
 
-## About Laravel
+> Status: fondasi produksi v1.11.x. Data organisasi, kontak, dan keuangan
+> pada seeder adalah **data demo** — ganti dengan data resmi melalui panel
+> admin sebelum go-live (lihat [Konfigurasi produksi](#konfigurasi-produksi)).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Website publik** — Beranda, Profil Yayasan (visi/misi/sejarah/struktur
+  dari data admin), Program, Kegiatan, Berita & Informasi (filter kategori,
+  pencarian, artikel unggulan, Terpopuler berbasis jumlah kunjungan nyata,
+  newsletter double opt-in), Transparansi, Galeri, Pencarian, Kontak + peta,
+  dan header global (topbar CMS, dropdown, pencarian, drawer mobile).
+- **Panel admin Filament** — organisasi & wilayah, program/kegiatan,
+  penerima manfaat (NIK terenkripsi + anti-duplikat hash), inventaris dengan
+  mutasi stok immutable, distribusi bantuan terverifikasi, M&E
+  (rencana–kunjungan–temuan–tindak lanjut), mitra/donor, dokumen
+  terklasifikasi, CMS halaman/berita/galeri, dan Pengaturan Publik
+  (identitas, kontak, jam operasional, sosial media, peta).
+- **Akuntansi** — jurnal double-entry (debit = kredit selalu), jurnal
+  terposting tidak dapat diubah (hanya reversal), periode tertutup menolak
+  posting, dana terikat/tidak terikat, anggaran, dan neraca saldo.
+  Basis penyusunan ISAK 35 dengan tahun fiskal Januari–Desember
+  *(sign-off bagan akun oleh bendahara/auditor yayasan masih menunggu)*.
+- **PWA lapangan** (`/lapangan`) — antrean draf & foto di IndexedDB, sinkron
+  idempoten via API dengan deteksi konflik; tanpa posting jurnal dari offline.
+- **Portal mitra & donor** — rekap kontribusi dan kerja sama masing-masing.
+- **Notifikasi** — pengingat tindak lanjut terjadwal, kanal email/database.
+- **Kualitas** — 69 test fitur lulus, audit UI/UX & aksesibilitas (skip-link,
+  fokus terlihat, target sentuh 44px, reduced-motion), CI, dan skrip
+  verifikasi browser Playwright.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+- PHP 8.4 · Laravel 13 · Filament 5 · Livewire
+- MySQL (produksi) / SQLite in-memory (test) · Spatie Permission + Filament Shield
+- Tailwind CSS 4 · Vite · GSAP · Leaflet/OpenStreetMap
+- Pest (test) · Playwright (verifikasi browser) · Pint (gaya kode)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Menjalankan secara lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prasyarat: PHP 8.4+, Composer, Node.js, dan MySQL (atau sesuaikan `DB_*` di
+`.env` bila memakai SQLite).
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/nanutechsolution/marta-care-system.git
+cd marta-care-system
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+php artisan storage:link
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Lalu buka `http://localhost:8000` (website publik) — atau gunakan Laravel
+Herd bila tersedia.
 
-## Contributing
+### Data demo (opsional)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan db:seed --class=DemoSeeder --force
+```
 
-## Code of Conduct
+Seeder mengunduh foto demo berlisensi terbuka (CC0/PDM/CC BY via Openverse,
+kredit di `storage/app/public/demo/real/CREDITS.md`) dan membuat akun demo:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Super Admin | `admin@marta-care.test` | dari `.env` `ADMIN_PASSWORD` |
+| Bendahara / Petugas / Mitra / Donor | `bendahara@demo.test`, `petugas@demo.test`, `mitra@demo.test`, `donor@demo.test` | `Demo#2026` |
 
-## Security Vulnerabilities
+> ⚠️ Akun dan data demo **hanya untuk pengembangan**. Rotasi kata sandi dan
+> hapus/ganti seluruh data demo sebelum dipakai di produksi.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Testing
 
-## License
+```bash
+php artisan test            # 69 test fitur
+node tests/browser/news-shots.mjs     # screenshot & interaksi halaman Berita
+node tests/browser/header-shots.mjs   # header global (dropdown, sticky, mobile)
+node tests/browser/contact-shots.mjs  # halaman Kontak
+node tests/browser/pages-shots.mjs    # Program, Kegiatan, Transparansi, 404
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Skrip browser membutuhkan aplikasi berjalan di `http://marta-care.test`
+(Herd) dan tidak menulis data produksi.
+
+## Dokumentasi
+
+- `docs/architecture/` — arsitektur, keputusan, dan laporan QA per tahap,
+  termasuk panduan fitur: Header Global, Halaman Berita, Halaman Kontak,
+  dan Konsistensi Halaman Publik.
+- `docs/screenshots/` — bukti visual hasil verifikasi browser per halaman.
+
+## Konfigurasi produksi
+
+Item berikut disengaja ditandai **NEEDS CONFIGURATION** dan belum dikarang
+di dalam kode:
+
+- Domain publik + HTTPS; rotasi kata sandi admin pengembangan.
+- Sign-off bagan akun (CoA) oleh bendahara/auditor yayasan.
+- Data resmi yayasan (legalitas, kontak, jam operasional, pengurus, foto,
+  koordinat desa) melalui Pengaturan Publik.
+- SMTP aktif untuk email konfirmasi newsletter (`MAIL_*` di `.env`).
+- UAT PWA offline di perangkat fisik (mode pesawat) sebelum dipakai lapangan.
+- Integrasi transaksi donasi daring (saat ini tombol "Dukung Kami" mengarah
+  ke informasi dukungan di halaman Kontak).
+
+## Lisensi
+
+Belum ada berkas lisensi. Seluruh kode dan desain adalah milik Yayasan
+Marta Peduli Sumba; hubungi pengurus sebelum menggunakan kembali di luar
+keperluan yayasan.
