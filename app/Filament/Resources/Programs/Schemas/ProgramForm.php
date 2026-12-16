@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Programs\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -26,6 +27,7 @@ class ProgramForm
                     TextInput::make('funding_source')->label('Sumber Pendanaan')->maxLength(255)->helperText('Contoh: Donatur X, APBD, swadaya. Isi sesuai dokumen resmi.'),
                     Select::make('status')->label('Status')->options(['draft' => 'Draft', 'pending' => 'Menunggu Persetujuan', 'approved' => 'Disetujui', 'active' => 'Aktif', 'closed' => 'Ditutup'])->disabled(),
                     Textarea::make('description')->label('Deskripsi Program')->rows(3),
+                    FileUpload::make('cover_path')->label('Foto Sampul Program')->image()->disk('public')->directory('covers/programs')->maxSize(5120)->helperText('Tampil di kartu program pada website publik. Kosongkan untuk memakai tampilan inisial.'),
                 ])
                 ->columns(2),
         ]);
