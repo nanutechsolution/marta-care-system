@@ -68,6 +68,21 @@ class PublicPagesConsistencyTest extends TestCase
             ->assertSee('Program yang sedang berjalan');
     }
 
+    public function test_statistics_render_static_final_values_without_count_up_hooks(): void
+    {
+        $this->makeProgram('Kesehatan', 'PRG-STAT-1', 'Program Statistik Uji');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Program yang lahir dari kebutuhan desa, dijalankan bersama warga.')
+            ->assertDontSee('data-count', false);
+
+        $this->get('/transparansi')
+            ->assertOk()
+            ->assertSee('>1</p>', false)
+            ->assertDontSee('data-count', false);
+    }
+
     public function test_unknown_public_url_renders_branded_404(): void
     {
         $this->get('/halaman-yang-pasti-tidak-ada-uji')

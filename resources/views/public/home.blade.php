@@ -52,19 +52,19 @@
       <dl data-hero-stats class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-stone-950/80 shadow-2xl ring-1 ring-white/20 backdrop-blur lg:grid-cols-4">
         <div class="bg-forest-900/90 px-6 py-6">
           <dt class="text-xs font-bold uppercase tracking-wider text-emerald-200">Program Aktif</dt>
-          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white" data-count="{{ $stats['programs'] }}">0</dd>
+          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white">{{ number_format($stats['programs'], 0, ',', '.') }}</dd>
         </div>
         <div class="bg-forest-900/90 px-6 py-6">
           <dt class="text-xs font-bold uppercase tracking-wider text-emerald-200">Penerima Terverifikasi</dt>
-          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white" data-count="{{ $stats['beneficiaries'] }}">0</dd>
+          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white">{{ number_format($stats['beneficiaries'], 0, ',', '.') }}</dd>
         </div>
         <div class="bg-forest-900/90 px-6 py-6">
           <dt class="text-xs font-bold uppercase tracking-wider text-emerald-200">Kegiatan Terlaksana</dt>
-          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white" data-count="{{ $stats['activities'] }}">0</dd>
+          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white">{{ number_format($stats['activities'], 0, ',', '.') }}</dd>
         </div>
         <div class="bg-forest-900/90 px-6 py-6">
           <dt class="text-xs font-bold uppercase tracking-wider text-emerald-200">Desa Terlayani</dt>
-          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white" data-count="{{ $stats['villages'] }}">0</dd>
+          <dd class="mt-1 text-4xl font-extrabold tabular-nums text-white">{{ number_format($stats['villages'], 0, ',', '.') }}</dd>
         </div>
       </dl>
   </div>

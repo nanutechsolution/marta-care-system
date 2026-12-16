@@ -31,19 +31,9 @@ html, body {
     color: #ffffff;
 }
 
-/* Marquee mitra: berhenti saat hover/fokus dan pada reduced-motion (aturan skill). */
-@keyframes marquee-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
-
+/* Marquee teks dimatikan atas permintaan: strip mitra tampil statis. */
 .marquee-track {
-    animation: marquee-scroll 36s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-    animation-play-state: paused;
+    animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -88,19 +78,9 @@ button:active, .btn-active:active {
     user-select: none;
 }
 
-/* Strip marquee pembatas antar-section (berhenti saat hover/fokus). */
-@keyframes marquee-reverse {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
-}
-
+/* Strip marquee teks dimatikan atas permintaan: tampil statis. */
 .marquee-reverse-track {
-    animation: marquee-reverse 30s linear infinite;
-}
-
-.marquee-reverse:hover .marquee-reverse-track,
-.marquee-reverse:focus-within .marquee-reverse-track {
-    animation-play-state: paused;
+    animation: none;
 }
 
 /* Pin peta Leaflet (divIcon, tanpa aset gambar marker). */
@@ -144,13 +124,9 @@ button:active, .btn-active:active {
     mix-blend-mode: screen;
 }
 
-/* Badge teks melingkar berputar pelan. */
-@keyframes spin-slow {
-    to { transform: rotate(360deg); }
-}
-
+/* Badge teks melingkar: animasi putar dimatikan atas permintaan. */
 .spin-slow {
-    animation: spin-slow 18s linear infinite;
+    animation: none;
 }
 
 /* Pin peta desa berdenyut. */

@@ -43,6 +43,30 @@ dibiarkan.
 - Margin gulir anchor global `[id]` dinaikkan 88px → 104px agar judul section
   tidak tertutup header sticky saat dilompati dari dropdown.
 
+## Animasi teks dimatikan (atas permintaan pengurus)
+
+Seluruh animasi yang menggerakkan/mengubah teks publik dinonaktifkan:
+
+- **Text-scramble heading** dihapus dari `resources/js/public.js` — judul
+  seperti "Program yang lahir dari kebutuhan desa, dijalankan bersama
+  warga." kini selalu tampil utuh apa adanya.
+- **Animasi masuk hero** (eyebrow, baris judul, subjudul, CTA, statistik)
+  dan **reveal fade/slide** (`data-reveal`) dihapus dari JS publik.
+- **Count-up angka** dihapus; statistik Beranda & Transparansi kini
+  dirender dengan nilai akhir langsung dari server (format id-ID).
+- **Marquee teks** (strip mitra & strip kata di Beranda) dan **badge teks
+  melingkar berputar** (`spin-slow`) diatur `animation: none` di `app.css`;
+  tampil statis.
+
+Yang tetap berjalan (bukan animasi teks): parallax & clip-reveal gambar,
+pertumbuhan bar statistik, garis timeline sejarah, denyut pin peta, serta
+efek hover/interaktif (lift, tilt, magnetic, glow kursor).
+
+Verifikasi: `tests/browser/no-text-animation.mjs` — sampel teks heading
+tetap persis sebelum/sesudah masuk viewport, computed style hero
+`opacity:1` tanpa transform, `animation-name: none` pada ketiga kelas
+teks, angka statistik langsung bernilai akhir, 0 error konsol.
+
 ## Halaman yang sudah konsisten (tidak diubah)
 
 Home, Profil Yayasan, Berita (daftar + detail), Kontak, Galeri, Pencarian —

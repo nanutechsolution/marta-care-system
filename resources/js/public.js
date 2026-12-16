@@ -345,14 +345,9 @@ if (header) {
 }
 
 if (!prefersReducedMotion) {
-  // Hero: rangkaian masuk bertahap (satu momen orkestrasi saat halaman dimuat).
-  const heroTl = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'opacity,transform' } });
-  heroTl
-    .fromTo('[data-hero-eyebrow]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
-    .fromTo('[data-hero-title] .hero-line', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.2)
-    .fromTo('[data-hero-sub]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.55)
-    .fromTo('[data-hero-cta]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.7)
-    .fromTo('[data-hero-stats]', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0.85);
+  // Animasi teks dimatikan atas permintaan: tidak ada scramble heading,
+  // animasi masuk judul/CTA hero, reveal teks, maupun count-up angka.
+  // Teks selalu tampil statis apa adanya.
 
   // Parallax lembut pada gambar hero.
   gsap.to('[data-hero-image]', {
@@ -364,22 +359,6 @@ if (!prefersReducedMotion) {
       end: 'bottom top',
       scrub: true,
     },
-  });
-
-  // Reveal bertahap saat elemen masuk viewport.
-  gsap.utils.toArray('[data-reveal]').forEach((el) => {
-    gsap.from(el, {
-      opacity: 0,
-      y: 28,
-      duration: 0.75,
-      ease: 'power3.out',
-      delay: Number(el.dataset.delay || 0),
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        toggleActions: 'play none none none',
-      },
-    });
   });
 
   // Bar statistik: lebar tumbuh saat masuk viewport.
@@ -424,58 +403,6 @@ if (!prefersReducedMotion) {
       });
   });
 
-  // Text-scramble heading: huruf acak terselesaikan kiri→kanan saat pertama terlihat.
-  const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
-  gsap.utils.toArray('[data-scramble]').forEach((el) => {
-    const original = el.textContent.trim();
-    if (!original) return;
-    el.setAttribute('aria-label', original);
-    const span = document.createElement('span');
-    span.setAttribute('aria-hidden', 'true');
-    el.textContent = '';
-    el.appendChild(span);
-
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 92%',
-      once: true,
-      onEnter() {
-        const state = { frame: 0 };
-        const totalFrames = 22;
-        gsap.to(state, {
-          frame: totalFrames,
-          duration: 0.7,
-          ease: 'none',
-          onUpdate() {
-            const resolved = Math.floor((state.frame / totalFrames) * original.length);
-            let out = original.slice(0, resolved);
-            for (let i = resolved; i < original.length; i++) {
-              out += original[i] === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            }
-            span.textContent = out;
-          },
-          onComplete() {
-            span.textContent = original;
-          },
-        });
-      },
-    });
-  });
-
-  // Counter angka dampak.
-  gsap.utils.toArray('[data-count]').forEach((el) => {
-    const target = Number(el.dataset.count || 0);
-    const obj = { value: 0 };
-    gsap.to(obj, {
-      value: target,
-      duration: 1.6,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-      onUpdate() {
-        el.textContent = Math.round(obj.value).toLocaleString('id-ID');
-      },
-    });
-  });
 }
 
 // --- Filter berita AJAX: kategori/pencarian/tahun/paginasi tanpa reload ---
