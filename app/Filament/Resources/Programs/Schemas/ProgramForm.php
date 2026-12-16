@@ -25,7 +25,7 @@ class ProgramForm
                     DatePicker::make('period_start')->label('Mulai')->native(false)->displayFormat('d/m/Y')->required(),
                     DatePicker::make('period_end')->label('Selesai')->native(false)->displayFormat('d/m/Y')->required(),
                     TextInput::make('funding_source')->label('Sumber Pendanaan')->maxLength(255)->helperText('Contoh: Donatur X, APBD, swadaya. Isi sesuai dokumen resmi.'),
-                    Select::make('status')->label('Status')->options(['draft' => 'Draft', 'pending' => 'Menunggu Persetujuan', 'approved' => 'Disetujui', 'active' => 'Aktif', 'closed' => 'Ditutup'])->disabled(),
+                    Select::make('status')->label('Status')->options(['draft' => 'Draft', 'pending' => 'Menunggu Persetujuan', 'approved' => 'Disetujui', 'active' => 'Aktif', 'closed' => 'Ditutup'])->default('draft')->disabled(),
                     Textarea::make('description')->label('Deskripsi Program')->rows(3),
                     FileUpload::make('cover_path')->label('Foto Sampul Program')->image()->disk('public')->directory('covers/programs')->maxSize(5120)->helperText('Tampil di kartu program pada website publik. Kosongkan untuk memakai tampilan inisial.'),
                 ])

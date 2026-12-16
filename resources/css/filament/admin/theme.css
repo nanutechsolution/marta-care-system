@@ -2,6 +2,10 @@
 @import 'tailwindcss';
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 
+@source '../../../../vendor/filament/*/resources/views/**/*.blade.php';
+@source '../../../../app/**/*.php';
+@source '../../../../resources/views/**/*.blade.php';
+
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 }

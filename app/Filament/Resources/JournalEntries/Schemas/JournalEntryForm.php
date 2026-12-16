@@ -65,8 +65,10 @@ class JournalEntryForm
                         ->rows(2)
                         ->columnSpanFull(),
                 ])
-                ->columns(2),
+                ->columns(2)
+                ->columnSpanFull(),
             Section::make('Baris Jurnal')
+                ->columnSpanFull()
                 ->description('Isi debit ATAU kredit pada setiap baris. Minimal dua baris dan total harus seimbang.')
                 ->schema([
                     Repeater::make('lines')
@@ -76,6 +78,7 @@ class JournalEntryForm
                         ->schema([
                             Select::make('account_id')
                                 ->label('Akun')
+                                ->columnSpan(2)
                                 ->options(fn (): array => Account::query()
                                     ->where('is_postable', true)
                                     ->where('is_active', true)
@@ -98,7 +101,7 @@ class JournalEntryForm
                                 ->minValue(0)
                                 ->default(0),
                         ])
-                        ->columns(3)
+                        ->columns(4)
                         ->minItems(2)
                         ->defaultItems(2)
                         ->addActionLabel('Tambah Baris')
