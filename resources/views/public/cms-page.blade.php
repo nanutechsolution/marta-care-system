@@ -10,14 +10,18 @@
       </div>
     </section>
     <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      @php($paragraphs = array_values(array_filter(array_map('trim', preg_split("/\n\s*\n/", trim($page->body ?? '')) ?: []))))
-      @foreach ($paragraphs as $index => $paragraph)
-        @if ($index === 0)
-          <p class="drop-cap text-pretty text-lg leading-relaxed text-stone-800" data-reveal>{{ $paragraph }}</p>
-        @else
-          <p class="mt-6 whitespace-pre-line text-pretty break-words text-[17px] leading-relaxed text-stone-800" data-reveal>{{ $paragraph }}</p>
-        @endif
-      @endforeach
+      @if (str_contains($page->body ?? '', '<'))
+        <div class="rich-body" data-reveal>{!! str($page->body)->sanitizeHtml() !!}</div>
+      @else
+        @php($paragraphs = array_values(array_filter(array_map('trim', preg_split("/\n\s*\n/", trim($page->body ?? '')) ?: []))))
+        @foreach ($paragraphs as $index => $paragraph)
+          @if ($index === 0)
+            <p class="drop-cap text-pretty text-lg leading-relaxed text-stone-800" data-reveal>{{ $paragraph }}</p>
+          @else
+            <p class="mt-6 whitespace-pre-line text-pretty break-words text-[17px] leading-relaxed text-stone-800" data-reveal>{{ $paragraph }}</p>
+          @endif
+        @endforeach
+      @endif
     </article>
   @elseif (!empty($profile))
     <section class="relative overflow-hidden bg-forest-950 text-white">

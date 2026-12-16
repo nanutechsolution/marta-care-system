@@ -58,13 +58,17 @@
 
           {{-- Isi artikel --}}
           <div data-article-body class="mt-10 max-w-[68ch]">
-            @foreach ($paragraphs as $index => $paragraph)
-              @if ($index === 0)
-                <p class="text-pretty text-lg leading-relaxed text-stone-800 sm:text-xl sm:leading-relaxed">{{ $paragraph }}</p>
-              @else
-                <p class="mt-6 whitespace-pre-line text-pretty break-words text-[17px] leading-relaxed text-stone-800">{{ $paragraph }}</p>
-              @endif
-            @endforeach
+            @if (str_contains($post->body ?? '', '<'))
+              <div class="rich-body">{!! str($post->body)->sanitizeHtml() !!}</div>
+            @else
+              @foreach ($paragraphs as $index => $paragraph)
+                @if ($index === 0)
+                  <p class="text-pretty text-lg leading-relaxed text-stone-800 sm:text-xl sm:leading-relaxed">{{ $paragraph }}</p>
+                @else
+                  <p class="mt-6 whitespace-pre-line text-pretty break-words text-[17px] leading-relaxed text-stone-800">{{ $paragraph }}</p>
+                @endif
+              @endforeach
+            @endif
           </div>
 
           {{-- Bagikan (mobile/tablet: di akhir artikel; desktop juga ada di sidebar) --}}

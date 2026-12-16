@@ -4,8 +4,8 @@ namespace App\Filament\Resources\Posts\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Set;
@@ -26,8 +26,21 @@ class PostForm
                             ->afterStateUpdated(fn ($state, Set $set) => $set('slug', Str::slug((string) $state))),
                         TextInput::make('slug')->label('Slug (URL)')->maxLength(255)->unique(ignoreRecord: true)->required()->columnSpanFull()
                             ->helperText('Terisi otomatis dari judul — boleh disesuaikan. Contoh: kegiatan-bakti-sosial-2026'),
-                        Textarea::make('body')->label('Isi Berita')->rows(16)->columnSpanFull()
-                            ->helperText('Pisahkan antarparagraf dengan satu baris kosong. Baris biasa menjadi baris baru dalam paragraf yang sama.'),
+                        RichEditor::make('body')->label('Isi Berita')->columnSpanFull()
+                            ->toolbarButtons([
+                                ['bold', 'italic', 'underline', 'strike', 'link'],
+                                ['h2', 'h3'],
+                                ['blockquote', 'bulletList', 'orderedList'],
+                                ['attachFiles'],
+                                ['undo', 'redo'],
+                            ])
+                            ->fileAttachmentsDisk('public')
+                            ->fileAttachmentsDirectory('posts/body')
+                            ->fileAttachmentsMaxSize(5120)
+                            ->stickyToolbar()
+                            ->minHeight('16rem')
+                            ->placeholder('Tulis isi berita di sini… Gunakan tombol H2 untuk subjudul dan tombol daftar untuk poin-poin.')
+                            ->helperText('Tulis seperti di dokumen biasa — tebal, subjudul, dan daftar dapat diatur dari toolbar di atas.'),
                     ])
                     ->columns(1)
                     ->columnSpan(2),
