@@ -25,15 +25,15 @@
       <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal>
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Program Aktif</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums">{{ number_format($activePrograms, 0, ',', '.') }}</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $activePrograms }}">{{ number_format($activePrograms, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.08">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Kegiatan Selesai</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums">{{ number_format($finishedActivities, 0, ',', '.') }}</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $finishedActivities }}">{{ number_format($finishedActivities, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.16">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Penerima Terverifikasi</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums">{{ number_format($verifiedBeneficiaries, 0, ',', '.') }}</p>
+          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $verifiedBeneficiaries }}">{{ number_format($verifiedBeneficiaries, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.24">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Total Kontribusi Tercatat</p>

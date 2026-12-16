@@ -43,29 +43,31 @@ dibiarkan.
 - Margin gulir anchor global `[id]` dinaikkan 88px → 104px agar judul section
   tidak tertutup header sticky saat dilompati dari dropdown.
 
-## Animasi teks dimatikan (atas permintaan pengurus)
+## Animasi publik (halus, tanpa scramble)
 
-Seluruh animasi yang menggerakkan/mengubah teks publik dinonaktifkan:
+Animasi yang menghidupkan UI publik dipertahankan dengan nada halus dan
+menghormati `prefers-reduced-motion` (blok GSAP hanya berjalan bila tidak
+reduced-motion; CSS marquee/badge juga dimatikan pada media tersebut):
 
-- **Text-scramble heading** dihapus dari `resources/js/public.js` — judul
-  seperti "Program yang lahir dari kebutuhan desa, dijalankan bersama
-  warga." kini selalu tampil utuh apa adanya.
-- **Animasi masuk hero** (eyebrow, baris judul, subjudul, CTA, statistik)
-  dan **reveal fade/slide** (`data-reveal`) dihapus dari JS publik.
-- **Count-up angka** dihapus; statistik Beranda & Transparansi kini
-  dirender dengan nilai akhir langsung dari server (format id-ID).
-- **Marquee teks** (strip mitra & strip kata di Beranda) dan **badge teks
-  melingkar berputar** (`spin-slow`) diatur `animation: none` di `app.css`;
-  tampil statis.
+- **Intro hero Beranda**: eyebrow → baris judul → subjudul → CTA →
+  statistik masuk berurutan (`expo.out`, `clearProps` agar berakhir bersih).
+- **Reveal saat gulir** (`data-reveal`): fade + geser halus ke atas untuk
+  heading, paragraf, dan kartu. Heading tidak lagi memakai efek scramble
+  glyph acak — teks selalu utuh, hanya muncul dengan lembut.
+- **Count-up statistik** (`data-count`): angka menghitung menuju nilai
+  akhir; HTML sudah berisi nilai akhir sehingga tanpa JS / reduced-motion
+  angka tetap benar.
+- **Marquee teks** (strip mitra & strip kata Beranda) dan **badge teks
+  melingkar berputar** (`spin-slow`) berjalan, berhenti saat hover/fokus.
+- Animasi non-teks yang menyertai: parallax & clip-reveal gambar,
+  pertumbuhan bar statistik, garis timeline sejarah, denyut pin peta, serta
+  efek hover/interaktif (lift, tilt, magnetic, glow kursor).
 
-Yang tetap berjalan (bukan animasi teks): parallax & clip-reveal gambar,
-pertumbuhan bar statistik, garis timeline sejarah, denyut pin peta, serta
-efek hover/interaktif (lift, tilt, magnetic, glow kursor).
-
-Verifikasi: `tests/browser/no-text-animation.mjs` — sampel teks heading
-tetap persis sebelum/sesudah masuk viewport, computed style hero
-`opacity:1` tanpa transform, `animation-name: none` pada ketiga kelas
-teks, angka statistik langsung bernilai akhir, 0 error konsol.
+Verifikasi: `tests/browser/animations-check.mjs` — elemen reveal di bawah
+layar mulai `opacity: 0` lalu terlihat penuh setelah digulir masuk, teks
+heading tetap utuh tanpa scramble, hero berakhir `opacity: 1`, counter
+berakhir tepat di nilai akhir, ketiga animasi CSS teks berjalan, konteks
+emulasi reduced-motion tetap menampilkan nilai akhir, 0 error konsol.
 
 ## Halaman yang sudah konsisten (tidak diubah)
 

@@ -68,19 +68,21 @@ class PublicPagesConsistencyTest extends TestCase
             ->assertSee('Program yang sedang berjalan');
     }
 
-    public function test_statistics_render_static_final_values_without_count_up_hooks(): void
+    public function test_statistics_carry_count_up_hooks_with_final_values_as_fallback(): void
     {
         $this->makeProgram('Kesehatan', 'PRG-STAT-1', 'Program Statistik Uji');
 
+        // data-count mengaktifkan count-up halus, tetapi HTML sudah berisi
+        // nilai akhir sehingga angka tetap benar tanpa JS / reduced-motion.
         $this->get('/')
             ->assertOk()
             ->assertSee('Program yang lahir dari kebutuhan desa, dijalankan bersama warga.')
-            ->assertDontSee('data-count', false);
+            ->assertSee('data-count', false);
 
         $this->get('/transparansi')
             ->assertOk()
             ->assertSee('>1</p>', false)
-            ->assertDontSee('data-count', false);
+            ->assertSee('data-count', false);
     }
 
     public function test_unknown_public_url_renders_branded_404(): void

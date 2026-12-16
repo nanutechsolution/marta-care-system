@@ -345,9 +345,15 @@ if (header) {
 }
 
 if (!prefersReducedMotion) {
-  // Animasi teks dimatikan atas permintaan: tidak ada scramble heading,
-  // animasi masuk judul/CTA hero, reveal teks, maupun count-up angka.
-  // Teks selalu tampil statis apa adanya.
+  // Hero: rangkaian masuk bertahap yang halus (satu orkestrasi saat
+  // halaman dimuat). clearProps memastikan teks berakhir bersih terlihat.
+  const heroTl = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'opacity,transform' } });
+  heroTl
+    .fromTo('[data-hero-eyebrow]', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65 }, 0.1)
+    .fromTo('[data-hero-title] .hero-line', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12 }, 0.2)
+    .fromTo('[data-hero-sub]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.75 }, 0.5)
+    .fromTo('[data-hero-cta]', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.08 }, 0.62)
+    .fromTo('[data-hero-stats]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85 }, 0.78);
 
   // Parallax lembut pada gambar hero.
   gsap.to('[data-hero-image]', {
@@ -359,6 +365,25 @@ if (!prefersReducedMotion) {
       end: 'bottom top',
       scrub: true,
     },
+  });
+
+  // Reveal bertahap saat elemen masuk viewport: fade + geser halus ke atas.
+  // Headings ikut pola ini (tanpa scramble) sehingga teks terasa hidup
+  // tanpa pernah berubah menjadi glyph acak.
+  gsap.utils.toArray('[data-reveal]').forEach((el) => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 24,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: Number(el.dataset.delay || 0),
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 90%',
+        toggleActions: 'play none none none',
+      },
+    });
   });
 
   // Bar statistik: lebar tumbuh saat masuk viewport.
@@ -403,6 +428,27 @@ if (!prefersReducedMotion) {
       });
   });
 
+  // Counter angka dampak: menghitung halus menuju nilai akhir.
+  // HTML sudah berisi nilai akhir, jadi tanpa JS / reduced-motion angka
+  // tetap benar; di sini angka direset ke 0 hanya saat animasi berjalan.
+  gsap.utils.toArray('[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count || 0);
+    if (!Number.isFinite(target)) return;
+    const obj = { value: 0 };
+    el.textContent = (0).toLocaleString('id-ID');
+    gsap.to(obj, {
+      value: target,
+      duration: 1.6,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate() {
+        el.textContent = Math.round(obj.value).toLocaleString('id-ID');
+      },
+      onComplete() {
+        el.textContent = target.toLocaleString('id-ID');
+      },
+    });
+  });
 }
 
 // --- Filter berita AJAX: kategori/pencarian/tahun/paginasi tanpa reload ---
