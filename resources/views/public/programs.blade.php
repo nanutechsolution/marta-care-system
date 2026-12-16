@@ -28,13 +28,13 @@
     <h2 id="daftar-program" class="sr-only">Daftar program</h2>
 
     @if (!empty($categoryChips) && count($categoryChips) > 1)
-      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Filter kategori program" data-reveal>
+      <div class="chip-scroller -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Filter kategori program" data-reveal>
         @foreach ($categoryChips as $chip)
           <a href="{{ $chip['param'] !== '' ? url('/program?kategori='.urlencode($chip['param'])) : url('/program') }}"
              @if ($chip['active']) aria-current="true" @endif
              class="btn-active inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-full px-5 text-sm font-bold transition {{ $chip['active'] ? 'bg-forest-800 text-white shadow-md' : 'bg-white text-stone-700 ring-1 ring-stone-300 hover:ring-emerald-600' }}">
             {{ $chip['label'] }}
-            <span class="tabular-nums text-xs {{ $chip['active'] ? 'text-emerald-100/80' : 'text-stone-400' }}">{{ $chip['count'] }}</span>
+            <span class="tabular-nums text-xs {{ $chip['active'] ? 'text-emerald-100/80' : 'text-stone-500' }}">{{ $chip['count'] }}</span>
           </a>
         @endforeach
       </div>
@@ -61,7 +61,7 @@
             @if ($program->category)
               <span class="inline-flex min-h-[28px] items-center rounded-full bg-emerald-50 px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200">{{ $program->category->name }}</span>
             @endif
-            <span class="text-xs font-bold tracking-wide text-stone-400 tabular-nums">{{ $program->code }}</span>
+            <span class="text-xs font-bold tracking-wide text-stone-500 tabular-nums">{{ $program->code }}</span>
           </p>
           <h2 class="mt-3 text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">{{ $program->name }}</h2>
           <p class="mt-3 whitespace-pre-line leading-relaxed text-stone-600">{{ $program->description }}</p>

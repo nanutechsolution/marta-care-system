@@ -22,7 +22,7 @@
       @if (isset($icons[$key]))
         <li>
           <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $labels[$key] ?? '' }} yayasan (tab baru)"
-             class="btn-active grid place-items-center rounded-full transition {{ $variant === 'topbar' ? 'h-10 w-10' : 'h-11 w-11 ring-1' }} {{ $variantClasses }}">
+             class="btn-active grid place-items-center rounded-full transition {{ $variant === 'topbar' ? 'h-11 w-11' : 'h-11 w-11 ring-1' }} {{ $variantClasses }}">
             <svg class="{{ $variant === 'topbar' ? 'h-[18px] w-[18px]' : 'h-5 w-5' }}" viewBox="{{ $key === 'whatsapp' ? '0 0 512 512' : '0 0 24 24' }}" aria-hidden="true">{!! $icons[$key] !!}</svg>
           </a>
         </li>

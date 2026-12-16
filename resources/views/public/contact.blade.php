@@ -52,7 +52,7 @@
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5 12 13l9-5.5M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5Z" /></svg>
             </span>
             <h3 class="mt-5 text-sm font-extrabold uppercase tracking-[0.16em] text-clay-600">Email Resmi</h3>
-            <p class="mt-3 flex-1"><a class="break-all text-[17px] font-bold text-forest-900 hover:underline" href="mailto:{{ $email }}">{{ $email }}</a></p>
+            <p class="mt-3 flex-1"><a class="inline-flex min-h-[44px] items-center break-all text-[17px] font-bold text-forest-900 hover:underline" href="mailto:{{ $email }}">{{ $email }}</a></p>
             <p class="mt-5">
               <a href="mailto:{{ $email }}" class="btn-active inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-forest-800 px-5 text-sm font-bold text-white transition hover:bg-forest-700">Kirim Email
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
@@ -66,7 +66,7 @@
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
             </span>
             <h3 class="mt-5 text-sm font-extrabold uppercase tracking-[0.16em] text-clay-600">Telepon / WhatsApp</h3>
-            <p class="mt-3 flex-1"><a class="text-[17px] font-bold tabular-nums text-forest-900 hover:underline" href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}">{{ $phone }}</a></p>
+            <p class="mt-3 flex-1"><a class="inline-flex min-h-[44px] items-center text-[17px] font-bold tabular-nums text-forest-900 hover:underline" href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}">{{ $phone }}</a></p>
             <p class="mt-5 flex flex-wrap gap-2">
               <a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-forest-800 px-5 text-sm font-bold text-white transition hover:bg-forest-700">Hubungi</a>
               @if ($whatsappUrl)
@@ -92,9 +92,18 @@
 
         @php($bbox = [(float) $longitude - 0.04, (float) $latitude - 0.03, (float) $longitude + 0.04, (float) $latitude + 0.03])
         <figure id="peta" class="mt-8 scroll-mt-28 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200/70" data-reveal>
-          <iframe title="Peta lokasi kantor Yayasan Marta Peduli Sumba"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox={{ implode(',', $bbox) }}&layer=mapnik&marker={{ $latitude }},{{ $longitude }}"
-                  class="h-[340px] w-full border-0 sm:h-[420px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="relative">
+            <iframe title="Peta lokasi kantor Yayasan Marta Peduli Sumba" tabindex="0"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox={{ implode(',', $bbox) }}&layer=mapnik&marker={{ $latitude }},{{ $longitude }}"
+                    class="pointer-events-none h-[340px] w-full border-0 sm:h-[420px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <button type="button" data-map-activate aria-label="Aktifkan peta agar dapat digeser dan diperbesar"
+                    class="btn-active absolute inset-0 grid cursor-pointer place-items-center bg-forest-950/20 transition hover:bg-forest-950/30">
+              <span class="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-6 font-bold text-forest-950 shadow-xl">
+                <svg class="h-5 w-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                Sentuh untuk Berinteraksi dengan Peta
+              </span>
+            </button>
+          </div>
           <figcaption class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
             <span class="min-w-0">
               <span class="block font-bold text-stone-900">Kantor Yayasan</span>

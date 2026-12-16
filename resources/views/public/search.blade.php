@@ -18,7 +18,7 @@
       <form method="GET" action="{{ url('/cari') }}" role="search" class="mt-6 max-w-2xl" data-reveal>
         <label class="relative block">
           <span class="sr-only">Kata kunci pencarian</span>
-          <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input type="search" name="q" value="{{ $q }}" placeholder="Cari berita, program, kegiatan…"
                  class="min-h-[56px] w-full rounded-full border-white/20 bg-white py-3 pl-12 pr-28 text-[16px] text-stone-900 shadow-lg focus:border-amber-400 focus:ring-amber-400" autocomplete="off">
           <button type="submit" class="btn-active absolute right-1.5 top-1/2 inline-flex min-h-[44px] -translate-y-1/2 items-center rounded-full bg-clay-600 px-5 font-bold text-white transition hover:bg-clay-500">Cari</button>
@@ -48,7 +48,7 @@
               @endif
               <div class="flex flex-1 flex-col p-5">
                 <p class="text-xs font-semibold text-stone-500">{{ $post->published_at?->translatedFormat('d M Y') }} · {{ $post->categoryLabel() }}</p>
-                <h3 class="mt-2 text-balance font-extrabold leading-snug"><a class="hover:text-forest-800" href="{{ url('/berita/'.$post->slug) }}">{{ $post->title }}</a></h3>
+                <h3 class="mt-2 text-balance font-extrabold leading-snug"><a class="inline-flex min-h-[44px] items-center hover:text-forest-800" href="{{ url('/berita/'.$post->slug) }}">{{ $post->title }}</a></h3>
                 <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-stone-600">{{ $post->excerptText(160) }}</p>
               </div>
             </article>

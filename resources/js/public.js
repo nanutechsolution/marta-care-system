@@ -19,7 +19,8 @@ gsap.registerPlugin(ScrollTrigger);
   }
   if (!villages.length) return;
 
-  const map = L.map(el, { scrollWheelZoom: false }).setView([villages[0].lat, villages[0].lng], 10);
+  // dragging mati di awal agar gulir sentuh halaman tidak terjebak peta di mobile.
+  const map = L.map(el, { scrollWheelZoom: false, dragging: false }).setView([villages[0].lat, villages[0].lng], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
@@ -41,8 +42,13 @@ gsap.registerPlugin(ScrollTrigger);
 
   map.fitBounds(points, { padding: [36, 36] });
 
-  // Gulir halaman tidak terjebak di peta: roda hanya aktif setelah peta diklik/fokus.
-  map.on('click', () => map.scrollWheelZoom.enable());
+  // Gulir/geser halaman tidak terjebak di peta: interaksi peta aktif setelah peta disentuh/diklik/difokuskan.
+  const enableMapInteraction = () => {
+    map.scrollWheelZoom.enable();
+    map.dragging.enable();
+  };
+  map.on('click', enableMapInteraction);
+  el.addEventListener('focusin', enableMapInteraction);
   map.on('mouseout', () => map.scrollWheelZoom.disable());
 })();
 
@@ -141,6 +147,8 @@ gsap.registerPlugin(ScrollTrigger);
   const iconClose = document.getElementById('iconMenuClose');
 
   function setOpen(open) {
+    // Kunci gulir latar saat drawer terbuka (panel sendiri tetap dapat digulir).
+    document.body.style.overflow = open ? 'hidden' : '';
     panel.dataset.open = String(open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
@@ -174,6 +182,21 @@ gsap.registerPlugin(ScrollTrigger);
 
   window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
+  });
+})();
+
+// --- Peta kontak (iframe OSM): klik-untuk-aktifkan agar gulir sentuh tidak terjebak ---
+(function initContactMap() {
+  const button = document.querySelector('[data-map-activate]');
+  if (!button) return;
+
+  button.addEventListener('click', () => {
+    const frame = button.parentElement?.querySelector('iframe');
+    if (frame) {
+      frame.style.pointerEvents = 'auto';
+      frame.focus({ preventScroll: true });
+    }
+    button.remove();
   });
 })();
 

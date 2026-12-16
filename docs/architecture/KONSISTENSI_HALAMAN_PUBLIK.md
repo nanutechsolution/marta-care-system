@@ -69,6 +69,41 @@ heading tetap utuh tanpa scramble, hero berakhir `opacity: 1`, counter
 berakhir tepat di nilai akhir, ketiga animasi CSS teks berjalan, konteks
 emulasi reduced-motion tetap menampilkan nilai akhir, 0 error konsol.
 
+## Poles mobile (skill UI/UX: design-taste, ui-ux-pro-max, Web Interface Guidelines)
+
+Audit mobile di 390px (semua halaman) dan 360px (halaman kunci) memakai
+`tests/browser/mobile-audit.mjs`, lalu perbaikan berbasis bukti:
+
+- **Target sentuh ≥44px** (prioritaskan iOS 44pt / Tailwind `min-h-11 min-w-11`):
+  ikon sosial topbar 40→44px; tautan judul Terpopuler, judul terkait,
+  hasil pencarian, nilai email/telepon Kontak, dan chip kategori detail
+  dinaikkan menjadi `min-h-[44px]`. Kontrol zoom Leaflet menjadi 44px
+  (spesifisitas ditambah `.leaflet-touch` agar menang atas CSS Leaflet 30px).
+- **Kontras teks kecil**: `text-stone-400` (±2,6:1) pada latar terang diganti
+  `stone-500` (±4,8:1) untuk kode program, hitungan chip, label
+  sebelum/sesudah artikel, tanggal terkait, mitra, placeholder struktur,
+  dan ikon meta. Footer gelap tidak berubah (sudah lulus).
+- **Gestur tanpa jebakan**: peta Leaflet `dragging: false` sampai disentuh/
+  diklik/difokuskan; peta kontak OSM klik-untuk-aktifkan (overlay tombol)
+  sehingga gulir sentuh halaman tidak tertahan iframe.
+- **Drawer mobile**: gulir latar dikunci saat terbuka, `overscroll-behavior:
+  contain`, padding bawah safe-area; header sticky mendapat padding-top
+  safe-area untuk landscape ber-notch.
+- **Chip scroller**: baris chip Berita/Program dan rail cerita Beranda
+  memakai kelas `chip-scroller` — scrollbar disembunyikan dan tepi kanan
+  memudar di mobile sebagai petunjuk geser.
+- **Transparansi**: statistik 2 kolom di mobile dengan angka `text-4xl`
+  (hero jauh lebih pendek); **Program**: kartu tidak lagi menumpuk sticky
+  di <768px (`position: static`) agar gulir mobile lancar.
+
+Pengecualian audit yang disengaja: skip-link sr-only (1×1, tampil saat
+fokus), input honeypot anti-spam di luar layar, dan tautan atribusi inline
+di dalam kalimat (pengecualian target WCAG untuk tautan inline).
+
+Hasil audit akhir: **0 target kecil, 0 overflow horizontal, 0 error
+konsol, 0 gambar rusak** di 10 halaman (390px) dan halaman kunci (360px);
+interaksi overlay peta dan kunci gulir drawer terverifikasi.
+
 ## Halaman yang sudah konsisten (tidak diubah)
 
 Home, Profil Yayasan, Berita (daftar + detail), Kontak, Galeri, Pencarian —

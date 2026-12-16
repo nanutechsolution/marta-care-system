@@ -22,18 +22,18 @@
       <h1 class="mt-5 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal data-scramble>Transparansi</h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-emerald-50/90" data-reveal>Janji kami kepada para donatur dan masyarakat: terbuka dan dapat diperiksa. Ringkasan agregat berikut diambil langsung dari data yang telah disetujui pengurus — tanpa data pribadi penerima manfaat maupun rincian transaksi perorangan.</p>
 
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal>
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Program Aktif</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $activePrograms }}">{{ number_format($activePrograms, 0, ',', '.') }}</p>
+          <p class="mt-2 text-4xl font-extrabold tabular-nums sm:text-5xl" data-count="{{ $activePrograms }}">{{ number_format($activePrograms, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.08">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Kegiatan Selesai</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $finishedActivities }}">{{ number_format($finishedActivities, 0, ',', '.') }}</p>
+          <p class="mt-2 text-4xl font-extrabold tabular-nums sm:text-5xl" data-count="{{ $finishedActivities }}">{{ number_format($finishedActivities, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.16">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Penerima Terverifikasi</p>
-          <p class="mt-2 text-5xl font-extrabold tabular-nums" data-count="{{ $verifiedBeneficiaries }}">{{ number_format($verifiedBeneficiaries, 0, ',', '.') }}</p>
+          <p class="mt-2 text-4xl font-extrabold tabular-nums sm:text-5xl" data-count="{{ $verifiedBeneficiaries }}">{{ number_format($verifiedBeneficiaries, 0, ',', '.') }}</p>
         </div>
         <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur" data-reveal data-delay="0.24">
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">Total Kontribusi Tercatat</p>

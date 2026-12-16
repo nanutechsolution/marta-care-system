@@ -85,7 +85,7 @@
           <header>
 
             <p data-reveal>
-              <a href="{{ url('/berita?kategori='.($post->category ?? 'artikel')) }}" class="btn-active inline-flex min-h-[36px] items-center rounded-full bg-clay-600 px-4 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-sm transition hover:bg-clay-500">{{ $post->categoryLabel() }}</a>
+              <a href="{{ url('/berita?kategori='.($post->category ?? 'artikel')) }}" class="btn-active inline-flex min-h-[44px] items-center rounded-full bg-clay-600 px-4 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-sm transition hover:bg-clay-500">{{ $post->categoryLabel() }}</a>
             </p>
 
             <h1 id="articleTitle" class="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem]" data-reveal>{{ $post->title }}</h1>
@@ -108,7 +108,7 @@
 
               <span class="inline-flex min-h-[44px] items-center gap-2">
 
-                <svg class="h-5 w-5 shrink-0 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
 
                 <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
 
@@ -116,14 +116,14 @@
 
               <span class="inline-flex min-h-[44px] items-center gap-2">
 
-                <svg class="h-5 w-5 shrink-0 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
 
                 {{ $readingMinutes }} menit membaca
 
               </span>
 
               <span class="inline-flex min-h-[44px] items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 {{ number_format($post->views_count, 0, ',', '.') }}× dibaca
               </span>
 
@@ -214,7 +214,7 @@
 
               <a href="{{ url('/berita/'.$previousPost->slug) }}" class="btn-active group rounded-2xl bg-white p-5 ring-1 ring-stone-200 transition hover:ring-forest-600">
 
-                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-400">← Berita sebelumnya</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">← Berita sebelumnya</span>
 
                 <span class="mt-2 line-clamp-2 block font-bold leading-snug group-hover:text-forest-800">{{ $previousPost->title }}</span>
 
@@ -230,7 +230,7 @@
 
               <a href="{{ url('/berita/'.$nextPost->slug) }}" class="btn-active group rounded-2xl bg-white p-5 text-right ring-1 ring-stone-200 transition hover:ring-forest-600">
 
-                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-400">Berita berikutnya →</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Berita berikutnya →</span>
 
                 <span class="mt-2 line-clamp-2 block font-bold leading-snug group-hover:text-forest-800">{{ $nextPost->title }}</span>
 
@@ -288,7 +288,7 @@
 
                         <span>
 
-                          <span class="block text-xs font-semibold text-stone-400">{{ $related->published_at?->translatedFormat('d F Y') }}</span>
+                          <span class="block text-xs font-semibold text-stone-500">{{ $related->published_at?->translatedFormat('d F Y') }}</span>
 
                           <span class="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug group-hover:text-forest-800">{{ $related->title }}</span>
 
@@ -338,7 +338,7 @@
 
                   <p class="text-xs font-semibold text-stone-500">{{ $related->published_at?->translatedFormat('d F Y') }}</p>
 
-                  <h3 class="mt-1.5 font-bold leading-snug"><a class="hover:text-forest-800" href="{{ url('/berita/'.$related->slug) }}">{{ $related->title }}</a></h3>
+                  <h3 class="mt-1.5 font-bold leading-snug"><a class="inline-flex min-h-[44px] items-center hover:text-forest-800" href="{{ url('/berita/'.$related->slug) }}">{{ $related->title }}</a></h3>
 
                 </div>
 
@@ -430,7 +430,7 @@
     <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       {{-- Filter kategori, pencarian, tahun (AJAX tanpa reload) --}}
       <form id="newsFilterForm" method="GET" action="{{ url('/berita') }}" role="search">
-        <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Filter kategori berita">
+        <div class="chip-scroller -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Filter kategori berita">
           @foreach (['' => 'Semua'] + \App\Models\Post::CATEGORIES as $key => $label)
             @php($isActive = ($key === '' && $activeCategory === null) || $activeCategory === $key)
             <a href="{{ url('/berita'.($key !== '' ? '?kategori='.$key : '')) }}" data-news-category="{{ $key }}"
@@ -441,7 +441,7 @@
         <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label class="relative flex-1">
             <span class="sr-only">Cari berita berdasarkan judul atau isi</span>
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" name="q" id="newsSearchInput" value="{{ $searchQuery }}" placeholder="Cari berita…"
                    class="min-h-[52px] w-full rounded-full border-stone-300 bg-white py-3 pl-12 pr-4 text-[16px] shadow-sm focus:border-emerald-600 focus:ring-emerald-600" autocomplete="off">
           </label>
@@ -484,7 +484,7 @@
                       <img src="{{ asset('storage/'.$popular->cover_path) }}" alt="" width="96" height="64" loading="lazy" class="h-14 w-20 shrink-0 rounded-xl object-cover">
                     @endif
                     <span class="min-w-0">
-                      <a href="{{ url('/berita/'.$popular->slug) }}" class="line-clamp-2 text-sm font-bold leading-snug hover:text-forest-800">{{ $popular->title }}</a>
+                      <a href="{{ url('/berita/'.$popular->slug) }}" class="flex min-h-[44px] items-center text-sm font-bold leading-snug hover:text-forest-800"><span class="line-clamp-2">{{ $popular->title }}</span></a>
                       <span class="mt-1 block text-xs text-stone-500">{{ $popular->published_at?->translatedFormat('d M Y') }} · {{ number_format($popular->views_count, 0, ',', '.') }}× dibaca</span>
                     </span>
                   </li>

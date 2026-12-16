@@ -2,7 +2,7 @@
 
 @if ($villages->isNotEmpty())
   <figure>
-    <div id="villageMap" class="z-0 h-[420px] w-full overflow-hidden rounded-3xl ring-1 ring-stone-200" role="application"
+    <div id="villageMap" class="z-0 h-[360px] w-full overflow-hidden rounded-3xl ring-1 ring-stone-200 sm:h-[420px]" role="application"
          aria-label="Peta interaktif {{ $label }}: {{ $villages->pluck('name')->join(', ') }}. Gunakan tombol tambah dan kurang pada peta untuk memperbesar.">
     </div>
     @php($mapData = $villages->map(fn ($v) => ['name' => $v->name, 'district' => $v->district?->name, 'regency' => $v->district?->regency?->name, 'lat' => (float) $v->latitude, 'lng' => (float) $v->longitude]))

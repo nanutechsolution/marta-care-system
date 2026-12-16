@@ -75,7 +75,7 @@
       <div class="marquee overflow-hidden py-6" tabindex="0" aria-label="Daftar mitra (berhenti saat diarahkan atau difokuskan)">
         <div class="marquee-track flex w-max items-center gap-14 pr-14">
           @foreach (array_merge($partnerNames->all(), $partnerNames->all()) as $i => $partner)
-            <span @if ($i >= $partnerNames->count()) aria-hidden="true" @endif class="whitespace-nowrap text-lg font-extrabold tracking-tight text-stone-400">{{ $partner }}</span>
+            <span @if ($i >= $partnerNames->count()) aria-hidden="true" @endif class="whitespace-nowrap text-lg font-extrabold tracking-tight text-stone-500">{{ $partner }}</span>
           @endforeach
         </div>
       </div>
@@ -151,7 +151,7 @@
         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-clay-600">Dari lapangan</p>
         <h2 class="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl" data-scramble>Cerita yang kami dampingi, setiap pekan.</h2>
       </div>
-      <div class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-8" data-reveal>
+      <div class="chip-scroller mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-8" data-reveal>
         @foreach ($galleryItems as $item)
           <figure class="lift w-[82vw] max-w-sm shrink-0 snap-start overflow-hidden rounded-2xl bg-stone-100 ring-1 ring-stone-200 sm:w-[380px]">
             <img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->caption ?? 'Dokumentasi kegiatan yayasan' }}" width="900" height="650" loading="lazy" class="aspect-[3/2] w-full object-cover">

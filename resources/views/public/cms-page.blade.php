@@ -215,8 +215,8 @@
                   <p class="text-sm text-stone-500">{{ $row['position']->name }}</p>
                 @endforeach
               @else
-                <p class="mt-3 text-sm font-semibold text-stone-400">NEEDS CONTENT</p>
-                <p class="mt-1 text-xs text-stone-400">Menunggu konfirmasi pengurus</p>
+                <p class="mt-3 text-sm font-semibold text-stone-500">NEEDS CONTENT</p>
+                <p class="mt-1 text-xs text-stone-500">Menunggu konfirmasi pengurus</p>
               @endif
             </div>
           @endforeach
@@ -238,11 +238,11 @@
                       @forelse ($position->employees as $employee)
                         <span class="block text-stone-500">{{ $employee->full_name }}</span>
                       @empty
-                        <span class="block italic text-stone-400">Belum terisi</span>
+                        <span class="block italic text-stone-500">Belum terisi</span>
                       @endforelse
                     </li>
                   @empty
-                    <li class="italic text-stone-400">Belum ada jabatan</li>
+                    <li class="italic text-stone-500">Belum ada jabatan</li>
                   @endforelse
                 </ul>
               </div>

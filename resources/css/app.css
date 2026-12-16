@@ -120,9 +120,53 @@ button:active, .btn-active:active {
     font-family: inherit;
 }
 
-/* Kartu program bertumpuk saat digulir (sticky berjenjang via inline top). */
+/* Kartu program bertumpuk saat digulir (sticky berjenjang via inline top).
+   Di mobile tumpukan sticky membuat gulir terasa terjebak — tampil normal. */
 .stack-card {
     position: sticky;
+}
+
+@media (max-width: 767px) {
+    .stack-card {
+        position: static;
+    }
+}
+
+/* Kontrol zoom peta Leaflet: target sentuh 44px di layar sentuh.
+   Spesifisitas ditambah agar menang atas stylesheet Leaflet bawaan. */
+.leaflet-container .leaflet-bar a,
+.leaflet-container.leaflet-touch .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+}
+
+/* Baris chip/kartu yang dapat digulir horizontal di mobile: tanpa scrollbar
+   yang berisik dan tepi kanan memudar sebagai petunjuk "bisa digeser". */
+.chip-scroller {
+    scrollbar-width: none;
+}
+
+.chip-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .chip-scroller {
+        -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+        mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+    }
+}
+
+/* Safe area &amp; perilaku gulir drawer mobile (notch + home indicator). */
+#siteHeader {
+    padding-top: env(safe-area-inset-top);
+}
+
+#mobileMenu nav {
+    overscroll-behavior: contain;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
 }
 
 /* Kartu tilt 3D halus (diaktifkan JS hanya untuk pointer presisi). */
