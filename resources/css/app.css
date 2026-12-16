@@ -242,6 +242,7 @@ button:active, .btn-active:active {
     font-size: 1.0625rem;
     line-height: 1.75;
     color: #292524;
+    overflow-wrap: break-word;
 }
 
 .rich-body p {

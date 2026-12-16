@@ -156,6 +156,15 @@ rusak, interaksi nyata):
   `height:auto`, dan tabel dibungkus gulir horizontal internal — konten
   admin tidak bisa melebar melewati layar ponsel.
 
+Audit ulang khusus detail berita (`tests/browser/berita-detail-mobile.mjs`,
+390/360px + landscape 844×390 + teks 125%): keadaan mini-bar terverifikasi
+di empat posisi gulir (sembunyi di atas &amp; dasar, tampil di tengah isi).
+Perbaikan lanjut: baris meta artikel kini penulis satu baris penuh di
+mobile dengan statistik berkelompok di bawahnya (kembali sebaris di
+sm+ via `sm:contents`), tombol "Kembali ke daftar berita" selebar penuh
+di mobile, dan `overflow-wrap:break-word` pada isi artikel untuk kata
+sangat panjang dari konten admin.
+
 Hasil akhir ketiga halaman (390 &amp; 360px): 0 overflow, 0 elemen melebar,
 0 target kecil, 0 input kecil, 0 gambar rusak, 0 error konsol.
 

@@ -96,7 +96,7 @@
 
               @if ($post->author)
 
-                <span class="inline-flex min-h-[44px] items-center gap-2.5">
+                <span class="inline-flex min-h-[44px] w-full items-center gap-2.5 sm:w-auto">
 
                   <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-800 text-sm font-extrabold text-white" aria-hidden="true">{{ strtoupper(substr($post->author->name, 0, 1)) }}</span>
 
@@ -106,6 +106,7 @@
 
               @endif
 
+              <span class="flex w-full flex-wrap items-center gap-x-4 gap-y-2 sm:contents">
               <span class="inline-flex min-h-[44px] items-center gap-2">
 
                 <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -125,6 +126,7 @@
               <span class="inline-flex min-h-[44px] items-center gap-2">
                 <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 {{ number_format($post->views_count, 0, ',', '.') }}× dibaca
+              </span>
               </span>
 
             </div>
@@ -353,7 +355,7 @@
       @endif
 
       <div class="mt-12 border-t border-stone-200 pt-8">
-        <a href="{{ url('/berita') }}" class="btn-active inline-flex min-h-[52px] items-center gap-2 rounded-full bg-forest-800 px-6 font-bold text-white shadow-sm transition hover:bg-forest-700">
+        <a href="{{ url('/berita') }}" class="btn-active inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-forest-800 px-6 font-bold text-white shadow-sm transition hover:bg-forest-700 sm:w-auto">
           <svg class="h-5 w-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           Kembali ke daftar berita
         </a>
