@@ -3,6 +3,44 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// --- Menu mobile (hamburger): buka/tutup, Esc, klik tautan, resize ---
+(function initMobileMenu() {
+  const btn = document.getElementById('mobileMenuBtn');
+  const panel = document.getElementById('mobileMenu');
+  if (!btn || !panel) return;
+
+  const iconOpen = document.getElementById('iconMenuOpen');
+  const iconClose = document.getElementById('iconMenuClose');
+
+  function setOpen(open) {
+    panel.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    if (open) {
+      panel.querySelector('a')?.focus({ preventScroll: true });
+    }
+  }
+
+  btn.addEventListener('click', () => setOpen(panel.dataset.open !== 'true'));
+
+  panel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && panel.dataset.open === 'true') {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+})();
+
 // --- Artikel: progress baca, bar mini mobile, salin tautan ---
 (function initArticleTools() {
   const progress = document.getElementById('readingProgress');
