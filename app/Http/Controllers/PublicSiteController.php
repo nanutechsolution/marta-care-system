@@ -8,6 +8,7 @@ use App\Models\Beneficiary;
 use App\Models\CmsPage;
 use App\Models\Contribution;
 use App\Models\Division;
+use App\Models\Gallery;
 use App\Models\GalleryItem;
 use App\Models\NewsletterSubscription;
 use App\Models\Partner;
@@ -65,14 +66,93 @@ class PublicSiteController extends Controller
         ]);
     }
 
-    public function programs(): View
+    public function programs(Request $request): View
     {
+        $kategori = trim((string) $request->query('kategori', ''));
+
+        // Label kategori pada menu header dipetakan ke kata kunci nama kategori
+        // yang sebenarnya di database (mis. "Pemberdayaan Masyarakat" mencakup
+        // kategori Ekonomi Keluarga; "Kemanusiaan" mencakup Air & Sanitasi/sosial).
+        $aliases = [
+            'pendidikan' => ['pendidikan'],
+            'kesehatan' => ['kesehatan', 'gizi'],
+            'pemberdayaan masyarakat' => ['pemberdayaan', 'ekonomi'],
+            'kemanusiaan' => ['kemanusiaan', 'air', 'sosial', 'bencana'],
+        ];
+
+        $keywords = $kategori === ''
+            ? []
+            : ($aliases[mb_strtolower($kategori)] ?? [mb_strtolower($kategori)]);
+
         return view('public.programs', [
             'programs' => Program::query()
                 ->whereIn('status', [Program::STATUS_ACTIVE, Program::STATUS_APPROVED])
+                ->when($keywords !== [], fn ($query) => $query->whereHas(
+                    'category',
+                    fn ($cat) => $cat->where(function ($inner) use ($keywords) {
+                        foreach ($keywords as $keyword) {
+                            $inner->orWhere('name', 'like', "%{$keyword}%");
+                        }
+                    }),
+                ))
                 ->with('category')
                 ->orderBy('period_start')
                 ->get(),
+            'activeCategory' => $kategori === '' ? null : $kategori,
+        ]);
+    }
+
+    public function gallery(): View
+    {
+        return view('public.gallery', [
+            'galleries' => Gallery::with(['items' => fn ($query) => $query->orderBy('sort_order')])
+                ->orderBy('title')
+                ->get()
+                ->filter(fn ($gallery) => $gallery->items->isNotEmpty())
+                ->values(),
+        ]);
+    }
+
+    public function search(Request $request): View
+    {
+        $q = trim((string) $request->query('q', ''));
+
+        $posts = $programs = $activities = $pages = collect();
+        $total = 0;
+
+        if ($q !== '') {
+            $postsQuery = Post::published()->where(fn ($query) => $query
+                ->where('title', 'like', "%{$q}%")
+                ->orWhere('excerpt', 'like', "%{$q}%")
+                ->orWhere('body', 'like', "%{$q}%"));
+            $programsQuery = Program::query()
+                ->whereIn('status', [Program::STATUS_ACTIVE, Program::STATUS_APPROVED])
+                ->where(fn ($query) => $query
+                    ->where('name', 'like', "%{$q}%")
+                    ->orWhere('description', 'like', "%{$q}%"));
+            $activitiesQuery = Activity::query()->where(fn ($query) => $query
+                ->where('name', 'like', "%{$q}%")
+                ->orWhere('location_note', 'like', "%{$q}%"));
+            $pagesQuery = CmsPage::published()->where(fn ($query) => $query
+                ->where('title', 'like', "%{$q}%")
+                ->orWhere('body', 'like', "%{$q}%"));
+
+            $total = $postsQuery->count() + $programsQuery->count()
+                + $activitiesQuery->count() + $pagesQuery->count();
+
+            $posts = $postsQuery->latest('published_at')->take(6)->get();
+            $programs = $programsQuery->with('category')->orderBy('name')->take(6)->get();
+            $activities = $activitiesQuery->with('village')->latest('scheduled_at')->take(6)->get();
+            $pages = $pagesQuery->latest('published_at')->take(6)->get();
+        }
+
+        return view('public.search', [
+            'q' => $q,
+            'posts' => $posts,
+            'programs' => $programs,
+            'activities' => $activities,
+            'pages' => $pages,
+            'total' => $total,
         ]);
     }
 

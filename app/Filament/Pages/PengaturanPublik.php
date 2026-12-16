@@ -40,6 +40,7 @@ class PengaturanPublik extends Page implements HasForms
      */
     public array $keys = [
         'org_name',
+        'org_tagline',
         'org_vision',
         'org_mission',
         'org_history',
@@ -49,6 +50,7 @@ class PengaturanPublik extends Page implements HasForms
         'contact_address',
         'contact_email',
         'contact_phone',
+        'contact_hours',
         'contact_latitude',
         'contact_longitude',
         'donation_info',
@@ -84,6 +86,7 @@ class PengaturanPublik extends Page implements HasForms
                     ->description('Tampil di halaman Profil website publik bila halaman CMS Profil tidak diisi. Isi hanya data resmi terkonfirmasi.')
                     ->schema([
                         TextInput::make('org_name')->label('Nama Resmi Yayasan')->helperText('Contoh: Yayasan Marta Peduli Sumba.'),
+                        TextInput::make('org_tagline')->label('Tagline Header')->helperText('Tampil kecil di bawah nama yayasan pada header website. Contoh: Bersama Peduli, Bersama Membangun.'),
                         FileUpload::make('org_logo')->label('Logo Yayasan')->image()->disk('public')->directory('settings')->maxSize(2048)->helperText('Logo tampil di header website. Kosongkan untuk memakai inisial default.'),
                         Textarea::make('org_vision')->label('Visi')->rows(3),
                         Textarea::make('org_mission')->label('Misi')->rows(4),
@@ -103,6 +106,7 @@ class PengaturanPublik extends Page implements HasForms
                         Textarea::make('contact_address')->label('Alamat Resmi Yayasan')->rows(2),
                         TextInput::make('contact_email')->label('Email Resmi')->email(),
                         TextInput::make('contact_phone')->label('Telepon / WhatsApp Resmi'),
+                        TextInput::make('contact_hours')->label('Jam Operasional')->helperText('Tampil di topbar header. Contoh: Senin - Sabtu, 08.00 - 16.00 WITA. Kosongkan bila belum ditetapkan.'),
                         Textarea::make('donation_info')->label('Informasi Donasi untuk Publik')->rows(3)
                             ->helperText('Contoh: instruksi transfer resmi yayasan. Kosongkan bila belum ditetapkan.'),
                         TextInput::make('contact_latitude')->label('Lintang Kantor (Peta Kontak)')->numeric()->step(0.0000001)->helperText('Contoh: -9.4046000. Kosongkan untuk memakai titik tengah Tambolaka.'),

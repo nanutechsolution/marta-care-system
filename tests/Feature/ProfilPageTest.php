@@ -36,6 +36,6 @@ class ProfilPageTest extends TestCase
             ->assertOk()
             ->assertSee('Profil Yayasan')
             ->assertSee('Kegiatan')
-            ->assertSee('Dukungan Kami');
+            ->assertSee('Dukung Kami');
     }
 }

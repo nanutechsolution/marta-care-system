@@ -146,6 +146,14 @@ gsap.registerPlugin(ScrollTrigger);
     btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
     iconOpen?.classList.toggle('hidden', open);
     iconClose?.classList.toggle('hidden', !open);
+    if (!open) {
+      // Tutup semua submenu mobile agar pembukaan berikutnya bersih.
+      panel.querySelectorAll('[data-mobile-submenu][aria-expanded="true"]').forEach((subBtn) => {
+        subBtn.setAttribute('aria-expanded', 'false');
+        subBtn.querySelector('[data-mobile-chevron]')?.classList.remove('rotate-180');
+        subBtn.closest('li')?.querySelector('.mobile-submenu')?.classList.add('hidden');
+      });
+    }
     if (open) {
       panel.querySelector('a')?.focus({ preventScroll: true });
     }
@@ -164,8 +172,97 @@ gsap.registerPlugin(ScrollTrigger);
     }
   });
 
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
+  });
+})();
+
+// --- Dropdown navigasi desktop: tombol chevron, Esc, klik di luar ---
+(function initNavDropdowns() {
+  const dropdowns = Array.from(document.querySelectorAll('[data-dropdown]'));
+  if (!dropdowns.length) return;
+
+  const closeAll = (except = null) => {
+    dropdowns.forEach((item) => {
+      if (item !== except) {
+        item.removeAttribute('data-open');
+        item.querySelector('[data-dropdown-btn]')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
+
+  dropdowns.forEach((item) => {
+    const btn = item.querySelector('[data-dropdown-btn]');
+    if (!btn) return;
+
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      const open = item.dataset.open === 'true';
+      closeAll(item);
+      if (open) {
+        item.removeAttribute('data-open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        item.dataset.open = 'true';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        item.removeAttribute('data-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-dropdown]')) {
+      closeAll();
+    }
+  });
+})();
+
+// --- Submenu akordeon pada drawer mobile ---
+(function initMobileSubmenus() {
+  document.querySelectorAll('[data-mobile-submenu]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const submenu = btn.closest('li')?.querySelector('.mobile-submenu');
+      if (!submenu) return;
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.querySelector('[data-mobile-chevron]')?.classList.toggle('rotate-180', !open);
+      submenu.classList.toggle('hidden', open);
+    });
+  });
+})();
+
+// --- Panel pencarian header ---
+(function initHeaderSearch() {
+  const panel = document.getElementById('siteSearch');
+  const toggle = document.querySelector('[data-search-toggle]');
+  if (!panel || !toggle) return;
+
+  const input = document.getElementById('siteSearchInput');
+
+  function setOpen(open) {
+    panel.dataset.open = String(open);
+    panel.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup pencarian' : 'Buka pencarian');
+    if (open) {
+      input?.focus();
+    }
+  }
+
+  toggle.addEventListener('click', () => setOpen(panel.dataset.open !== 'true'));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && panel.dataset.open === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
   });
 })();
 

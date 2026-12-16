@@ -31,7 +31,7 @@
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <section id="laporan-kegiatan" class="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8">
     <h2 class="text-balance text-3xl font-extrabold tracking-tight" data-reveal>Program yang sedang berjalan</h2>
     @if ($programs->isNotEmpty())
       <ul class="mt-8 divide-y divide-stone-200 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200" data-reveal>
@@ -84,11 +84,11 @@
     </div>
 
     <div class="mt-12 grid gap-6 lg:grid-cols-2">
-      <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>
+      <div id="laporan-keuangan" class="scroll-mt-28 rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>
         <h3 class="text-xl font-extrabold">Bagaimana dana dicatat?</h3>
         <p class="mt-3 leading-relaxed text-stone-600">Setiap penerimaan dan pengeluaran dijurnalkan dengan sistem akuntansi ganda (double-entry): total debit wajib sama dengan kredit, jurnal yang terposting tidak dapat diubah, dan koreksi dilakukan melalui jurnal reversal. Laporan keuangan disusun mengikuti ISAK 35 untuk entitas berorientasi nonlaba.</p>
       </div>
-      <div class="rounded-3xl bg-forest-900 p-8 text-white" data-reveal data-delay="0.1">
+      <div id="dokumen-publik" class="scroll-mt-28 rounded-3xl bg-forest-900 p-8 text-white" data-reveal data-delay="0.1">
         <h3 class="text-xl font-extrabold">Ingin memeriksa lebih jauh?</h3>
         <p class="mt-3 leading-relaxed text-emerald-100/90">Mitra dan donatur dapat meminta laporan program tertentu melalui halaman Kontak. Tim kami akan mengirimkannya setelah verifikasi kewenangan.</p>
         <a href="{{ url('/kontak') }}" class="btn-active mt-6 inline-flex min-h-[48px] items-center rounded-full bg-white px-6 font-bold text-forest-900 transition hover:bg-emerald-50">Hubungi Yayasan</a>

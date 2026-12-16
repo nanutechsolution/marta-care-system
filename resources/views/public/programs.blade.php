@@ -13,6 +13,12 @@
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    @if (!empty($activeCategory))
+      <p class="mb-10 flex flex-wrap items-center gap-3 rounded-2xl bg-emerald-50 px-5 py-4 font-semibold text-emerald-900 ring-1 ring-emerald-200" role="status" data-reveal>
+        Menampilkan program kategori “{{ $activeCategory }}”.
+        <a href="{{ url('/program') }}" class="btn-active inline-flex min-h-[40px] items-center rounded-full bg-white px-4 text-sm font-bold text-forest-900 ring-1 ring-emerald-300 transition hover:ring-emerald-600">Tampilkan Semua Program</a>
+      </p>
+    @endif
     @forelse ($programs as $i => $program)
       <article class="lift stack-card mb-10 grid overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-stone-200 md:grid-cols-5 {{ $i % 2 === 1 ? 'md:[&>*:first-child]:order-2' : '' }}" style="top: calc(5.5rem + {{ $i }} * 0.85rem)" data-reveal data-tilt>
         @if ($program->cover_path)

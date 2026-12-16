@@ -14,6 +14,8 @@ Route::post('/berita/langganan', [PublicSiteController::class, 'subscribeNewslet
 Route::get('/berita/langganan/konfirmasi/{token}', [PublicSiteController::class, 'confirmSubscription'])->name('berita.langganan.konfirmasi');
 Route::get('/berita/langganan/berhenti/{token}', [PublicSiteController::class, 'unsubscribeNewsletter'])->name('berita.langganan.berhenti');
 Route::get('/transparansi', [PublicSiteController::class, 'transparency']);
+Route::get('/galeri', [PublicSiteController::class, 'gallery']);
+Route::get('/cari', [PublicSiteController::class, 'search']);
 Route::get('/kontak', [PublicSiteController::class, 'contact']);
 Route::get('/halaman/{slug}', [PublicSiteController::class, 'page']);
 

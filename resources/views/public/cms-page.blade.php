@@ -184,6 +184,19 @@
       @endif
     </section>
 
+    {{-- LEGALITAS --}}
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20" aria-labelledby="legalitas">
+      <h2 id="legalitas" class="scroll-mt-28 text-balance text-3xl font-extrabold tracking-tight text-forest-950 sm:text-4xl" data-reveal data-scramble>Legalitas Yayasan</h2>
+      <span class="mt-3 block h-1.5 w-16 rounded-full bg-clay-600" aria-hidden="true"></span>
+      @if (!empty($profile['org_established']))
+        <p class="mt-8 max-w-3xl rounded-3xl bg-white p-8 leading-relaxed text-stone-800 ring-1 ring-stone-200/70" data-reveal>{{ $profile['org_established'] }}</p>
+      @else
+        <p class="mt-8 max-w-3xl rounded-3xl border border-dashed border-stone-300 bg-white p-8 leading-relaxed text-stone-600" data-reveal>
+          <strong class="text-stone-800">NEEDS CONTENT —</strong> Keterangan legalitas resmi (tahun berdiri/dasar hukum) menunggu konfirmasi pengurus (Pengaturan Publik → Tahun Berdiri / Dasar Hukum Singkat).
+        </p>
+      @endif
+    </section>
+
     {{-- STRUKTUR ORGANISASI --}}
     <section class="bg-sand-100/70 py-16 lg:py-20" aria-labelledby="struktur-organisasi">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

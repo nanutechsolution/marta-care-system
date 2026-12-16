@@ -20,7 +20,18 @@
     #mobileMenu { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(0.23, 1, 0.32, 1), opacity .3s ease; }
     #mobileMenu[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
     #mobileMenu > div { overflow: hidden; min-height: 0; }
-    @media (min-width: 1024px) { #mobileMenu { display: none; } }
+    @media (min-width: 1280px) { #mobileMenu { display: none; } }
+    [id] { scroll-margin-top: 88px; }
+    /* Dropdown navigasi desktop: terbuka saat hover, fokus keyboard di dalamnya, atau tombol chevron */
+    #siteHeader [data-dropdown] .dropdown-panel { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+    #siteHeader [data-dropdown]:hover .dropdown-panel,
+    #siteHeader [data-dropdown]:focus-within .dropdown-panel,
+    #siteHeader [data-dropdown][data-open="true"] .dropdown-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    #siteHeader [data-dropdown]:hover [data-dropdown-chevron],
+    #siteHeader [data-dropdown]:focus-within [data-dropdown-chevron],
+    #siteHeader [data-dropdown][data-open="true"] [data-dropdown-chevron] { transform: rotate(180deg); }
+    /* Topbar mobile: tampilkan maks. 3 ikon sosial prioritas (Facebook, Instagram, WhatsApp) */
+    @media (max-width: 639px) { .topbar-socials li:nth-child(n+4) { display: none; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
@@ -41,73 +52,7 @@
       'x' => \App\Models\Setting::getString('social_x'),
   ]))
 
-  <header id="siteHeader" class="sticky top-0 z-40 border-b border-stone-200/80 bg-white">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="{{ url('/') }}" class="flex min-h-[44px] items-center gap-3" aria-label="MARTA CARE SYSTEM — Beranda">
-        @if ($orgLogo)
-          <img src="{{ asset('storage/'.$orgLogo) }}" alt="Logo {{ $orgName }}" width="44" height="44" class="h-11 w-11 rounded-xl object-contain">
-        @else
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-700 text-lg font-extrabold text-white" aria-hidden="true">M</span>
-        @endif
-        <span>
-          <span class="block text-[15px] font-extrabold leading-tight tracking-tight" translate="no">MARTA CARE SYSTEM</span>
-          <span class="block text-xs font-medium text-stone-500">{{ $orgName }}</span>
-        </span>
-      </a>
-
-      <div class="flex items-center gap-2">
-        <nav class="hidden items-center gap-x-1 text-sm font-medium text-stone-700 lg:flex" aria-label="Navigasi utama">
-          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil Yayasan'], ['/program', 'Program'], ['/kegiatan', 'Kegiatan'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
-          @foreach ($navItems as [$path, $label])
-            @php($active = ($path === '/' && trim(request()->path(), '/') === '') || ($path !== '/' && request()->is(trim($path, '/')) || request()->is(trim($path, '/').'/*')))
-            <a class="inline-flex min-h-[44px] items-center rounded-lg px-3 transition-colors hover:text-emerald-800 {{ $active ? 'font-bold text-emerald-800 underline decoration-emerald-600 decoration-2 underline-offset-8' : '' }}"
-               href="{{ url($path) }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
-          @endforeach
-        </nav>
-        <a href="{{ url('/kontak') }}" data-magnetic class="btn-active inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-clay-600 px-4 font-bold text-white shadow-sm transition hover:bg-clay-500 sm:px-5">
-          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.3 5.5 5.6 5c1.9-.3 3.7.6 4.9 2l1.5 1.7L13.5 7c1.2-1.4 3-2.3 4.9-2 3.3.5 5.2 3.9 3.6 7-2.5 4.4-10 9-10 9Z" transform="scale(0.92) translate(1 1)"/></svg>
-          Dukungan Kami
-        </a>
-        <button type="button" id="mobileMenuBtn" class="btn-active grid h-11 w-11 place-items-center rounded-full border border-stone-300 text-stone-800 transition hover:border-emerald-700 hover:text-emerald-800 lg:hidden"
-                aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
-          <svg id="iconMenuOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="iconMenuClose" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenu" data-open="false" class="border-t border-stone-200 lg:hidden">
-      <div>
-        <nav class="px-4 py-3 sm:px-6" aria-label="Navigasi mobile">
-          @php($navItems = [['/', 'Beranda'], ['/profil', 'Profil Yayasan'], ['/program', 'Program'], ['/kegiatan', 'Kegiatan'], ['/berita', 'Berita'], ['/transparansi', 'Transparansi'], ['/kontak', 'Kontak']])
-          <ul class="divide-y divide-stone-100">
-            @foreach ($navItems as [$path, $label])
-              @php($active = ($path === '/' && trim(request()->path(), '/') === '') || ($path !== '/' && request()->is(trim($path, '/')) || request()->is(trim($path, '/').'/*')))
-              <li>
-                <a class="flex min-h-[52px] items-center justify-between rounded-lg px-2 text-base font-semibold {{ $active ? 'text-emerald-800' : 'text-stone-800' }}"
-                   href="{{ url($path) }}" @if ($active) aria-current="page" @endif>
-                  {{ $label }}
-                  @if ($active)
-                    <span class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
-                  @endif
-                </a>
-              </li>
-            @endforeach
-          </ul>
-          @if ($contactEmail || $contactPhone)
-            <div class="mt-3 flex flex-wrap gap-2 border-t border-stone-100 pt-4 text-sm">
-              @if ($contactEmail)
-                <a href="mailto:{{ $contactEmail }}" class="inline-flex min-h-[44px] items-center rounded-full bg-sand-100 px-4 font-semibold text-forest-900">{{ $contactEmail }}</a>
-              @endif
-              @if ($contactPhone)
-                <a href="tel:{{ preg_replace('/[^+0-9]/', '', $contactPhone) }}" class="inline-flex min-h-[44px] items-center rounded-full bg-sand-100 px-4 font-semibold text-forest-900">{{ $contactPhone }}</a>
-              @endif
-            </div>
-          @endif
-        </nav>
-      </div>
-    </div>
-  </header>
+  <x-public-header />
 
   <main id="konten" class="scroll-mt-24">
     @yield('content')

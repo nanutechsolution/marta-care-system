@@ -102,6 +102,8 @@ class DemoSeeder extends Seeder
         $this->set('contact_address', 'Jl. Merdeka Raya No. 12, Tambolaka, Kabupaten Sumba Barat Daya, Nusa Tenggara Timur 87154');
         $this->set('contact_email', 'info@martapedulisumba.org');
         $this->set('contact_phone', '+62 812-3456-7890');
+        $this->set('org_tagline', 'Bersama Peduli, Bersama Membangun');
+        $this->set('contact_hours', 'Senin - Sabtu, 08.00 - 16.00 WITA');
         $this->set('contact_latitude', '-9.4046000');
         $this->set('contact_longitude', '119.2570000');
         $this->set('social_instagram', 'https://instagram.com/yayasanmartapedulisumba');
