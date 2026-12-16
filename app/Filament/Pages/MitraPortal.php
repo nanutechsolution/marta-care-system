@@ -19,6 +19,11 @@ class MitraPortal extends Page
 
     protected static ?int $navigationSort = 10;
 
+    public function getPartnerProperty(): ?Partner
+    {
+        return Partner::where('user_id', auth()->id())->first();
+    }
+
     public static function canAccess(): bool
     {
         return auth()->user()?->hasAnyRole(['mitra', 'super_admin']) ?? false;

@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sentuhan khas panel MARTA CARE: fokus lebih tegas & kartu portal lebih hidup. */
+.fi-btn {
+    transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.fi-btn:active {
+    transform: scale(0.97);
+}
+
+.portal-card {
+    transition: transform .35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.portal-card:hover {
+    transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-btn, .portal-card {
+        transition: none;
+    }
+}

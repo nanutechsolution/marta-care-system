@@ -476,6 +476,21 @@ class DemoSeeder extends Seeder
      */
     private function seedPartnersAndDonors(array $programs): void
     {
+        // Akun portal demo (ditautkan ke mitra/donor pertama di bawah).
+        $mitraUser = User::updateOrCreate(
+            ['email' => 'mitra@demo.test'],
+            ['name' => 'Mitra Demo', 'password' => Hash::make('Demo#2026')],
+        );
+        if (! $mitraUser->hasRole('mitra')) {
+            $mitraUser->assignRole('mitra');
+        }
+        $donorUser = User::updateOrCreate(
+            ['email' => 'donor@demo.test'],
+            ['name' => 'Donor Demo', 'password' => Hash::make('Demo#2026')],
+        );
+        if (! $donorUser->hasRole('donor')) {
+            $donorUser->assignRole('donor');
+        }
         $partners = [];
         foreach ([
             ['Pemerintah Kabupaten Sumba Barat Daya', 'pemerintah'],
@@ -484,6 +499,9 @@ class DemoSeeder extends Seeder
             ['Perusahaan KASIH Foundation', 'swasta'],
         ] as [$name, $type]) {
             $partners[] = Partner::firstOrCreate(['name' => $name], ['type' => $type, 'contact_person' => 'Narahubung Demo']);
+        }
+        if (! $partners[0]->user_id) {
+            $partners[0]->update(['user_id' => $mitraUser->id]);
         }
 
         Cooperation::firstOrCreate(
@@ -501,6 +519,9 @@ class DemoSeeder extends Seeder
         $donors = [];
         foreach (['Keluarga Hamba Tuhan (Demo)', 'Komunitas Alumni Tambolaka (Demo)', 'PT Sejahtera Abadi (Demo)', 'Hamba Tuhan Tanpa Nama (Demo)'] as $name) {
             $donors[] = Donor::firstOrCreate(['name' => $name], ['type' => 'lembaga']);
+        }
+        if (! $donors[0]->user_id) {
+            $donors[0]->update(['user_id' => $donorUser->id]);
         }
 
         foreach ($donors as $i => $donor) {

@@ -19,6 +19,11 @@ class DonorPortal extends Page
 
     protected static ?int $navigationSort = 20;
 
+    public function getDonorProperty(): ?Donor
+    {
+        return Donor::where('user_id', auth()->id())->first();
+    }
+
     public static function canAccess(): bool
     {
         return auth()->user()?->hasAnyRole(['donor', 'super_admin']) ?? false;
