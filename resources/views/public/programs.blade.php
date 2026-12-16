@@ -59,7 +59,7 @@
           <span class="ghost-word-dark pointer-events-none absolute right-4 top-2 select-none text-7xl font-extrabold leading-none" aria-hidden="true">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
           <p class="flex flex-wrap items-center gap-2">
             @if ($program->category)
-              <span class="inline-flex min-h-[28px] items-center rounded-full bg-emerald-50 px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200">{{ $program->category->name }}</span>
+              <span class="inline-flex min-h-[28px] items-center rounded-full bg-emerald-50 px-2.5 text-xs font-extrabold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200">{{ $program->category->name }}</span>
             @endif
             <span class="text-xs font-bold tracking-wide text-stone-500 tabular-nums">{{ $program->code }}</span>
           </p>

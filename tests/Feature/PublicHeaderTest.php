@@ -48,7 +48,9 @@ class PublicHeaderTest extends TestCase
             ->assertSee('/transparansi#laporan-keuangan', false)
             ->assertSee('/galeri', false)
             ->assertSee('data-search-toggle', false)
-            ->assertSee('id="siteSearch"', false);
+            ->assertSee('id="siteSearch"', false)
+            ->assertSee('data-menu-close', false)
+            ->assertSee('fixed inset-0 z-30', false);
     }
 
     public function test_active_menu_is_derived_from_current_route(): void

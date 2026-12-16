@@ -147,8 +147,10 @@ gsap.registerPlugin(ScrollTrigger);
   const iconClose = document.getElementById('iconMenuClose');
 
   function setOpen(open) {
-    // Kunci gulir latar saat drawer terbuka (panel sendiri tetap dapat digulir).
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Kunci gulir latar pada <html> (root scroller). Memasang overflow pada
+    // <body> akan mengubahnya menjadi scroll container sendiri dan membuat
+    // header sticky kehilangan jangkar viewport-nya (menu terbuka di luar layar).
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     panel.dataset.open = String(open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
@@ -168,6 +170,11 @@ gsap.registerPlugin(ScrollTrigger);
   }
 
   btn.addEventListener('click', () => setOpen(panel.dataset.open !== 'true'));
+
+  panel.querySelector('[data-menu-close]')?.addEventListener('click', () => {
+    setOpen(false);
+    btn.focus();
+  });
 
   panel.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));

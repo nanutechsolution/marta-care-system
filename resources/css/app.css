@@ -77,6 +77,13 @@ button:active, .btn-active:active {
     transform: scale(0.97);
 }
 
+/* Umpan balik tekan yang jelas pada layar sentuh (tautan teks &amp; kartu). */
+@media (pointer: coarse) {
+    a:active {
+        opacity: 0.72;
+    }
+}
+
 /* Kata raksasa outline sebagai latar editorial (halaman publik). */
 .ghost-word {
     color: transparent;

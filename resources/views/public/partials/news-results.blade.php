@@ -34,7 +34,7 @@
         <div class="flex flex-1 flex-col p-6">
           <div class="flex items-center justify-between gap-2">
             <p class="text-xs font-semibold text-stone-500">{{ $item->published_at?->translatedFormat('d M Y') }}</p>
-            <span class="inline-flex min-h-[28px] items-center rounded-full bg-emerald-50 px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200">{{ $item->categoryLabel() }}</span>
+            <span class="inline-flex min-h-[28px] items-center rounded-full bg-emerald-50 px-2.5 text-xs font-extrabold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200">{{ $item->categoryLabel() }}</span>
           </div>
           <h3 class="mt-2 text-balance text-lg font-extrabold leading-snug"><a class="transition hover:text-forest-800" href="{{ url('/berita/'.$item->slug) }}">{{ $item->title }}</a></h3>
           <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-stone-600">{{ $item->excerptText(180) }}</p>

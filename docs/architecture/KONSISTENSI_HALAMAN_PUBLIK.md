@@ -104,6 +104,37 @@ Hasil audit akhir: **0 target kecil, 0 overflow horizontal, 0 error
 konsol, 0 gambar rusak** di 10 halaman (390px) dan halaman kunci (360px);
 interaksi overlay peta dan kunci gulir drawer terverifikasi.
 
+## Audit total mobile: bug hamburger dari posisi scroll
+
+Reproduksi (`tests/browser/hamburger-probe.mjs`): gulir ke 1400px lalu ketuk
+hamburger — drawer terbuka **di luar viewport** (`headerTop=-1971`,
+`scrollY` melonjak) sehingga pengguna mengira menu tertutup.
+
+Akar masalah rangkap:
+
+1. Kunci gulir drawer dipasang pada `<body>` (`overflow:hidden`) — itu
+   mengubah body menjadi scroll-container sendiri sehingga header sticky
+   kehilangan jangkar viewport. Kini kunci dipasang pada `<html>`
+   (root scroller).
+2. Panel drawer berada di dalam `<header>` yang memiliki `backdrop-filter`
+   saat sticky — filter membuat containing block sehingga panel `fixed`
+   terkurung di kotak header (75px). Drawer kini **overlay fixed
+   full-viewport sebagai sibling di luar `<header>`**, dengan padding atas
+   selebar header, tombol **Tutup** di dalamnya, `visibility:hidden` saat
+   tertutup (keluar dari urutan Tab), dan animasi grid yang sama.
+
+Hasil sesudah perbaikan: dari scroll mana pun, header tetap `top:0`,
+panel menutupi viewport (0–844px), tautan pertama & CTA Dukung Kami di
+dalam layar, swipe di drawer tidak menutupnya, kunci gulir `<html>`
+aktif saat terbuka dan lepas saat tertutup.
+
+Audit total mobile (`tests/browser/mobile-audit.mjs`) kini juga mencakup:
+10 halaman pada 390px, halaman kunci pada 360px, landscape 844×390, dan
+teks diperbesar 125% (font root 20px) — hasil akhir **0 overflow, 0 target
+sentuh kecil, 0 input berfont &lt;16px (anti zoom iOS), 0 error konsol, 0
+gambar rusak**. Poles tambahan: badge kategori 11px→12px, umpan balik
+tekan `a:active` pada pointer coarse.
+
 ## Halaman yang sudah konsisten (tidak diubah)
 
 Home, Profil Yayasan, Berita (daftar + detail), Kontak, Galeri, Pencarian —

@@ -121,7 +121,7 @@
                 <div class="grid aspect-[3/2] place-items-center bg-forest-800 text-5xl font-extrabold text-white/30">{{ strtoupper(substr($program->name, 0, 1)) }}</div>
               @endif
               <div class="p-5">
-                <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-clay-600">{{ $program->category?->name }}</p>
+                <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-clay-600">{{ $program->category?->name }}</p>
                 <h3 class="mt-2 text-lg font-bold leading-snug">{{ $program->name }}</h3>
                 <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-stone-600">{{ $program->description }}</p>
               </div>

@@ -146,7 +146,7 @@
           @endif
         </span>
         @if ($orgTagline)
-          <span class="mt-0.5 block max-w-[210px] truncate text-[11px] font-medium text-stone-500">{{ $orgTagline }}</span>
+          <span class="mt-0.5 block max-w-[210px] truncate text-xs font-medium text-stone-500">{{ $orgTagline }}</span>
         @endif
       </span>
     </a>
@@ -217,10 +217,20 @@
     </form>
   </div>
 
-  {{-- Drawer mobile/tablet --}}
-  <div id="mobileMenu" data-open="false" class="border-t border-stone-200 xl:hidden">
-    <div>
-      <nav class="max-h-[calc(100dvh-76px)] overflow-y-auto px-4 py-3 sm:px-6" aria-label="Navigasi mobile">
+</header>
+
+  {{-- Drawer mobile/tablet: SENGAJA di luar <header> — backdrop-filter pada
+       header sticky akan mengurung posisi fixed di dalam kotak header. --}}
+  <div id="mobileMenu" data-open="false" class="fixed inset-0 z-30 xl:hidden">
+    <div class="h-full bg-white shadow-2xl">
+      <nav class="h-full overflow-y-auto px-4 pb-3 pt-[calc(77px+env(safe-area-inset-top))] sm:px-6" aria-label="Navigasi mobile">
+        <div class="flex justify-end pb-1">
+          <button type="button" data-menu-close aria-label="Tutup menu navigasi"
+                  class="btn-active inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-bold text-forest-900 ring-1 ring-stone-300 transition hover:ring-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            Tutup
+          </button>
+        </div>
         <form method="GET" action="{{ url('/cari') }}" role="search" class="relative pb-3">
           <label class="relative block">
             <span class="sr-only">Cari berita, program, kegiatan, dan halaman</span>
@@ -286,4 +296,3 @@
       </nav>
     </div>
   </div>
-</header>

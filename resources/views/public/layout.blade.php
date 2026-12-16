@@ -17,8 +17,8 @@
     * { -webkit-tap-highlight-color: transparent; }
     #siteHeader { transition: box-shadow .3s ease, background-color .3s ease; }
     #siteHeader.is-scrolled { box-shadow: 0 8px 30px rgb(6 78 59 / .12); background-color: rgb(255 255 255 / .92); backdrop-filter: blur(10px); }
-    #mobileMenu { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(0.23, 1, 0.32, 1), opacity .3s ease; }
-    #mobileMenu[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+    #mobileMenu { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; pointer-events: none; transition: grid-template-rows .35s cubic-bezier(0.23, 1, 0.32, 1), opacity .3s ease, visibility 0s linear .35s; }
+    #mobileMenu[data-open="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; pointer-events: auto; transition: grid-template-rows .35s cubic-bezier(0.23, 1, 0.32, 1), opacity .3s ease, visibility 0s; }
     #mobileMenu > div { overflow: hidden; min-height: 0; }
     @media (min-width: 1280px) { #mobileMenu { display: none; } }
     [id] { scroll-margin-top: 104px; }
