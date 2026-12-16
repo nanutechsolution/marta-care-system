@@ -112,6 +112,10 @@ class PublicSiteController extends Controller
             'verifiedBeneficiaries' => Beneficiary::where('verification_status', 'terverifikasi')->count(),
             'totalContributions' => bcadd((string) Contribution::sum('amount'), '0', 2),
             'programs' => Program::active()->with('category')->orderBy('name')->get(),
+            'programStats' => Program::active()
+                ->withCount(['activities as finished_activities_count' => fn ($q) => $q->where('status', 'selesai')])
+                ->orderByDesc('finished_activities_count')
+                ->get(),
         ]);
     }
 

@@ -3,6 +3,43 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// --- Progress gulir global (semua halaman publik) ---
+(function initPageProgress() {
+  const bar = document.getElementById('pageProgress');
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
+})();
+
+// --- Tilt halus pada kartu [data-tilt] (pointer presisi & tanpa reduced-motion saja) ---
+(function initTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    card.addEventListener('mousemove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+})();
+
 // --- Menu mobile (hamburger): buka/tutup, Esc, klik tautan, resize ---
 (function initMobileMenu() {
   const btn = document.getElementById('mobileMenuBtn');
@@ -142,6 +179,36 @@ if (!prefersReducedMotion) {
         toggleActions: 'play none none none',
       },
     });
+  });
+
+  // Bar statistik: lebar tumbuh saat masuk viewport.
+  gsap.utils.toArray('[data-bar]').forEach((el) => {
+    gsap.fromTo(el,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 1.1,
+        ease: 'power3.out',
+        transformOrigin: 'left center',
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      });
+  });
+
+  // Garis timeline sejarah: tumbuh mengikuti gulir.
+  gsap.utils.toArray('[data-timeline-line]').forEach((el) => {
+    gsap.fromTo(el,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        transformOrigin: 'top center',
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: 'top 80%',
+          end: 'bottom 40%',
+          scrub: true,
+        },
+      });
   });
 
   // Counter angka dampak.

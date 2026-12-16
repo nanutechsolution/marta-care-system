@@ -98,7 +98,7 @@
       @if ($programs->count() > 1)
         <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           @foreach ($programs->skip(1) as $i => $program)
-            <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-delay="{{ $i * 0.08 }}">
+            <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-tilt data-delay="{{ $i * 0.08 }}">
               @if ($program->cover_path)
                 <div class="overflow-hidden">
                   <img src="{{ asset('storage/'.$program->cover_path) }}" alt="Program {{ $program->name }}" width="1200" height="800" loading="lazy" class="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105">
@@ -117,6 +117,18 @@
       @endif
     </section>
   @endif
+
+  {{-- STRIP SEMANGAT --}}
+  <div class="marquee-reverse -rotate-1 scale-[1.02] overflow-hidden bg-clay-600 py-3 shadow-lg" tabindex="0" aria-label="Semangat kami: sehat, terdidik, berdaya, mandiri">
+    <div class="marquee-reverse-track flex w-max items-center gap-10 pr-10 text-sm font-extrabold uppercase tracking-[0.22em] text-white">
+      @for ($r = 0; $r < 2; $r++)
+        @foreach (['Sehat', 'Terdidik', 'Berdaya', 'Mandiri', 'Terbuka'] as $word)
+          <span @if ($r === 1) aria-hidden="true" @endif class="whitespace-nowrap">{{ $word }}</span>
+          <span aria-hidden="true" class="text-white/50">·</span>
+        @endforeach
+      @endfor
+    </div>
+  </div>
 
   {{-- GALERI --}}
   @if ($galleryItems->isNotEmpty())
@@ -148,7 +160,7 @@
       </div>
       <div class="mt-10 grid gap-6 md:grid-cols-3">
         @foreach ($posts as $i => $post)
-          <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-delay="{{ $i * 0.08 }}">
+          <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-tilt data-delay="{{ $i * 0.08 }}">
             @if ($post->cover_path)
               <div class="overflow-hidden">
                 <img src="{{ asset('storage/'.$post->cover_path) }}" alt="Ilustrasi berita: {{ $post->title }}" width="1200" height="750" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105">

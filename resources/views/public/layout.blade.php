@@ -25,6 +25,7 @@
 </head>
 <body class="bg-sand-50 font-sans text-stone-900 antialiased">
   <a href="#konten" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:font-semibold focus:text-white">Lewati ke konten utama</a>
+  <div class="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent" aria-hidden="true"><div id="pageProgress" class="h-full w-0 bg-clay-600"></div></div>
 
   @php($orgName = \App\Models\Setting::getString('org_name', 'Yayasan Marta Peduli Sumba'))
   @php($orgLogo = \App\Models\Setting::getString('org_logo'))
@@ -133,6 +134,9 @@
         <p class="mt-4 text-sm leading-relaxed text-stone-400">Setiap kontribusi dicatat dan dilaporkan secara berkala pada halaman Transparansi.</p>
         <a href="{{ url('/kontak') }}" class="btn-active mt-5 inline-flex min-h-[48px] items-center rounded-full bg-clay-600 px-6 font-bold text-white transition hover:bg-clay-500">Cara Berdonasi</a>
       </div>
+    </div>
+    <div class="overflow-hidden px-4 pt-6" aria-hidden="true">
+      <p class="ghost-word select-none text-center text-[19vw] font-extrabold leading-[0.8] tracking-tight lg:text-[15rem]" translate="no">MARTA CARE</p>
     </div>
     <div class="border-t border-white/10">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-stone-500 sm:px-6 lg:px-8">

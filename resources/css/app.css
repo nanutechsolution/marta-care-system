@@ -70,3 +70,48 @@ html {
 button:active, .btn-active:active {
     transform: scale(0.97);
 }
+
+/* Kata raksasa outline sebagai latar editorial (halaman publik). */
+.ghost-word {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.16);
+    user-select: none;
+}
+
+.ghost-word-dark {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(6 78 59 / 0.14);
+    user-select: none;
+}
+
+/* Strip marquee pembatas antar-section (berhenti saat hover/fokus). */
+@keyframes marquee-reverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+.marquee-reverse-track {
+    animation: marquee-reverse 30s linear infinite;
+}
+
+.marquee-reverse:hover .marquee-reverse-track,
+.marquee-reverse:focus-within .marquee-reverse-track {
+    animation-play-state: paused;
+}
+
+/* Kartu tilt 3D halus (diaktifkan JS hanya untuk pointer presisi). */
+.tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Drop cap editorial untuk paragraf pembuka artikel/profil. */
+.drop-cap::first-letter {
+    float: left;
+    font-size: 3.4em;
+    line-height: 0.85;
+    padding-right: 0.12em;
+    padding-top: 0.06em;
+    font-weight: 800;
+    color: #b45309;
+}

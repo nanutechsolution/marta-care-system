@@ -15,19 +15,19 @@
     @if ($address || $email || $phone)
       <div class="grid gap-6 md:grid-cols-3">
         @if ($address)
-          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>
+          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal data-tilt>
             <h2 class="text-sm font-extrabold uppercase tracking-[0.18em] text-clay-600">Alamat</h2>
             <p class="mt-4 leading-relaxed text-stone-700">{{ is_array($address) ? ($address['value'] ?? '') : $address }}</p>
           </div>
         @endif
         @if ($email)
-          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal data-delay="0.08">
+          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal data-delay="0.08" data-tilt>
             <h2 class="text-sm font-extrabold uppercase tracking-[0.18em] text-clay-600">Email</h2>
             <p class="mt-4"><a class="break-all font-semibold text-forest-800 hover:underline" href="mailto:{{ is_array($email) ? ($email['value'] ?? '') : $email }}">{{ is_array($email) ? ($email['value'] ?? '') : $email }}</a></p>
           </div>
         @endif
         @if ($phone)
-          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal data-delay="0.16">
+          <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal data-delay="0.16" data-tilt>
             <h2 class="text-sm font-extrabold uppercase tracking-[0.18em] text-clay-600">Telepon / WhatsApp</h2>
             <p class="mt-4"><a class="font-semibold text-forest-800 hover:underline" href="tel:{{ preg_replace('/[^+0-9]/', '', is_array($phone) ? ($phone['value'] ?? '') : $phone) }}">{{ is_array($phone) ? ($phone['value'] ?? '') : $phone }}</a></p>
           </div>

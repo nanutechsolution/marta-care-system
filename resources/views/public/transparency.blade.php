@@ -54,6 +54,27 @@
       <p class="mt-8 rounded-3xl border border-dashed border-stone-300 bg-white p-8 text-stone-600" data-reveal>Belum ada program aktif yang diterbitkan.</p>
     @endif
 
+    @if ($programStats->isNotEmpty() && $programStats->max('finished_activities_count') > 0)
+      <div class="mt-12 rounded-3xl bg-white p-8 ring-1 ring-stone-200 lg:p-10" data-reveal>
+        <h3 class="text-xl font-extrabold">Kegiatan selesai per program</h3>
+        <p class="mt-2 text-sm text-stone-500">Diukur dari kegiatan yang telah selesai dan terverifikasi laporannya.</p>
+        <ul class="mt-6 space-y-5">
+          @foreach ($programStats as $stat)
+            @php($max = max(1, $programStats->max('finished_activities_count')))
+            <li>
+              <div class="flex items-baseline justify-between gap-4">
+                <span class="font-bold">{{ $stat->name }}</span>
+                <span class="tabular-nums text-sm font-bold text-forest-800">{{ $stat->finished_activities_count }} kegiatan</span>
+              </div>
+              <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-sand-200" role="img" aria-label="{{ $stat->finished_activities_count }} kegiatan selesai dari total tertinggi {{ $max }}">
+                <div data-bar class="h-full rounded-full bg-emerald-600" style="width: {{ round($stat->finished_activities_count / $max * 100) }}%"></div>
+              </div>
+            </li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
+
     <div class="mt-12 grid gap-6 lg:grid-cols-2">
       <div class="rounded-3xl bg-white p-8 ring-1 ring-stone-200" data-reveal>
         <h3 class="text-xl font-extrabold">Bagaimana dana dicatat?</h3>

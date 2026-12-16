@@ -160,16 +160,33 @@
     </div>
     <p id="shareFeedbackMobile" class="sr-only" aria-live="polite"></p>
   @else
-    <section class="bg-forest-950 text-white">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section class="relative overflow-hidden bg-forest-950 text-white">
+      <p class="ghost-word pointer-events-none absolute -right-4 top-6 select-none text-[26vw] font-extrabold leading-none lg:text-[13rem]" aria-hidden="true">BERITA</p>
+      <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-300" data-reveal>Kabar terbaru</p>
-        <h1 class="mt-4 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Berita dari desa-desa mitra.</h1>
+        <h1 class="mt-4 max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" data-reveal>Berita dari desa-desa mitra.</h1>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      @if ($posts->isNotEmpty())
+        @php($featured = $posts->first())
+        <article class="lift group mb-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200 lg:grid-cols-2" data-reveal data-tilt>
+          @if ($featured->cover_path)
+            <div class="overflow-hidden">
+              <img src="{{ asset('storage/'.$featured->cover_path) }}" alt="Ilustrasi berita: {{ $featured->title }}" width="1200" height="750" loading="lazy" class="aspect-[16/10] h-full w-full object-cover transition duration-500 group-hover:scale-105 lg:aspect-auto">
+            </div>
+          @endif
+          <div class="flex flex-col justify-center p-7 lg:p-10">
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-clay-600">Sorotan utama · {{ $featured->published_at?->translatedFormat('d F Y') }}</p>
+            <h2 class="mt-3 text-balance text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl"><a class="transition hover:text-forest-800" href="{{ url('/berita/'.$featured->slug) }}">{{ $featured->title }}</a></h2>
+            <p class="mt-3 line-clamp-4 leading-relaxed text-stone-600">{{ \Illuminate\Support\Str::limit(strip_tags($featured->body ?? ''), 320) }}</p>
+            <p class="mt-6"><a href="{{ url('/berita/'.$featured->slug) }}" class="btn-active inline-flex min-h-[48px] items-center rounded-full bg-forest-800 px-6 font-bold text-white transition hover:bg-forest-700">Baca Sorotan Ini</a></p>
+          </div>
+        </article>
+      @endif
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        @forelse ($posts as $i => $item)
+        @forelse ($posts->skip(1) as $i => $item)
           <article class="lift group overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200" data-reveal data-delay="{{ ($i % 3) * 0.08 }}">
             @if ($item->cover_path)
               <div class="overflow-hidden">
