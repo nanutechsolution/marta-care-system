@@ -380,3 +380,102 @@ if (!prefersReducedMotion) {
     });
   });
 }
+
+// --- Filter berita AJAX: kategori/pencarian/tahun/paginasi tanpa reload ---
+(function initNewsFilter() {
+  const form = document.getElementById('newsFilterForm');
+  const results = document.getElementById('newsResults');
+  if (!form || !results) return;
+
+  const searchInput = document.getElementById('newsSearchInput');
+  const yearSelect = document.getElementById('newsYearSelect');
+  const kategoriHidden = document.getElementById('newsKategoriHidden');
+  const chips = Array.from(document.querySelectorAll('[data-news-category]'));
+  const ACTIVE = ['bg-forest-800', 'text-white', 'shadow-md'];
+  const INACTIVE = ['bg-white', 'text-stone-700', 'ring-1', 'ring-stone-300'];
+
+  let controller = null;
+
+  const setActiveChip = (value) => {
+    chips.forEach((chip) => {
+      const active = chip.dataset.newsCategory === value;
+      chip.setAttribute('aria-current', active ? 'true' : 'false');
+      chip.classList.toggle('ring-emerald-600', !active);
+      ACTIVE.forEach((c) => chip.classList.toggle(c, active));
+      INACTIVE.forEach((c) => chip.classList.toggle(c, !active));
+    });
+  };
+
+  const buildUrl = (pageUrl) => {
+    if (pageUrl) return pageUrl;
+    const params = new URLSearchParams();
+    const kategori = kategoriHidden ? kategoriHidden.value : '';
+    if (kategori) params.set('kategori', kategori);
+    const q = searchInput ? searchInput.value.trim() : '';
+    if (q) params.set('q', q);
+    if (yearSelect && yearSelect.value) params.set('tahun', yearSelect.value);
+    const query = params.toString();
+    return query ? `/berita?${query}` : '/berita';
+  };
+
+  const load = async (pageUrl, scrollToResults = false) => {
+    if (controller) controller.abort();
+    controller = new AbortController();
+    results.style.opacity = '0.35';
+
+    try {
+      const response = await fetch(buildUrl(pageUrl), {
+        headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'text/html' },
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      results.innerHTML = await response.text();
+      window.history.replaceState({}, '', buildUrl(pageUrl));
+      if (scrollToResults) {
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        // Gagal memuat: kembalikan ke perilaku form biasa (reload penuh).
+        window.location.href = buildUrl(pageUrl);
+        return;
+      }
+    } finally {
+      results.style.opacity = '1';
+    }
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (kategoriHidden) kategoriHidden.value = chip.dataset.newsCategory || '';
+      setActiveChip(chip.dataset.newsCategory || '');
+      load(null);
+    });
+  });
+
+  let debounce = null;
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => load(null), 450);
+    });
+  }
+
+  if (yearSelect) {
+    yearSelect.addEventListener('change', () => load(null));
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    load(null);
+  });
+
+  // Paginasi di dalam hasil (termasuk halaman berikutnya) tanpa reload.
+  results.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="page="]');
+    if (!link) return;
+    event.preventDefault();
+    load(link.href, true);
+  });
+})();

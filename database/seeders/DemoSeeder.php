@@ -669,11 +669,17 @@ class DemoSeeder extends Seeder
         );
 
         $posts = [
-            ['kelas-ibu-hamil-desa-waiwela', 'Kelas Ibu Hamil di Desa Waiwela: 34 Ibu Mengikuti Pendampingan', 'Kader kesehatan desa mendampingi 34 ibu hamil dalam kelas bulanan: pemeriksaan, gizi, dan persiapan persalinan yang aman. Kegiatan ini bagian dari Program Kesehatan Ibu dan Anak.<p>Setiap pertemuan dibuka dengan <strong>penimbangan dan pemeriksaan tekanan darah</strong>, dilanjutkan diskusi gizi seimbang dan tanda bahaya kehamilan.</p><h2>Yang dipelajari di kelas</h2><ul><li>Menyiapkan buku KIA dan jadwal kontrol</li><li>Mengenal tanda bahaya yang harus segera dilaporkan</li><li>Menyusun menu bergizi dari bahan lokal</li></ul><blockquote>“Saya sekarang berani bertanya dan tahu harus ke mana saat ada keluhan.” — peserta kelas ibu hamil</blockquote>'],
-            ['beasiswa-anak-sumba-2026', '250 Anak Menerima Beasiswa Tahun 2026', 'Melalui kemitraan dengan 18 sekolah dasar dan menengah, yayasan menyalurkan beasiswa pendidikan bagi anak-anak dari keluarga prasejahtera di wilayah kerja.'],
-            ['titik-air-bersih-pertama', 'Titik Air Bersih Pertama Beroperasi di Desa Tema', 'Setelah tiga bulan pekerjaan bersama warga, titik air bersih pertama dari Program Air Bersih untuk Desa kini melayani 90 keluarga dengan air layak minum.'],
-            ['pelatihan-kader-gizi', '60 Kader Gizi Desa Mengikuti Pelatihan Pemantauan Balita', 'Kader dari 12 desa dibekali keterampilan menimbang, mengukur, dan mencatat pertumbuhan balita agar tidak ada anak yang terlewat dari layanan.'],
-            ['panen-perdana-kelompok-tenun', 'Panen Perdana Kelompok Tenun Ibu-ibu Kodi', 'Kelompok usaha tenun binaan yayasan menyelesaikan produksi perdana dan memasarkannya melalui mitra usaha sosial. Hasil penjualan menjadi tambahan penghasilan keluarga.'],
+            ['kelas-ibu-hamil-desa-waiwela', 'Kelas Ibu Hamil di Desa Waiwela: 34 Ibu Mengikuti Pendampingan', 'Kader kesehatan desa mendampingi 34 ibu hamil dalam kelas bulanan: pemeriksaan, gizi, dan persiapan persalinan yang aman. Kegiatan ini bagian dari Program Kesehatan Ibu dan Anak.<p>Setiap pertemuan dibuka dengan <strong>penimbangan dan pemeriksaan tekanan darah</strong>, dilanjutkan diskusi gizi seimbang dan tanda bahaya kehamilan.</p><h2>Yang dipelajari di kelas</h2><ul><li>Menyiapkan buku KIA dan jadwal kontrol</li><li>Mengenal tanda bahaya yang harus segera dilaporkan</li><li>Menyusun menu bergizi dari bahan lokal</li></ul><blockquote>“Saya sekarang berani bertanya dan tahu harus ke mana saat ada keluhan.” — peserta kelas ibu hamil</blockquote>', 'kegiatan', 'Kader kesehatan desa mendampingi para ibu hamil dalam kelas bulanan: pemeriksaan, gizi, dan persiapan persalinan yang aman.', 214],
+            ['beasiswa-anak-sumba-2026', '250 Anak Menerima Beasiswa Tahun 2026', 'Melalui kemitraan dengan 18 sekolah dasar dan menengah, yayasan menyalurkan beasiswa pendidikan bagi anak-anak dari keluarga prasejahtera di wilayah kerja.', 'program', 'Beasiswa pendidikan disalurkan melalui kemitraan sekolah bagi anak-anak dari keluarga prasejahtera di wilayah kerja.', 186],
+            ['titik-air-bersih-pertama', 'Titik Air Bersih Pertama Beroperasi di Desa Tema', 'Setelah tiga bulan pekerjaan bersama warga, titik air bersih pertama dari Program Air Bersih untuk Desa kini melayani 90 keluarga dengan air layak minum.', 'program', 'Titik air bersih hasil kerja bersama warga kini melayani keluarga dengan air layak minum.', 168],
+            ['pelatihan-kader-gizi', '60 Kader Gizi Desa Mengikuti Pelatihan Pemantauan Balita', 'Kader dari 12 desa dibekali keterampilan menimbang, mengukur, dan mencatat pertumbuhan balita agar tidak ada anak yang terlewat dari layanan.', 'kegiatan', 'Kader desa dibekali keterampilan memantau pertumbuhan balita agar layanan bisa menjangkau semua anak.', 97],
+            ['panen-perdana-kelompok-tenun', 'Panen Perdana Kelompok Tenun Ibu-ibu Kodi', 'Kelompok usaha tenun binaan yayasan menyelesaikan produksi perdana dan memasarkannya melalui mitra usaha sosial. Hasil penjualan menjadi tambahan penghasilan keluarga.', 'program', 'Kelompok tenun binaan menyelesaikan produksi perdana dan memasarkannya melalui mitra usaha sosial.', 142],
+            // Lima judul contoh dari penugasan halaman Berita — konten DEMO ilustratif, bukan fakta yayasan.
+            ['bakti-sosial-desa-wali-ate', '[DEMO] Marta Peduli Sumba Gelar Bakti Sosial di Desa Wali Ate', '<p><strong>Konten DEMO untuk pratinjau tampilan — bukan kegiatan nyata.</strong></p><p>Contoh narasi bakti sosial bersama warga desa: gotong royong membersihkan lingkungan dan pemeriksaan kesehatan sederhana. Setelah data asli tersedia, pengurus mengganti isi ini melalui panel admin → Berita.</p>', 'kegiatan', '[DEMO] Contoh narasi bakti sosial bersama warga — ilustrasi tampilan halaman berita.', 73],
+            ['dukungan-pendidikan-anak-sumba', '[DEMO] Dukungan Pendidikan untuk Anak-Anak Sumba', '<p><strong>Konten DEMO untuk pratinjau tampilan — bukan kegiatan nyata.</strong></p><p>Contoh narasi dukungan pendidikan: pendampingan belajar dan bantuan perlengkapan sekolah. Angka penerima, tanggal, dan nama mitra hanya diisi dari data asli oleh pengelola.</p>', 'program', '[DEMO] Contoh narasi dukungan pendidikan anak — ilustrasi tampilan halaman berita.', 58],
+            ['pelayanan-kesehatan-gratis-kodi', '[DEMO] Pelayanan Kesehatan Gratis di Kecamatan Kodi', '<p><strong>Konten DEMO untuk pratinjau tampilan — bukan kegiatan nyata.</strong></p><p>Contoh narasi pelayanan kesehatan bersama puskesmas mitra: pemeriksaan umum dan edukasi kesehatan keluarga. Detail layanan diisi dari laporan kegiatan asli.</p>', 'kegiatan', '[DEMO] Contoh narasi pelayanan kesehatan bersama mitra — ilustrasi tampilan halaman berita.', 121],
+            ['pelatihan-pemberdayaan-ekonomi-warga', '[DEMO] Pelatihan Pemberdayaan Ekonomi bagi Warga', '<p><strong>Konten DEMO untuk pratinjau tampilan — bukan kegiatan nyata.</strong></p><p>Contoh narasi pelatihan pemberdayaan ekonomi: pencatatan usaha sederhana dan pemasaran produk lokal. Materi asli menggantikan contoh ini dari panel admin.</p>', 'program', '[DEMO] Contoh narasi pelatihan pemberdayaan ekonomi warga — ilustrasi tampilan.', 44],
+            ['festival-budaya-sumba', '[DEMO] Marta Peduli Sumba Hadir dalam Festival Budaya Sumba', '<p><strong>Konten DEMO untuk pratinjau tampilan — bukan kegiatan nyata.</strong></p><p>Contoh narasi kehadiran pada festival budaya lokal sebagai bentuk dukungan pelestarian budaya Sumba. Jadwal dan peran yayasan hanya ditulis bila benar-benar terjadi.</p>', 'artikel', '[DEMO] Contoh narasi dukungan pelestarian budaya Sumba — ilustrasi tampilan.', 29],
         ];
 
         $author = User::role('super_admin')->first();
@@ -683,19 +689,47 @@ class DemoSeeder extends Seeder
             'water well hand pump village',
             'community health worker children weighing',
             'woman weaving fabric traditional',
+            'volunteers community helping village people',
+            'students backpack walking to school asia',
+            'doctor rural clinic patient examination',
+            'sewing machine women working',
+            'traditional cultural festival dance asia',
         ];
-        foreach ($posts as $i => [$slug, $title, $body]) {
-            Post::firstOrCreate(
+        $galleryPaths = collect(range(1, 4))
+            ->map(fn ($n) => "demo/real/galeri{$n}.jpg")
+            ->filter(fn ($path) => Storage::disk('public')->exists($path))
+            ->values()
+            ->all();
+        foreach ($posts as $i => [$slug, $title, $body, $category, $excerpt, $views]) {
+            $post = Post::firstOrCreate(
                 ['slug' => $slug],
                 [
                     'title' => $title,
                     'body' => $body."\n\nKegiatan ini terlaksana berkat dukungan mitra dan donatur. Laporan realisasi kegiatan dapat dilihat pada halaman Transparansi.",
                     'cover_path' => $this->realPhoto('berita'.($i + 1), $postPhotoQueries[$i]) ?? $this->makeCover("demo/posts/{$slug}.png", $i + 5, 1200, 750),
                     'status' => 'published',
-                    'published_at' => now()->subDays(2 + $i * 6),
+                    'published_at' => now()->subDays(2 + $i * 4),
                     'author_id' => $author?->id,
                 ],
             );
+
+            // Lengkapi field berita baru hanya bila masih kosong — suntingan admin tidak pernah ditimpa.
+            $fills = [];
+            if (empty($post->category)) {
+                $fills['category'] = $category;
+            }
+            if (empty($post->excerpt)) {
+                $fills['excerpt'] = $excerpt;
+            }
+            if (empty($post->views_count)) {
+                $fills['views_count'] = $views;
+            }
+            if ($i === 0 && empty($post->gallery) && $galleryPaths !== []) {
+                $fills['gallery'] = $galleryPaths;
+            }
+            if ($fills !== []) {
+                $post->update($fills);
+            }
         }
 
         $gallery = Gallery::firstOrCreate(['title' => 'Kegiatan Lapangan 2026 (Demo)'], ['description' => 'Dokumentasi kegiatan pendampingan di desa-desa wilayah kerja.']);

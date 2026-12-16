@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Tables;
 
+use App\Models\Post;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -16,6 +17,9 @@ class PostsTable
         return $table
             ->columns([
                 TextColumn::make('title')->label('Judul')->searchable()->sortable()->weight('bold'),
+                TextColumn::make('category')->label('Kategori')->badge()->formatStateUsing(fn (?string $state): string => Post::CATEGORIES[$state] ?? 'Artikel')
+                    ->color('gray')->sortable(),
+                TextColumn::make('views_count')->label('Dibaca')->numeric()->sortable(),
                 TextColumn::make('status')->label('Status')->badge()->formatStateUsing(fn (string $state): string => match ($state) {
                     'draft' => 'Draft', 'published' => 'Publis', default => $state
                 })
@@ -30,6 +34,7 @@ class PostsTable
             ])
             ->filters([
                 SelectFilter::make('status')->label('Status')->options(['draft' => 'Draft', 'published' => 'Publis']),
+                SelectFilter::make('category')->label('Kategori')->options(Post::CATEGORIES),
             ])
             ->recordActions([
                 EditAction::make()->label('Ubah'),
